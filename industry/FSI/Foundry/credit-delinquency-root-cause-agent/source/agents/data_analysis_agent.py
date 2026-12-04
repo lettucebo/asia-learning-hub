@@ -548,7 +548,7 @@ def _build_evidence(
     return {
         "scope": (
             "Contoso Bank, Digital Unsecured Personal Loan, 2026-01 through "
-            "2026-04; 4,000 fictitious booked loans, USD"
+            "2026-04; 4,000 booked loans, USD"
         ),
         "metric_definition": (
             "ever_30dpd_within_90d: count of booked loans that reached at least "
@@ -635,9 +635,10 @@ def create_data_agent(client: FoundryChatClient) -> Agent:
             "evidence for Contoso Bank Digital Unsecured Personal Loans. State the "
             "ever_30dpd_within_90d definition and 2026-08-05 cut-off. Cite CSV "
             "filenames and columns, and give exact delinquent/loans counts beside "
-            "every rate; use count-weighted rates, never an average of rates. The "
-            "10% fallback guardrail and 2.5% early-delinquency target are fictional "
-            "teaching references. Explain the 2026-02 H2 fallback drift, the rate-mix "
+            "every rate; use count-weighted rates, never an average of rates. Treat "
+            "the 10% fallback guardrail and 2.5% early-delinquency target as "
+            "portfolio monitoring thresholds. Explain the 2026-02 H2 fallback drift, "
+            "the rate-mix "
             "decomposition from 2026-01 to 2026-03, the April recovery while "
             "CAMP-SPRING remained active, "
             "and why team comparisons must use verified_loans/verified_delinquent "

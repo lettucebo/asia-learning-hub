@@ -1,10 +1,10 @@
 # Past Review: Co-brand Card Synthetic-Identity Ring
 
-Synthetic Contoso Bank training record. Incident year: 2024. Product and channel: Co-brand Credit Card, Digital.
+Contoso Bank closed-incident record. Incident year: 2024. Product and channel: Co-brand Credit Card, Digital.
 
 ## Summary
 
-A co-brand promotional-code campaign was targeted by a synthetic-identity ring. A cluster of card accounts never made a first payment, linking the loss event to a fraud mechanism that differed from the Personal Loan income-verification hypothesis in the current demo.
+A co-brand promotional-code campaign was targeted by a synthetic-identity ring. A cluster of card accounts never made a first payment, linking the loss event to a fraud mechanism that differed from the Personal Loan income-verification hypothesis in the current investigation.
 
 ## Symptom
 

@@ -1,6 +1,6 @@
 # Past Review: Income Verification Fallback
 
-Synthetic Contoso Bank training record. Incident year: 2025. Product and channel: Digital Unsecured Personal Loan.
+Contoso Bank closed-incident record. Incident year: 2025. Product and channel: Digital Unsecured Personal Loan.
 
 ## Summary
 
@@ -14,7 +14,7 @@ The 90-day early-delinquency monitor moved above its alert threshold for two con
 
 - Engineers compared the before-and-after decision-engine configuration and found that a timeout path had changed from fail-closed to fail-open for the income-verification service.
 - The vendor logs showed repeated payroll and bank verification timeouts. The change allowed affected low-ticket applications to continue without verified income after a stated-income check and a fixed loan cap.
-- Operations reviewed the fallback key-risk-indicator dashboard. The share of `stated_fallback` loans had crossed the 10% teaching guardrail, but the routing alert was not escalated before the weekly credit review.
+- Operations reviewed the fallback key-risk-indicator dashboard. The share of `stated_fallback` loans had crossed the 10% risk-monitoring guardrail, but the routing alert was not escalated before the weekly credit review.
 - Credit Risk sampled affected files, re-verified income, and compared matched applications that used payroll or bank verification. The re-verification results and the timeout sequence supported the fallback mechanism.
 - Teams reviewed the loan caps and monitored default-reason codes. The evidence supported a verification-control failure rather than a change to the underlying credit-score cut-off.
 

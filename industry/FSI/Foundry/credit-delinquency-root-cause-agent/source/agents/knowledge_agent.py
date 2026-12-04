@@ -19,7 +19,7 @@ REQUIRED_SECTIONS = (
 
 @tool
 def read_past_reviews() -> str:
-    """Read the two supplied synthetic Contoso Bank past risk reviews."""
+    """Read the two Contoso Bank past risk reviews."""
     reviews = []
     for name in REPORTS:
         text = (Path(__file__).resolve().parents[2] / "knowledge" / name).read_text(
