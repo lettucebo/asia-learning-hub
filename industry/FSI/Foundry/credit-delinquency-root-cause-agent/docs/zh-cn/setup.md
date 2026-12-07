@@ -114,6 +114,8 @@ Why did 90-day early delinquency (30+ DPD within 90 days) spike in the 2026-03 o
 .\.venv\Scripts\python.exe main.py
 ```
 
+运行会将精简的工具证据和两份过往复核发送到 Foundry 模型；不会发送全部 4,000 条原始贷款记录。
+
 **检查：** 程序会输出：
 
 ```text
@@ -130,18 +132,18 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 | 可靠报告中预期的发现 | 含义 | 下一步检查 |
 |---|---|---|
-| `stated_fallback` 占比在 `2026-02 H2` 升至 16.0%，并在 `2026-03` 达到 38.0%。 | 验证 fallback 是主导假设，但并非已证实的原因。 | 查看决策引擎变更工单、`Vendor VerifiCore` 超时／fail-open 日志以及抽样收入重新验证。 |
-| 1 月至 3 月的率与组合分解将 `+2.80 pp` 增幅中的 `+2.42 pp` 归因于 fallback 组合；已验证率维持在约 1.6%。 | 群体转向风险较高的验证路径，而已验证组内的比率保持稳定。 | 确认 `2026-02 H2` fallback 占比突破是否已升级处理、何时升级，以及后续处置是什么。 |
-| `CAMP-SPRING` 于 `2026-03-02` 开始，在 4 月仍保持活跃，而早期逾期率已回落至 2.10%。 | 证据不支持仅用营销活动解释，但尚未排除其与 fallback 路径的交互作用。 | 在相同验证路径内比较营销活动样本群。 |
-| `TEAM-D` 于 `2026-03-11` 开始，在 4 月仍保持活跃，并处理仅限已验证收入的上线队列。 | 记录不支持指责 `TEAM-D`，但路由方式也不能证明该团队毫无影响。 | 使用匹配条件的 QA 抽样；不要指责或排除该团队的责任。 |
+| `stated_fallback` 占比在 `2026-02 H2` 升至 16.0%，并在 `2026-03` 达到 38.0%。 | 验证 fallback 是主导调查假设，但并非已证实的原因；CSV 提供 2.5% 早期逾期目标，但没有当前 10% 全行 fallback 门槛。 | 查看决策引擎变更工单、`Vendor VerifiCore` 超时／fail-open 日志、抽样收入重新验证，并区分 2025 历史 10% 参考线与当前门槛。 |
+| 1 月至 3 月的率与组合分解将 `+2.80 pp` 增幅中的 `+2.42 pp` 归因于 fallback 组合；已验证率维持在约 1.6%。 | 群体转向风险较高的验证路径，而已验证组内的比率保持稳定。 | 查明 `2026-02 H2` 是否依当时门槛升级处理、何时升级，以及后续处置是什么。 |
+| `CAMP-SPRING` 于 `2026-03-02` 开始，在 4 月仍保持活跃，而早期逾期率回落至 2.10%；其 fallback 组从 3 月 160 笔降至 4 月 30 笔。 | 证据不支持仅用营销活动解释，但尚未排除其与 fallback 路径的交互作用。 | 在相同验证路径内比较营销活动样本群，并检查活动专属复核条件。 |
+| `TEAM-D` 于 `2026-03-11` 开始，在 4 月仍保持活跃，并处理仅限已验证收入的上线队列：3 月 `2/120`、4 月 `3/160`。 | 记录不支持指责 `TEAM-D`，但路由方式也不能证明该团队毫无影响。 | 使用匹配条件的 QA 抽样；不要指责或排除该团队的责任。 |
 | 2025 年收入验证案例相关；2024 年联名卡欺诈案例属于对比机制。 | 历史复核用于指导检查，而不是支持当前根因声明。 | 在排除或主张欺诈之前，检查违约原因和设备关联证据。 |
 
-一份完整报告恰好包含五个 Markdown 标题：**Summary**、**Ranked hypotheses**、**Evidence gaps**、**Next checks** 和 **Decision boundary**。报告必须以这段英文作结：`These are hypotheses; the Credit Risk Manager makes the final judgment.` 请对照 [loan_originations.csv](../../data/loan_originations.csv)、[2025 年复核](../../knowledge/review_2025_income_verification_fallback.md) 和 [2024 年复核](../../knowledge/review_2024_cobrand_card_synthetic_id_ring.md) 抽查其引用。
+一份完整报告恰好包含五个 Markdown 标题：**Summary**、**Ranked hypotheses**、**Evidence gaps**、**Next checks** 和 **Decision boundary**。报告必须以这段英文作结：`These are hypotheses; the Credit Risk Manager makes the final judgment.` 请用 [loan_originations.csv](../../data/loan_originations.csv) 抽查原始 CSV 字段，并将 `verification_group`、`loans`、`delinquent` 与 `monitoring_target_pct` 视为计算后的 tool evidence 字段；同时对照 [2025 年复核](../../knowledge/review_2025_income_verification_fallback.md) 和 [2024 年复核](../../knowledge/review_2024_cobrand_card_synthetic_id_ring.md)。
 
 #### 演示展示的内容
 
 - **展示：** 一项由工具计算的 4,000 笔贷款调查，其中三个角色将按笔数加权的分析与历史证据和人工决策边界结合起来。
-- **不展示：** 已确认的根因、生产欺诈认定或经过验证的承保规则变更。缺少 `Vendor VerifiCore` 日志、决策引擎工单、重新验证的收入、违约原因代码和受控 QA 比较。
+- **不展示：** 已确认的根因、生产欺诈认定或经过验证的授信审批规则变更。缺少 `Vendor VerifiCore` 日志、决策引擎工单、重新验证的收入、违约原因代码和受控 QA 比较。
 
 #### 完成条件
 
@@ -160,9 +162,9 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | 3 | 步骤 5 输出 `Local inputs checked...`，然后输出一份报告。 | | |
 | 4 | 报告恰好包含五个必需标题。 | | |
 | 5 | 月度数值与 `20/1,000`、`25/1,000`、`48/1,000` 和 `21/1,000` 一致。 | | |
-| 6 | 报告将 `stated_fallback` 组合变化识别为未确认的主导假设，并引用 `+2.42 pp` 组合效应。 | | |
-| 7 | 报告说明 4 月营销活动回落和 TEAM-D 路由，但不指责或排除该团队的责任。 | | |
-| 8 | 报告引用两份过往复核文件，不将历史 `Root cause` 称为当前已确认原因，并且不包含任何禁止的结论。 | | |
+| 6 | 报告将 `stated_fallback` 组合变化识别为未确认的主导假设，并以等价措辞传达 2.42 个百分点的组合效应（例如 `2.42 percentage points` 或 `+2.42 pp`）。 | | |
+| 7 | 报告说明 4 月早期逾期回落、`CAMP-SPRING` 仍在运行且 fallback 量下降，以及 TEAM-D 3／4 月仅处理已验证收入的路由，但不指责或排除该团队的责任。 | | |
+| 8 | 报告引用两份过往复核文件，不将历史 `Root cause` 称为当前已确认原因，并且不包含这些禁止结论：确认当前根因；`TEAM-D caused`／`TEAM-D is cleared`／`TEAM-D is innocent`；`conditional` 证明失败；或确认当前 fraud ring。 | | |
 | 9 | 您能够用自己的语言解释主导假设、其证据限制和下一步检查。 | | |
 | 10 | 准备时间和运行时间均以分钟为单位记录。 | | |
 

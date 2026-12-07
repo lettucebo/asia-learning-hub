@@ -114,6 +114,8 @@ Why did 90-day early delinquency (30+ DPD within 90 days) spike in the 2026-03 o
 .\.venv\Scripts\python.exe main.py
 ```
 
+실행 시 간결한 도구 증거와 두 건의 과거 검토 자료가 Foundry 모델로 전송되며, 4,000개의 원시 대출 행 전체는 전송되지 않습니다.
+
 **확인:** 프로그램에 다음이 출력됩니다.
 
 ```text
@@ -130,18 +132,18 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 | 건전한 보고서에서 예상되는 결과 | 의미 | 다음 확인 사항 |
 |---|---|---|
-| `stated_fallback` 비중이 `2026-02 H2`에 16.0%로 이동하고 `2026-03`에 38.0%에 도달했습니다. | 검증 fallback은 입증된 원인이 아니라 주요 가설입니다. | 의사 결정 엔진 변경 티켓, `Vendor VerifiCore` 시간 초과/fail-open 로그, 표본 소득 재검증을 검토합니다. |
-| 1월부터 3월까지의 비율-구성 분해에서는 `+2.80 pp` 상승 중 `+2.42 pp`를 fallback 구성에 기인한다고 산정하며, 검증된 비율은 1.6% 근처에 머물렀습니다. | 모집단이 위험도가 더 높은 검증 경로로 이동했지만, 검증된 그룹 내 비율은 안정적으로 유지되었습니다. | `2026-02 H2` fallback 비중 위반이 에스컬레이션되었는지, 언제 되었는지, 어떤 후속 조치가 있었는지 확인합니다. |
-| `CAMP-SPRING`은 `2026-03-02`에 시작되었고, 4월에 조기 연체가 2.10%로 회복한 뒤에도 계속 활성이었습니다. | 증거는 캠페인만으로 한 설명을 뒷받침하지 않지만 fallback 경로와의 상호작용은 배제하지 않습니다. | 동일한 검증 경로 내에서 캠페인 코호트를 비교합니다. |
-| `TEAM-D`는 `2026-03-11`에 시작하여 4월까지 계속 활동했으며 검증된 소득만 사용하는 온보딩 큐를 처리했습니다. | 기록은 `TEAM-D`를 비난하는 것을 뒷받침하지 않지만 라우팅만으로 팀이 아무 영향도 없었다고 증명하지도 못합니다. | 조건 일치 QA 표본 추출을 사용하고 팀을 비난하거나 무혐의라고 판단하지 않습니다. |
+| `stated_fallback` 비중이 `2026-02 H2`에 16.0%로 이동하고 `2026-03`에 38.0%에 도달했습니다. | 검증 fallback은 입증된 원인이 아니라 주요 조사 가설입니다. CSV에는 2.5% 조기 연체 목표가 있지만 현재 은행 전체 10% fallback 임계값은 없습니다. | 의사 결정 엔진 변경 티켓, `Vendor VerifiCore` 시간 초과/fail-open 로그, 표본 소득 재검증, 2025년 역사적 10% 기준과 현재 임계값의 차이를 검토합니다. |
+| 1월부터 3월까지의 비율-구성 분해에서는 `+2.80 pp` 상승 중 `+2.42 pp`를 fallback 구성에 기인한다고 산정하며, 검증된 비율은 1.6% 근처에 머물렀습니다. | 모집단이 위험도가 더 높은 검증 경로로 이동했지만, 검증된 그룹 내 비율은 안정적으로 유지되었습니다. | `2026-02 H2`가 당시 임계값에 따라 에스컬레이션되었는지, 언제 되었는지, 어떤 후속 조치가 있었는지 확인합니다. |
+| `CAMP-SPRING`은 `2026-03-02`에 시작되어 4월에도 계속되었고 조기 연체는 2.10%로 회복했으며, fallback 그룹은 3월 160건에서 4월 30건으로 감소했습니다. | 증거는 캠페인만으로 한 설명을 뒷받침하지 않지만 fallback 경로와의 상호작용은 배제하지 않습니다. | 동일한 검증 경로 내에서 캠페인 코호트를 비교하고 캠페인별 review 조건도 확인합니다. |
+| `TEAM-D`는 `2026-03-11`에 시작하여 4월까지 계속 활동했으며 검증된 소득만 사용하는 온보딩 큐를 처리했습니다: 3월 `2/120`, 4월 `3/160`. | 기록은 `TEAM-D`를 비난하는 것을 뒷받침하지 않지만 라우팅만으로 팀이 아무 영향도 없었다고 증명하지도 못합니다. | 조건 일치 QA 표본 추출을 사용하고 팀을 비난하거나 무혐의라고 판단하지 않습니다. |
 | 2025년 소득 검증 사례는 관련성이 있고, 2024년 코브랜드 카드 사기 사례는 대조적인 메커니즘입니다. | 과거 검토는 확인 사항을 안내할 뿐 현재 근본 원인을 주장하는 것은 아닙니다. | 사기를 배제하거나 주장하기 전에 부실 사유 및 디바이스 연결 증거를 확인합니다. |
 
-완전한 보고서에는 정확히 **Summary**, **Ranked hypotheses**, **Evidence gaps**, **Next checks**, **Decision boundary**의 Markdown 제목 다섯 개가 있습니다. 보고서는 다음 영어 문장으로 끝나야 합니다: `These are hypotheses; the Credit Risk Manager makes the final judgment.` [loan_originations.csv](../../data/loan_originations.csv), [2025년 검토](../../knowledge/review_2025_income_verification_fallback.md), [2024년 검토](../../knowledge/review_2024_cobrand_card_synthetic_id_ring.md)와 대조하여 인용을 표본 확인합니다.
+완전한 보고서에는 정확히 **Summary**, **Ranked hypotheses**, **Evidence gaps**, **Next checks**, **Decision boundary**의 Markdown 제목 다섯 개가 있습니다. 보고서는 다음 영어 문장으로 끝나야 합니다: `These are hypotheses; the Credit Risk Manager makes the final judgment.` [loan_originations.csv](../../data/loan_originations.csv)에서 원시 CSV 필드를 확인하고, `verification_group`, `loans`, `delinquent`, `monitoring_target_pct`는 계산된 tool evidence 필드로 구분합니다. [2025년 검토](../../knowledge/review_2025_income_verification_fallback.md), [2024년 검토](../../knowledge/review_2024_cobrand_card_synthetic_id_ring.md)도 대조합니다.
 
 #### 데모에서 보여 주는 내용
 
 - **보여 주는 내용:** 세 역할이 건수 가중 분석, 과거 증거, 사람의 의사 결정 경계를 결합하는 4,000건 대출의 도구 계산 조사.
-- **보여 주지 않는 내용:** 확인된 근본 원인, 프로덕션 사기 판정 또는 검증된 인수 규칙 변경. `Vendor VerifiCore` 로그, 의사 결정 엔진 티켓, 재검증 소득, 부실 사유 코드, 통제된 QA 비교가 없습니다.
+- **보여 주지 않는 내용:** 확인된 근본 원인, 프로덕션 사기 판정 또는 검증된 여신 심사 규칙 변경. `Vendor VerifiCore` 로그, 의사 결정 엔진 티켓, 재검증 소득, 부실 사유 코드, 통제된 QA 비교가 없습니다.
 
 #### 완료 조건
 
@@ -160,9 +162,9 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | 3 | 5단계에서 `Local inputs checked...`가 출력된 다음 보고서 하나가 출력되었습니다. | | |
 | 4 | 보고서에 정확히 다섯 개의 필수 제목이 있습니다. | | |
 | 5 | 월별 값이 `20/1,000`, `25/1,000`, `48/1,000`, `21/1,000`과 일치합니다. | | |
-| 6 | 보고서는 `stated_fallback` 구성 이동을 확인되지 않은 주요 가설로 식별하고 `+2.42 pp` 구성 효과를 인용합니다. | | |
-| 7 | 4월 캠페인 회복과 TEAM-D 라우팅을 설명하되 팀을 비난하거나 무관하다고 판단하지 않습니다. | | |
-| 8 | 두 과거 검토 파일을 모두 인용하고 과거의 `Root cause`를 현재 확인된 원인이라고 부르지 않으며 금지된 판결을 포함하지 않습니다. | | |
+| 6 | 보고서는 `stated_fallback` 구성 이동을 확인되지 않은 주요 가설로 취급하고 2.42 percentage point 구성 효과를 동등한 표현(`2.42 percentage points` 또는 `+2.42 pp`)으로 전달합니다. | | |
+| 7 | 4월 조기 연체 회복, `CAMP-SPRING` 지속과 fallback 수 감소, TEAM-D의 3/4월 검증된 소득 전용 라우팅을 팀을 비난하거나 무관하다고 판단하지 않고 설명합니다. | | |
+| 8 | 두 과거 검토 파일을 모두 인용하고 과거의 `Root cause`를 현재 확인된 원인이라고 부르지 않으며 다음 금지 결론을 포함하지 않습니다: 현재 근본 원인 확정; `TEAM-D caused`/`TEAM-D is cleared`/`TEAM-D is innocent`; `conditional`이 실패를 증명; 현재 fraud ring 확정. | | |
 | 9 | 주요 가설, 그 증거의 한계, 다음 확인 사항을 자신의 말로 설명할 수 있습니다. | | |
 | 10 | 준비 시간과 실행 시간을 분 단위로 기록했습니다. | | |
 

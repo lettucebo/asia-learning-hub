@@ -27,7 +27,7 @@ The Credit Risk Manager knows **what** changed but not **why**. A new `CAMP-SPRI
 |---|---|
 | Fallback drift began first | `stated_fallback` reached **16.0%** in `2026-02 H2`, before `CAMP-SPRING` first appeared on `2026-03-02` or `TEAM-D` first appeared on `2026-03-11`. |
 | March composition changed | `stated_fallback` reached **38.0%** in `2026-03`; a January-to-March rate-mix decomposition attributes **+2.42 pp** of the `+2.80 pp` increase to fallback mix. |
-| Competing explanations did not move together | `CAMP-SPRING` remained active in April and `TEAM-D` remained active, while early delinquency recovered to 2.10%. |
+| Competing explanations did not move together | `CAMP-SPRING` remained active in April while its fallback cohort fell from 160 to 30 loans; `TEAM-D` remained active with 2/120 March and 3/160 April early delinquencies, while the portfolio rate recovered to 2.10%. |
 
 | | |
 |---|---|
@@ -54,7 +54,7 @@ You run one command. Three roles then work one after another, each passing its f
 | **Past-case reviewer** (`KnowledgeAgent`) | Reads one relevant income-verification review and one contrasting co-brand card fraud review, then explains how each does or does not apply. |
 | **Report writer** (`ReportAgent`) | Combines the evidence, ranks the explanations, lists evidence gaps, and proposes checks. |
 
-Python tools calculate and validate the numbers, so the model does not infer them from raw rows. Microsoft Agent Framework passes a compact JSON evidence package from `DataAnalysisAgent` to `KnowledgeAgent` and `ReportAgent`. All three roles use one existing Microsoft Foundry model deployment.
+Python tools calculate and validate the numbers, so the model does not infer them from raw rows. Microsoft Agent Framework passes a compact JSON evidence package from `DataAnalysisAgent` to `KnowledgeAgent` and `ReportAgent`. Tool outputs and the two past reviews are sent to the Foundry model, so they do not stay only on your computer. All three roles use one existing Microsoft Foundry model deployment.
 
 The demo creates no agents, projects, deployments, APIs, databases, or front end in Foundry.
 

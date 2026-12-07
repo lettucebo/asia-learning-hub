@@ -4,7 +4,7 @@ Contoso Bank closed-incident record. Incident year: 2025. Product and channel: D
 
 ## Summary
 
-The 2025 Digital Personal Loan portfolio showed an early-delinquency increase after a decision-engine change increased the share of applications using `stated_fallback` rather than payroll or bank verification. This closed case is a guide for current checks, not proof of the cause of the 2026-03 vintage.
+The 2025 Digital Personal Loan portfolio showed an early-delinquency increase after a decision-engine change increased the share of applications using `stated_fallback` rather than payroll or bank verification. This closed case is a guide for checks in a comparable incident, not proof of another period's cause.
 
 ## Symptom
 

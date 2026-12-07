@@ -19,7 +19,7 @@ This is approximately a first-payment-default-style `FPD30` teaching metric. It 
 
 ## Public magnitude reference
 
-As a broad scale check only, the Federal Reserve series [Delinquency Rate on Consumer Loans, All Commercial Banks (`DRCLACBS`)](https://fred.stlouisfed.org/series/DRCLACBS) reported `2.63%` for Q4 2025. The federal series is aggregate consumer-loan data and is not a direct benchmark for a first-90-day origination-vintage metric. The demo uses it only to show that low-single-digit percentages are a plausible order of magnitude; the 2.5% target and 10% fallback guardrail below are fictional teaching references.
+As a broad scale check only, the Federal Reserve series [Delinquency Rate on Consumer Loans, All Commercial Banks (`DRCLACBS`)](https://fred.stlouisfed.org/series/DRCLACBS) reported `2.63%` for Q4 2025. The federal series is aggregate consumer-loan data and is not a direct benchmark for a first-90-day origination-vintage metric. The demo uses it only to show that low-single-digit percentages are a plausible order of magnitude. The current Digital Personal Loan target is `2.5%` from `risk_monitoring_metrics.csv`; the `10%` fallback threshold in the 2025 past review is historical context, not a proven 2026 portfolio policy.
 
 `stated_fallback` is also a synthetic control-path example, not a recommended underwriting practice. Real availability and required verification steps vary by market, product, lender, and law.
 
@@ -59,13 +59,22 @@ As a broad scale check only, the Federal Reserve series [Delinquency Rate on Con
 
 `CAMP-STD` is active in all four months. `CAMP-SPRING` first appears on `2026-03-02` and occupies 40% of March and April originations. `TEAM-D` first appears on `2026-03-11` and handles standard verified-income pre-funding queues only during onboarding.
 
-The `CAMP-SPRING` conditional review is one campaign-level teaching label with two fictional conditions: monitor that the `660-699` share stays at or below 30% and `stated_fallback` stays at or below 10%. Repeating the label on every loan does not create 400 independent reviews.
+The `CAMP-SPRING` conditional review is one campaign-level teaching label with two fictional conditions: monitor that the `660-699` share stays at or below 30% in each active month and `stated_fallback` stays at or below 10%. Repeating the label on every loan does not create 400 independent reviews. These are campaign-review conditions; they must not be treated as a bank-wide 2026 threshold.
 
 ### Loan amount and DTI design
 
-Loan amount and DTI are synthetic descriptive fields, not root-cause labels. Loan sizes span $2,000-$40,000, with a monthly median near $11,000 and no protected personal attributes. The fictional fallback ticket cap is $15,000. Among `stated_fallback` loans, the exact count above $15,000 is `0/60` in `2026-01`, `20/110` in `2026-02` (all 20 in H2), `152/380` in `2026-03` (76 in each half-month), and `5/70` in `2026-04` (all 5 in H1). These exact larger-ticket shares make a fail-open or cap-bypass check plausible.
+Loan amount and DTI are synthetic descriptive fields, not root-cause labels. Loan sizes span $2,000-$40,000, with a monthly median near $11,000 and no protected personal attributes. `$15,000` is an analytical fallback-cohort size split, not a current bank policy cap. Among `stated_fallback` loans, the exact count above $15,000 is `0/60` in `2026-01`, `20/110` in `2026-02` (all 20 in H2), `152/380` in `2026-03` (76 in each half-month), and `5/70` in `2026-04` (all 5 in H1). The delinquency comparisons are:
 
-`dti_pct` is weakly associated with the synthetic outcome and is derived from the income path's modeled income. `credit_score_band` is used to show campaign mix, but no band-level outcome gradient is encoded or claimed. The tool does not use DTI or score-band rates as a root-cause shortcut.
+| Vintage | Above $15,000 | At or below $15,000 |
+|---|---:|---:|
+| 2026-01 | 0/0 (n/a) | 5/60 (8.33%) |
+| 2026-02 | 3/20 (15.00%) | 7/90 (7.78%) |
+| 2026-03 | 20/152 (13.16%) | 18/228 (7.89%) |
+| 2026-04 | 1/5 (20.00%) | 5/65 (7.69%) |
+
+This larger-ticket signal supports checking whether a control path behaved differently for higher-value fallback loans; it does not prove that a loan-size cap was bypassed.
+
+`dti_pct` is weakly associated with the synthetic outcome and is derived from the income path's modeled income. `credit_score_band` has a strict teaching gradient (`660-699` highest risk, `780+` lowest) for verified loans, fallback loans, and the combined cohort. The tool does not turn DTI or score band into a causal shortcut; it uses them to show composition and matched-comparison evidence.
 
 ## `portfolio_monthly_summary.csv`
 
@@ -100,7 +109,7 @@ For the four target rows, `loans_booked`, `booked_principal_usd`, and `early_dq_
 
 The Digital Personal Loan target is `0.0250` (2.5%). Product-specific targets for the comparison rows differ; they are not one universal lending rule.
 
-`risk_rating` is a synthetic teaching label. Only the four target-product rows are validated and used by the investigation; comparison-product labels provide context and are not treated as a real portfolio rating methodology.
+`risk_rating` is a synthetic teaching label. Only the four target-product rows are used for the main investigation. `Auto Loan`, `Home Equity Line`, and `Credit Card` stay below their own targets with `risk_rating=Low` in all four months and act as calm context-only comparison products.
 
 ## Frozen count tables
 
@@ -148,6 +157,21 @@ The half-month groups use a fixed 500-loan denominator. They replace noisy day-l
 | CAMP-STD | 768 (24.00%) | 1,152 (36.00%) | 864 (27.00%) | 416 (13.00%) | 3,200 |
 | CAMP-SPRING | 232 (29.00%) | 280 (35.00%) | 200 (25.00%) | 88 (11.00%) | 800 |
 
+For the active campaign, the monthly `660-699` shares remain within the 30% campaign condition:
+
+| Month | CAMP-SPRING 660-699 share |
+|---|---:|
+| 2026-03 | 118/400 (29.50%) |
+| 2026-04 | 114/400 (28.50%) |
+
+### Credit-score-band outcomes
+
+| Verification path | 660-699 | 700-739 | 740-779 | 780+ |
+|---|---:|---:|---:|---:|
+| Verified | 22/836 (2.63%) | 17/1,212 (1.40%) | 11/896 (1.23%) | 5/436 (1.15%) |
+| Fallback | 22/164 (13.41%) | 21/220 (9.55%) | 12/168 (7.14%) | 4/68 (5.88%) |
+| Overall | 44/1,000 (4.40%) | 38/1,432 (2.65%) | 23/1,064 (2.16%) | 9/504 (1.79%) |
+
 ### Review-team routing
 
 `AUTO` is straight-through processing. `TEAM-A`, `TEAM-B`, and `TEAM-C` are experienced exception/pre-funding pods. `TEAM-D` is a newly onboarded pod that handles only verified-income queues under a documented onboarding rule.
@@ -184,10 +208,13 @@ The tool fails before the billable Foundry request if it finds:
 - a row outside Digital Unsecured Personal Loan or outside the four months;
 - a date that does not match the vintage or is a weekend / `2026-01-01`;
 - an unexpected enum, non-positive loan amount, non-$500 loan amount, DTI outside 8.0-43.0, or outcome not 0/1;
-- a changed headline, half-month, campaign, score-band, above-$15,000 fallback count, or team count;
+- a changed monthly headline, fallback total, or strict scenario invariant;
 - a `CAMP-SPRING` record on the wrong review label or before `2026-03-02`;
 - a `TEAM-D` record before `2026-03-11`;
-- a target monthly summary or risk row that does not match the exact loan count, principal, or early-delinquency rate.
+- a target monthly summary or risk row that does not match the exact loan count, principal, or early-delinquency rate;
+- a comparison-product row that is not below target with `risk_rating=Low`;
+- a non-monotonic verified, fallback, or overall credit-score-band delinquency gradient;
+- a `CAMP-SPRING` monthly `660-699` share above 30%, or a `>$15,000` fallback rate that is not higher than the same-period `<= $15,000` fallback rate.
 
 The tool sends only compact aggregates to `DataAnalysisAgent`. It does not send 4,000 raw loan rows.
 
@@ -195,13 +222,13 @@ The tool sends only compact aggregates to `DataAnalysisAgent`. It does not send 
 
 The synthetic data supports comparing hypotheses, not confirming a root cause. The missing decision-engine tickets, vendor timeout/fail-open logs, sampled income evidence, default reason codes, device/contact linkages, and matched-condition QA trials prevent a final operational or policy conclusion.
 
-The 3.0% early-delinquency rate in `2026-02 H2` precedes `CAMP-SPRING` and `TEAM-D`, which makes the fallback path the leading current-data hypothesis. That timing does not identify the upstream system change. The April recovery while `CAMP-SPRING` remains active argues against campaign alone, but it does not rule out an interaction with the fallback path.
+The 3.0% early-delinquency rate in `2026-02 H2` precedes `CAMP-SPRING` and `TEAM-D`. That timing makes fallback conditions a strong investigation lead, but it does not identify the upstream system change or establish that the historical 2025 10% guardrail was a current bank-wide 2026 threshold. The April recovery while `CAMP-SPRING` remains active argues against campaign alone; in April, `CAMP-SPRING` fallback volume fell from March's `160` loans to `30`, which is evidence to explain alongside the recovery rather than proof that campaign had no effect.
 
-The 2025 and 2024 Markdown files are historical teaching cases. Their `Root cause` sections apply only to the files' own closed incidents. A similar historical mechanism cannot replace current evidence.
+The 2025 and 2024 Markdown files are historical teaching cases. Their `Root cause` sections and thresholds apply only to the files' own closed incidents. A similar historical mechanism cannot replace current evidence.
 
 ## Knowledge documents
 
 | Document | Fictional scope | Evidence role |
 |---|---|---|
-| [review_2025_income_verification_fallback.md](knowledge/review_2025_income_verification_fallback.md) | 2025 Digital Unsecured Personal Loan; decision-engine timeout and fail-open path | Relevant investigation checklist, not proof of the 2026-03 cause |
+| [review_2025_income_verification_fallback.md](knowledge/review_2025_income_verification_fallback.md) | 2025 Digital Unsecured Personal Loan; decision-engine timeout and fail-open path | Historical investigation checklist, not proof of another period's cause |
 | [review_2024_cobrand_card_synthetic_id_ring.md](knowledge/review_2024_cobrand_card_synthetic_id_ring.md) | 2024 Digital Co-brand Credit Card; synthetic-identity ring | Contrasting mechanism and a reminder to check default-reason and device-linkage evidence |

@@ -27,7 +27,7 @@ Credit Risk Manager 知道發生了**什麼**變化，卻不知道變化的**原
 |---|---|
 | fallback 飄移最先出現 | `stated_fallback` 在 `2026-02 H2` 達到 **16.0%**，早於 `CAMP-SPRING` 首次出現的 `2026-03-02`，也早於 `TEAM-D` 首次出現的 `2026-03-11`。 |
 | 3 月組成改變 | `stated_fallback` 在 `2026-03` 達到 **38.0%**；1 月至 3 月的率／組合分解顯示，`+2.80 pp` 增幅中有 **+2.42 pp** 可歸因於 fallback 組合。 |
-| 競爭說法並未同步變動 | `CAMP-SPRING` 與 `TEAM-D` 在 4 月仍持續作用，但早期逾放率已回落至 2.10%。 |
+| 競爭說法並未同步變動 | `CAMP-SPRING` 4 月仍持續作用，但其 fallback 群組從 3 月 160 筆降至 4 月 30 筆；`TEAM-D` 也持續在 3 月 `2/120` 與 4 月 `3/160`，投資組合早期逾放率回落至 2.10%。 |
 
 | | |
 |---|---|
@@ -54,7 +54,7 @@ Credit Risk Manager 知道發生了**什麼**變化，卻不知道變化的**原
 | **Past-case reviewer** (`KnowledgeAgent`) | 讀取一份相關的收入驗證審查與一份對照性的聯名卡詐欺審查，再說明各自適用或不適用的原因。 |
 | **Report writer** (`ReportAgent`) | 彙整證據、排列可能說法、列出證據缺口並提出檢查建議。 |
 
-Python 工具會計算並驗證數字，因此模型不會從原始資料列推斷數值。Microsoft Agent Framework 會將精簡的 JSON 證據套件依序從 `DataAnalysisAgent` 傳至 `KnowledgeAgent` 和 `ReportAgent`。三個角色都使用同一個既有的 Microsoft Foundry 模型部署。
+Python 工具會計算並驗證數字，因此模型不會從原始資料列推斷數值。Microsoft Agent Framework 會將精簡的 JSON 證據套件依序從 `DataAnalysisAgent` 傳至 `KnowledgeAgent` 和 `ReportAgent`。工具輸出與兩份過往審查會傳送至 Foundry 模型，因此不會只留在您的電腦。三個角色都使用同一個既有的 Microsoft Foundry 模型部署。
 
 此示範不會在 Foundry 中建立 agent、專案、部署、API、資料庫或前端。
 
@@ -62,7 +62,7 @@ Python 工具會計算並驗證數字，因此模型不會從原始資料列推�
 
 - **從偵測到調查：** 儀表板或 Copilot 審查可以顯示逾放變化。此示範會詢問變化原因，以及團隊接下來應驗證的事項。
 - **工具負責計算；agent 負責解釋：** 精確的筆數與比率來自 Python。模型會將證據整理成易讀的調查內容。
-- **假說，而非定論：** 報告會排序可能說法，並記錄仍缺少的資料。These are hypotheses; the Credit Risk Manager makes the final judgment.
+- **假說，而非定論：** 報告會排序可能說法，並記錄仍缺少的資料。這些都是假說；Credit Risk Manager 負責最終判斷。
 - **規模實際、內容精簡：** CSV 包含 4,000 筆合成貸款，但模型收到的是精簡的彙總證據，而非數千筆原始資料列。
 
 ## 開始示範

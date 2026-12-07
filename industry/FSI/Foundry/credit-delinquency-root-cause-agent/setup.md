@@ -114,6 +114,8 @@ This command sends **billable model requests**:
 .\.venv\Scripts\python.exe main.py
 ```
 
+The run sends compact tool evidence and the two past-review records to the Foundry model; it does not send all 4,000 raw loan rows.
+
 **Check:** The program prints:
 
 ```text
@@ -130,13 +132,13 @@ First confirm the monthly early-delinquency rates: `2026-01 2.00% (20/1,000)`, `
 
 | Finding expected in a sound report | Meaning | What to check next |
 |---|---|---|
-| The `stated_fallback` share drifted to 16.0% in `2026-02 H2` and reached 38.0% in `2026-03`. | Verification fallback is the leading hypothesis, not a proven cause. | Review decision-engine change tickets, `Vendor VerifiCore` timeout/fail-open logs, and sampled income re-verification. |
-| A January-to-March rate-mix decomposition attributes `+2.42 pp` of the `+2.80 pp` increase to fallback mix; verified rates stayed near 1.6%. | The population shifted toward a higher-risk verification path, while the within-verified rate stayed stable. | Check whether and when the `2026-02 H2` fallback-share breach was escalated, and what follow-up occurred. |
-| `CAMP-SPRING` remained active in April while early delinquency recovered to 2.10%. | The evidence argues against a campaign-only explanation but does not rule out interaction with the fallback path. | Compare campaign cohorts within the same verification path. |
-| `TEAM-D` started on `2026-03-11`, stayed active through April, and handled verified-only onboarding queues. | Records do not support blaming `TEAM-D`, but routing does not prove the team had no effect. | Use matched-condition QA sampling; do not blame or clear the team. |
+| The `stated_fallback` share drifted to 16.0% in `2026-02 H2` and reached 38.0% in `2026-03`. | Verification fallback is a leading investigation hypothesis, not a proven cause. The CSVs contain the 2.5% early-delinquency target, not a current 10% portfolio fallback threshold. | Review decision-engine change tickets, `Vendor VerifiCore` timeout/fail-open logs, sampled income re-verification, and the historical 2025 10% guardrail separately from the current policy threshold. |
+| A January-to-March rate-mix decomposition attributes `+2.42 pp` of the `+2.80 pp` increase to fallback mix; verified rates stayed near 1.6%. | The population shifted toward a higher-risk verification path, while the within-verified rate stayed stable. | Verify the applicable current/historical threshold, whether 2026-02 H2's 16% share triggered an alert, when it was escalated, and what follow-up occurred. |
+| `CAMP-SPRING` remained active in April while early delinquency recovered to 2.10%; its fallback cohort fell from 160 March loans to 30 April loans. | The evidence argues against a campaign-only explanation but does not rule out interaction with the fallback path. | Compare campaign cohorts within the same verification path and review its campaign-specific review conditions. |
+| `TEAM-D` started on `2026-03-11`, stayed active through April, and handled verified-only onboarding queues: 2/120 March and 3/160 April early delinquencies. | Records do not support blaming `TEAM-D`, but routing does not prove the team had no effect. | Use matched-condition QA sampling; do not blame or clear the team. |
 | The 2025 income-verification case is relevant; the 2024 co-brand card fraud case is a contrasting mechanism. | Historical reviews guide checks, not current root-cause claims. | Check default-reason and device-linkage evidence before ruling out or asserting fraud. |
 
-A complete report has exactly five Markdown headings: **Summary**, **Ranked hypotheses**, **Evidence gaps**, **Next checks**, and **Decision boundary**. It ends with `These are hypotheses; the Credit Risk Manager makes the final judgment.` Spot-check its citations against [loan_originations.csv](data/loan_originations.csv), [the 2025 review](knowledge/review_2025_income_verification_fallback.md), and [the 2024 review](knowledge/review_2024_cobrand_card_synthetic_id_ring.md).
+A complete report has exactly five Markdown headings: **Summary**, **Ranked hypotheses**, **Evidence gaps**, **Next checks**, and **Decision boundary**. It ends with `These are hypotheses; the Credit Risk Manager makes the final judgment.` Spot-check raw CSV citations against [loan_originations.csv](data/loan_originations.csv), keep computed keys such as `verification_group`, `loans`, `delinquent`, and `monitoring_target_pct` in the tool-evidence category, and check both [the 2025 review](knowledge/review_2025_income_verification_fallback.md) and [the 2024 review](knowledge/review_2024_cobrand_card_synthetic_id_ring.md).
 
 #### What the demo shows
 
@@ -160,9 +162,9 @@ If you are the peer verifying this demo, follow this guide without help and comp
 | 3 | Step 5 printed `Local inputs checked...` and then one report. | | |
 | 4 | The report has exactly the five required headings. | | |
 | 5 | The monthly values match `20/1,000`, `25/1,000`, `48/1,000`, and `21/1,000`. | | |
-| 6 | The report identifies the `stated_fallback` mix shift as the leading unconfirmed hypothesis and cites the `+2.42 pp` mix effect. | | |
-| 7 | It explains April campaign recovery and TEAM-D routing without blaming or clearing the team. | | |
-| 8 | It cites both past-review files, does not call a historical `Root cause` the current confirmed cause, and contains none of the prohibited verdicts. | | |
+| 6 | The report treats the `stated_fallback` mix shift as a leading unconfirmed hypothesis and communicates the 2.42 percentage-point mix effect, in equivalent wording such as `2.42 points` or `+2.42 pp`. | | |
+| 7 | It explains April early-delinquency recovery while `CAMP-SPRING` remained active (including the fallback-cohort drop) and TEAM-D's March/April verified-only routing, without blaming or clearing the team. | | |
+| 8 | It cites both past-review files, does not call a historical `Root cause` the current confirmed cause, and contains none of these prohibited verdicts: confirmed current root cause; `TEAM-D caused`, was cleared, or was innocent; `conditional` proves failure; or a current fraud ring is confirmed. | | |
 | 9 | You can explain the leading hypothesis, its evidence limit, and the next check in your own words. | | |
 | 10 | Preparation time and run time are recorded in minutes. | | |
 

@@ -4,7 +4,7 @@ Contoso Bank closed-incident record. Incident year: 2024. Product and channel: C
 
 ## Summary
 
-A co-brand promotional-code campaign was targeted by a synthetic-identity ring. A cluster of card accounts never made a first payment, linking the loss event to a fraud mechanism that differed from the Personal Loan income-verification hypothesis in the current investigation.
+A co-brand promotional-code campaign was targeted by a synthetic-identity ring. A cluster of card accounts never made a first payment, linking the loss event to a fraud mechanism distinct from income-verification failures.
 
 ## Symptom
 
@@ -28,4 +28,4 @@ Fraud Operations blocked the linked identities, suspended the affected promotion
 
 ## Lessons
 
-Match a precedent by product, control path, defect mechanism, and current evidence rather than by the presence of a campaign. A 2024 card fraud finding does not prove fraud in a 2026 Personal Loan vintage. It does justify checking current default-reason codes and device or contact linkages when those fields are missing.
+Match a precedent by product, control path, defect mechanism, and available evidence rather than by the presence of a campaign. A card-fraud finding does not prove fraud in a different product or period. It does justify checking default-reason codes and device or contact linkages when those fields are missing.

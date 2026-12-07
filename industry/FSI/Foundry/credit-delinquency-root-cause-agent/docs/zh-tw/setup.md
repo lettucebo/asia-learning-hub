@@ -114,6 +114,8 @@ Why did 90-day early delinquency (30+ DPD within 90 days) spike in the 2026-03 o
 .\.venv\Scripts\python.exe main.py
 ```
 
+執行會將精簡的工具證據與兩份過往審查傳送到 Foundry 模型；不會送出全部 4,000 筆原始貸款資料列。
+
 **檢查：** 程式會列出：
 
 ```text
@@ -130,13 +132,13 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 
 | 健全報告中預期的發現 | 意義 | 下一步檢查 |
 |---|---|---|
-| `stated_fallback` 比例在 `2026-02 H2` 增至 16.0%，並在 `2026-03` 達到 38.0%。 | 驗證 fallback 是首要假說，但不是已證實的原因。 | 檢視決策引擎變更工單、`Vendor VerifiCore` 逾時／fail-open 記錄，以及抽樣收入重新驗證。 |
-| 1 月至 3 月的比率與組合分解，將 `+2.80 pp` 增幅中的 `+2.42 pp` 歸因於 fallback 組合；已驗證比率維持在約 1.6%。 | 母體轉向風險較高的驗證路徑，而已驗證群組內的比率保持穩定。 | 確認 `2026-02 H2` fallback 比例違規是否升級處理、何時升級，以及後續處置為何。 |
-| `CAMP-SPRING` 於 `2026-03-02` 開始，且在早期逾放於 4 月回復至 2.10% 時仍持續進行。 | 證據不支持只由活動解釋，但尚未排除其與 fallback 路徑的交互作用。 | 在相同驗證路徑內比較行銷活動樣本群。 |
-| `TEAM-D` 於 `2026-03-11` 開始，在 4 月仍持續運作，並處理僅限已驗證收入的導入佇列。 | 記錄不支持歸咎 `TEAM-D`，但路由方式也無法證明該團隊毫無影響。 | 使用條件相符的 QA 抽樣；不要歸咎或排除該團隊的責任。 |
+| `stated_fallback` 比例在 `2026-02 H2` 增至 16.0%，並在 `2026-03` 達到 38.0%。 | 驗證 fallback 是首要調查假說，但不是已證實的原因；CSV 有 2.5% 早期逾放目標，沒有本行的 10% 全公司 fallback 門檻。 | 檢視決策引擎變更工單、`Vendor VerifiCore` 逾時／fail-open 記錄、抽樣收入重新驗證，以及 2025 歷史 10% 參考線與現行門檻的差異。 |
+| 1 月至 3 月的比率與組合分解，將 `+2.80 pp` 增幅中的 `+2.42 pp` 歸因於 fallback 組合；已驗證比率維持在約 1.6%。 | 母體轉向風險較高的驗證路徑，而已驗證群組內的比率保持穩定。 | 查明 `2026-02 H2` 是否已依當時門檻升級處理、何時升級，以及後續處置為何。 |
+| `CAMP-SPRING` 於 `2026-03-02` 開始，且在早期逾放於 4 月回復至 2.10% 時仍持續進行；其 fallback 群組從 3 月 160 筆降至 4 月 30 筆。 | 證據不支持只由活動解釋，但尚未排除其與 fallback 路徑的交互作用。 | 比較相同驗證路徑內的活動樣本群，並檢查活動專屬 review 條件。 |
+| `TEAM-D` 於 `2026-03-11` 開始，在 4 月仍持續運作，並處理僅限已驗證收入的導入佇列：3 月 `2/120`、4 月 `3/160`。 | 記錄不支持歸咎 `TEAM-D`，但路由方式也無法證明該團隊毫無影響。 | 使用條件相符的 QA 抽樣；不要歸咎或排除該團隊的責任。 |
 | 2025 年收入驗證案例具有關聯性；2024 年聯名卡詐欺案例則是對照機制。 | 歷史審查用於引導檢查，不能作為目前根因主張。 | 在排除或主張詐欺前，檢查違約原因與裝置關聯證據。 |
 
-一份完整報告恰好有五個 Markdown 標題：**Summary**、**Ranked hypotheses**、**Evidence gaps**、**Next checks** 和 **Decision boundary**。報告必須以這個英文句子作結：`These are hypotheses; the Credit Risk Manager makes the final judgment.` 請根據 [loan_originations.csv](../../data/loan_originations.csv)、[2025 年審查](../../knowledge/review_2025_income_verification_fallback.md) 和 [2024 年審查](../../knowledge/review_2024_cobrand_card_synthetic_id_ring.md) 抽查其引文。
+一份完整報告恰好有五個 Markdown 標題：**Summary**、**Ranked hypotheses**、**Evidence gaps**、**Next checks** 和 **Decision boundary**。報告必須以這個英文句子作結：`These are hypotheses; the Credit Risk Manager makes the final judgment.` 請用 [loan_originations.csv](../../data/loan_originations.csv) 抽查原始 CSV 欄位，並把 `verification_group`、`loans`、`delinquent` 與 `monitoring_target_pct` 視為計算後的 tool evidence 欄位；同時對照 [2025 年審查](../../knowledge/review_2025_income_verification_fallback.md) 與 [2024 年審查](../../knowledge/review_2024_cobrand_card_synthetic_id_ring.md)。
 
 #### 示範所呈現的內容
 
@@ -160,9 +162,9 @@ Local inputs checked. Running DataAnalysisAgent -> KnowledgeAgent -> ReportAgent
 | 3 | 步驟 5 列出 `Local inputs checked...`，接著列出一份報告。 | | |
 | 4 | 報告恰好包含五個必要標題。 | | |
 | 5 | 每月數值符合 `20/1,000`、`25/1,000`、`48/1,000` 和 `21/1,000`。 | | |
-| 6 | 報告將 `stated_fallback` 組合變化識別為未確認的首要假說，並引用 `+2.42 pp` 組合效應。 | | |
-| 7 | 報告說明 4 月活動回復與 TEAM-D 路由，但不歸咎或排除該團隊的責任。 | | |
-| 8 | 報告引用兩份過往審查檔案，未把歷史 `Root cause` 稱為目前已確認原因，且不含任何禁止的定論。 | | |
+| 6 | 報告將 `stated_fallback` 組合變化識別為未確認的首要假說，並以等價措辭傳達 2.42 個百分點的組合效應（例如 `2.42 percentage points` 或 `+2.42 pp`）。 | | |
+| 7 | 報告說明 4 月早期逾放回復、`CAMP-SPRING` 持續運作且 fallback 量下降，以及 TEAM-D 3／4 月僅處理已驗證收入的路由，但不歸咎或排除該團隊的責任。 | | |
+| 8 | 報告引用兩份過往審查，未把歷史 `Root cause` 稱為目前已確認原因，且不包含這些禁止定論：已確認當期根因；`TEAM-D caused`／`TEAM-D is cleared`／`TEAM-D is innocent`；`conditional` 證明失敗；或已確認現行 fraud ring。 | | |
 | 9 | 您能以自己的話說明首要假說、其證據限制及下一項檢查。 | | |
 | 10 | 準備時間與執行時間皆以分鐘記錄。 | | |
 

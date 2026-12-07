@@ -2,11 +2,11 @@
 
 [English](../../README.md) | [繁體中文（台灣）](../zh-tw/README.md) | [简体中文](../zh-cn/README.md) | [日本語](../ja-jp/README.md) | [한국어](../ko-kr/README.md)
 
-**从逾期激增走向调查计划：** 这是一个简短的 Python 演示，三个 AI 角色在同一个 Microsoft Foundry 模型上运行，帮助 Credit Risk Manager 在更改承保规则之前决定应检查哪些内容。
+**从逾期激增走向调查计划：** 这是一个简短的 Python 演示，三个 AI 角色在同一个 Microsoft Foundry 模型上运行，帮助 Credit Risk Manager 在更改授信审批规则之前决定应检查哪些内容。
 
 **受众：** 向金融服务客户演示 Microsoft Foundry 的 MTT。**形式：** 一个命令、一份报告、无前端。
 
-> **仅供演示。** 本案例中的所有公司、贷款、人员、产品、控制措施和事件均为虚构。请勿将报告用作信用决策、承保建议、欺诈认定或生产策略。
+> **仅供演示。** 本案例中的所有公司、贷款、人员、产品、控制措施和事件均为虚构。请勿将报告用作信用决策、授信审批建议、欺诈认定或生产策略。
 
 ## 业务场景
 
@@ -27,7 +27,7 @@ Credit Risk Manager 知道发生了**什么**变化，但不知道变化的**原
 |---|---|
 | fallback 漂移最先出现 | `stated_fallback` 在 `2026-02 H2` 达到 **16.0%**，早于 `CAMP-SPRING` 首次出现的 `2026-03-02`，也早于 `TEAM-D` 首次出现的 `2026-03-11`。 |
 | 3 月构成变化 | `stated_fallback` 在 `2026-03` 达到 **38.0%**；1 月至 3 月的率与组合分解表明，`+2.80 pp` 的增幅中有 **+2.42 pp** 归因于 fallback 构成。 |
-| 相互竞争的解释未同步变化 | `CAMP-SPRING` 和 `TEAM-D` 在 4 月仍然持续，但早期逾期率已回落至 2.10%。 |
+| 相互竞争的解释未同步变化 | `CAMP-SPRING` 在 4 月仍持续，但 fallback 组从 3 月的 160 笔降至 4 月的 30 笔；`TEAM-D` 继续出现于 3 月 `2/120` 和 4 月 `3/160`，组合早期逾期率回落至 2.10%。 |
 
 | | |
 |---|---|
@@ -54,7 +54,7 @@ Credit Risk Manager 知道发生了**什么**变化，但不知道变化的**原
 | **Past-case reviewer** (`KnowledgeAgent`) | 读取一份相关的收入验证复核和一份对比性的联名卡欺诈复核，然后说明各自适用或不适用的原因。 |
 | **Report writer** (`ReportAgent`) | 合并证据、对解释排序、列出证据缺口并提出检查项。 |
 
-Python 工具负责计算和验证数字，因此模型不会根据原始记录推断数值。Microsoft Agent Framework 会将精简的 JSON 证据包依次从 `DataAnalysisAgent` 传递到 `KnowledgeAgent` 和 `ReportAgent`。三个角色使用同一个现有 Microsoft Foundry 模型部署。
+Python 工具负责计算和验证数字，因此模型不会根据原始记录推断数值。Microsoft Agent Framework 会将精简的 JSON 证据包依次从 `DataAnalysisAgent` 传递到 `KnowledgeAgent` 和 `ReportAgent`。工具输出和两份过往复核会发送到 Foundry 模型，因此不会只保留在您的电脑上。三个角色使用同一个现有 Microsoft Foundry 模型部署。
 
 此演示不会在 Foundry 中创建 agent、项目、部署、API、数据库或前端。
 
@@ -62,7 +62,7 @@ Python 工具负责计算和验证数字，因此模型不会根据原始记录�
 
 - **从检测到调查：** 仪表板或 Copilot 审阅可以显示逾期率变化。此演示会追问变化原因以及团队接下来应验证的内容。
 - **工具负责计算；agent 负责解释：** 精确的笔数和比率来自 Python。模型会将证据转换为易读的调查内容。
-- **假设，而非定论：** 报告会对解释排序，并记录仍然缺失的内容。These are hypotheses; the Credit Risk Manager makes the final judgment.
+- **假设，而非定论：** 报告会对解释排序，并记录仍然缺失的内容。这些都是假设；Credit Risk Manager 作出最终判断。
 - **规模真实、上下文精简：** CSV 包含 4,000 笔合成贷款，但模型接收的是精简的聚合证据，而不是数千条原始记录。
 
 ## 开始演示
