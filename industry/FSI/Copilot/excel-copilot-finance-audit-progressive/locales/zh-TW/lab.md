@@ -22,7 +22,7 @@
 4. 持續套用**三項習慣**：**檢查工作表 · 將每項主張追溯至來源 · 呈現前先驗證**。
 
 > [!NOTE]
-> [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx) **直到選修延伸 C 才需要**。主線期間請勿開啟。
+> [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx) **直到選修延伸 B 才需要**。主線期間請勿開啟。
 
 ## 階段 1 — 瞭解活頁簿
 
@@ -194,18 +194,18 @@
 
 ## 階段 5 — 找出例外項目並檢查供應商
 
-**實作 · 回到 `General_Ledger` ＋ `Vendors`**
+**實作 · `General_Ledger` → `Unusual_Journal_Review` ＋ `Vendors`**
 
 1. 回到 **`General_Ledger`**，並在 **`GeneralLedgerTable`** 內按一下。
 
 ```text
-請找出看似異常的分錄：在同一 Posting Date 將相同金額過帳至同一 Vendor ID、略低於 SGD 25,000 的金額，以及 12 月金額為 SGD 1,000 整數倍（含負數）的 Manual 分錄。說明每項為何異常。
+請在 GeneralLedgerTable 中找出符合任一異常型態的分錄：在同一 Posting Date 將相同 Local Amount 過帳至同一 Vendor ID、Local Amount 介於 SGD 24,000（含）至低於 SGD 25,000，或 12 月金額為 SGD 1,000 整數倍（含負數）的 Manual 分錄。請建立名為 Unusual_Journal_Review 的新工作表（請勿修改 General_Ledger），每個符合的 Journal ID 佔一列，列出 Journal ID、Posting Date、Vendor ID、Source、Local Amount、Description 及異常原因。
 ```
 
 **追問**
 
 ```text
-請在 Vendors 工作表中查詢每個 Vendor ID，並將連結至 Status = Dormant 或 Related Party = Yes 的供應商的分錄加上旗標。
+請更新 Unusual_Journal_Review 工作表（請勿修改 General_Ledger）：針對 Vendors 工作表中的 VendorsTable 檢查 GeneralLedgerTable，找出尚未列入且連結至 Status = Dormant 或 Related Party = Yes 供應商的所有其餘分錄，並附加至 Unusual_Journal_Review（避免重複 Journal ID）。接著在 Unusual_Journal_Review 新增即時公式欄位：使用 XLOOKUP 依 Vendor ID 查詢 VendorsTable 建立 Vendor_Status 與 Related_Party（當 Vendor ID 為空白或查無資料時回傳 ""），並使用 IF 與 OR 建立 Vendor_Flag，當 Vendor_Status = "Dormant" 或 Related_Party = "Yes" 時回傳 "Yes"，否則回傳 "No"。最後在聊天視窗依 Vendor ID 回報加上旗標的總筆數。
 ```
 
 <details>
@@ -216,19 +216,21 @@
 - **同一供應商、同一天、同一金額：** `JRN-003364` 與 `JRN-003365` 各為 **SGD 100,000**，受款供應商為 `V0007 Harbour Legal`，日期為 **2026-12-15**（**合計 200,000**），時間分別為 `23:01` 與 `23:03`。也請檢查 **2026-12-28** 過帳至 `V0001`、金額各為 **SGD 24,950** 的 `JRN-003533`–`JRN-003535`。
 - **略低於 SGD 25,000：** `JRN-003533` 至 `JRN-003535` 是 **2026-12-28** 過帳至 `V0001 Pacific Freight Solutions` 的三筆晚間分錄，每筆 **24,950**，在 `21:10` 至 `21:14` 之間合計 **SGD 74,850**。請比較一次性且屬正常例行 ERP 發票的 `JRN-001198`：日期 **2026-05-14**、供應商 `V0019`、金額 **SGD 24,485.60**。單獨一筆低於門檻的金額，本身不代表拆單付款型態。
 - **12 月金額為 SGD 1,000 整數倍（含負數）的 Manual 分錄：** 58 筆中有 **4 筆** — `JRN-003364` **100,000**、`JRN-003365` **100,000**、`JRN-003574` **450,000** 及 `JRN-003600` **-1,250,000**。
+- **新工作表與不重複資料列：** 主提示語應建立名為 `Unusual_Journal_Review` 的新工作表，寫入 **8 筆不重複資料列**，每個 `Journal ID` 一列：`JRN-001198`、`JRN-003364`、`JRN-003365`、`JRN-003533`–`JRN-003535`、`JRN-003574`、`JRN-003600`；且 `General_Ledger` 保持未修改。
 
 **追問**
 
 - **關係人供應商（`V0005`）：** `V0005 Meridian Executive Logistics` 的 `Related Party = Yes`，共有 **11 筆資料列**：10 筆低於 **25K** 的例行 ERP 發票，加上 **1 筆高於 25K 的異常**，即 **SGD 99,900** 的 `JRN-003514`。
 - **休眠供應商（`V0006`）：** `V0006 OldTech Supplies` 的 `Status = Dormant`，共有 **3 筆資料列**：1 月／2 月兩筆低於 **3.5K** 的小額舊帳結清項目，加上 **1 筆高於 25K 的異常**，即 **SGD 450,000** 的 `JRN-003574`。
+- **追問工作表狀態：** 追問會附加其餘 **13 筆**供應商分錄且不重複 `JRN-003574`，使 `Unusual_Journal_Review` 共有 **21 筆不重複資料列**（**14 筆** `Vendor_Flag = "Yes"`、**7 筆** `Vendor_Flag = "No"`），並包含即時 `XLOOKUP`（`Vendor_Status`、`Related_Party`）與 `IF`/`OR`（`Vendor_Flag`）公式；空白 `Vendor ID` 的 `JRN-003600` 保持未加旗標（`"No"` 且無 `#N/A`），且 `General_Ledger` 未被修改。
 
-> 若 Copilot 遺漏資料列，請使用 `XLOOKUP` 針對 `VendorsTable` 的 `Vendor ID` 驗證 `Status` 與 `Related Party`。
+> 若 Copilot 誤改 `General_Ledger`，請先復原；若遺漏資料列，請重新以 `GeneralLedgerTable` 比對 `VendorsTable`（`Status = Dormant` 或 `Related Party = Yes`：`V0005` 11 筆、`V0006` 3 筆），將缺少的 `Journal ID` 不重複附加至 `Unusual_Journal_Review`，再以空白安全 `XLOOKUP`（空白或查無資料回傳 `""`）驗證 `Vendor_Status` 與 `Related_Party`，並以 `IF(OR(...),"Yes","No")` 驗證 `Vendor_Flag`。
 
 </details>
 
 ## 階段 6 — 排列前 5 名並複核
 
-**實作 · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
+**實作 · `Unusual_Journal_Review` / `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
 請依優先順序摘要前 5 個例外項目，包含 Journal ID、金額、異常原因，以及我們應要求補充的佐證。請依已驗證的階段 4–5 例外佐證排列（將重複項目或拆單付款等相關分錄合併分組），不要僅依 Review_Tier 排名。
@@ -249,7 +251,7 @@
 
 _註：`Exposure (SGD)` 顯示絕對曝險金額（與 `Trainer_Answer_Key` 一致），而 `General_Ledger!N3604` 將 `JRN-003600` 儲存為有號貸項 `-1,250,000`。_
 
-`Trainer_Answer_Key` 也列出在**選修延伸 A：Python in Excel** 發現的 `JRN-002551`，以及在**選修延伸 B：Expenses** 發現的 `EXP-00383 / EXP-00384`。
+`Trainer_Answer_Key` 也列出 `JRN-002551`（`General_Ledger` 上的 `THB` `FX Rate` 離群值：`0.041` 對比 `0.039`，差額 `SGD 4,200`），以及在**選修延伸 A：Expenses** 發現的 `EXP-00383 / EXP-00384`。
 
 </details>
 
@@ -280,27 +282,7 @@ _註：`Exposure (SGD)` 顯示絕對曝險金額（與 `Trainer_Answer_Key` 一�
 > [!NOTE]
 > **選修延伸 — 時間不足時可略過。** 每項延伸皆為獨立內容。
 
-## 選修延伸 A — 使用 Python in Excel 進行進階分析
-
-使用同一份 [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) 活頁簿及 `General_Ledger` 工作表。
-
-> [!WARNING]
-> 此延伸需要**已啟用 Python 的 Excel Copilot**。**Formulas → Insert Python** 會開啟 Python 程式碼編輯器，而非自然語言提示語。如果 Copilot 尚未啟用 Python，請略過此延伸。
-
-```text
-在 Excel 中使用 Python 對 GeneralLedgerTable 進行分析：依小時與 Source 分析 Posting Time（繪製圖表），並檢查每種 Currency 的 FX Rate 一致性，以標記任何離群值。
-```
-
-<details>
-<summary><strong>檢查範例 — 選修延伸 A 真實情況</strong></summary>
-
-- **21:00–23:59 有 7 筆資料列，均為 100% Manual：** `JRN-003364`、`JRN-003365`、`JRN-003514`、`JRN-003533`、`JRN-003534`、`JRN-003535` 及 `JRN-003600`。
-- FX 一致性：`SGD = 1.000`（**1,607 筆資料列**）、`MYR = 0.310`（**1,133 筆資料列**）及 `THB = 0.039`（**860 筆中的 859 筆資料列**）。
-- 一筆離群值：**2026-09-30** 的 `JRN-002551`，Manual，**THB 2,100,000 × 0.041 = SGD 86,100**；若使用 `0.039` 則為 **SGD 81,900**，差額為 **SGD 4,200**。
-
-</details>
-
-## 選修延伸 B — Expenses 重複項目
+## 選修延伸 A — Expenses 重複項目
 
 使用同一份 [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) 活頁簿及 `Expenses` 工作表。
 
@@ -309,7 +291,7 @@ _註：`Exposure (SGD)` 顯示絕對曝險金額（與 `Trainer_Answer_Key` 一�
 ```
 
 <details>
-<summary><strong>檢查範例 — 選修延伸 B 真實情況</strong></summary>
+<summary><strong>檢查範例 — 選修延伸 A 真實情況</strong></summary>
 
 - **450** 筆多幣別申報：`SGD` **285**、`THB` **88** 及 `MYR` **77**。
 - 狀態：`Paid` **344**、`Approved` **67** 及 `Submitted` **39**。
@@ -321,7 +303,7 @@ _註：`Exposure (SGD)` 顯示絕對曝險金額（與 `Trainer_Answer_Key` 一�
 
 </details>
 
-## 選修延伸 C — 公司稅複核（第二份活頁簿）
+## 選修延伸 B — 公司稅複核（第二份活頁簿）
 
 活頁簿 `04_Audit_Analytics.xlsx` 的主線已完成。將 [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx) 上傳並於 **OneDrive** 中開啟，並啟用 **Allow editing** 與 **AutoSave**。
 

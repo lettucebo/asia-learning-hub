@@ -22,7 +22,7 @@
 4. 将**三项习惯**融入每一步：**检查工作表 · 将每项判断追溯到来源 · 呈现前先核实**。
 
 > [!NOTE]
-> **直到可选延伸 C 才需要** [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx)。主线期间请勿打开。
+> **直到可选延伸 B 才需要** [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx)。主线期间请勿打开。
 
 ## 阶段 1 — 理解工作簿
 
@@ -194,18 +194,18 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 
 ## 阶段 5 — 查找异常项并核对供应商
 
-**实操 · 切换回 `General_Ledger` + `Vendors`**
+**实操 · `General_Ledger` → `Unusual_Journal_Review` + `Vendors`**
 
 1. 切换回 **`General_Ledger`**，并在 **`GeneralLedgerTable`** 中单击。
 
 ```text
-在 General_Ledger 中找出看起来异常的日记账：在同一 Posting Date 向同一 Vendor ID 过入相同金额、略低于 SGD 25,000 的金额，以及 12 月金额为 SGD 1,000 整数倍（含负数）的 Manual 日记账。说明每项为何异常。
+在 GeneralLedgerTable 中找出符合任一异常模式的日记账：在同一 Posting Date 向同一 Vendor ID 过入相同 Local Amount、Local Amount 从 SGD 24,000（含）起且低于 SGD 25,000，或 12 月金额为 SGD 1,000 整数倍（含负数）的 Manual 日记账。请创建一个名为 Unusual_Journal_Review 的新工作表（不要修改 General_Ledger），每个匹配的 Journal ID 占一行，列出 Journal ID、Posting Date、Vendor ID、Source、Local Amount、Description 及异常原因。
 ```
 
 **跟进**
 
 ```text
-在 Vendors 中查找每个 Vendor ID，并标记 General_Ledger 中与 Dormant 或 Related Party 供应商相关的日记账。
+更新 Unusual_Journal_Review 工作表（不要修改 General_Ledger）：对照 Vendors 工作表中的 VendorsTable 检查 GeneralLedgerTable，找出尚未列入且与 Status = Dormant 或 Related Party = Yes 供应商相关的其余日记账，并将其追加到 Unusual_Journal_Review（避免重复 Journal ID）。然后在 Unusual_Journal_Review 上添加实时公式列：使用 XLOOKUP 按 Vendor ID 查询 VendorsTable 生成 Vendor_Status 和 Related_Party（当 Vendor ID 为空或未找到时返回 ""），并使用 IF 和 OR 生成 Vendor_Flag，当 Vendor_Status = "Dormant" 或 Related_Party = "Yes" 时返回 "Yes"，否则返回 "No"。最后在聊天中按 Vendor ID 报告已标记的总行数。
 ```
 
 <details>
@@ -216,22 +216,24 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 - **同一供应商、同一天、相同金额：** `JRN-003364` 和 `JRN-003365` 各为 **SGD 100,000**，于 **2026-12-15** 过给 `V0007 Harbour Legal`（合计 **200,000**），时间分别为 `23:01` 和 `23:03`。还要检查 **2026-12-28** 过给 `V0001` 的 `JRN-003533`–`JRN-003535`，金额各为 **SGD 24,950**。
 - **略低于 SGD 25,000：** `JRN-003533` 至 `JRN-003535` 是 **2026-12-28** 过给 `V0001 Pacific Freight Solutions` 的三笔延迟条目，每笔 **24,950**，在 `21:10` 至 `21:14` 之间合计 **SGD 74,850**。将其与一次性的、合理且例行的 ERP 发票 `JRN-001198` 比较：后者于 **2026-05-14** 过给 `V0019`，金额为 **SGD 24,485.60**；仅一个低于阈值的孤立数值，本身并不构成拆单付款模式。
 - **12 月金额为 SGD 1,000 整数倍（含负数）的 Manual 条目：** 58 笔中的 4 笔 — `JRN-003364` **100,000**、`JRN-003365` **100,000**、`JRN-003574` **450,000** 和 `JRN-003600` **-1,250,000**。
+- **输出工作表：** 确认已在新 `Unusual_Journal_Review` 工作表中写入（**8 行不重复数据**，每个 `Journal ID` 一行：`JRN-001198`、`JRN-003364`、`JRN-003365`、`JRN-003533`–`JRN-003535`、`JRN-003574`、`JRN-003600`），且 `General_Ledger` 保持未修改。
 
 **跟进**
 
 - **关联方供应商（`V0005`）：** `V0005 Meridian Executive Logistics` 的 `Related Party = Yes`，共有 **11 行**：10 笔金额低于 **25K** 的例行 ERP 发票，另有 **1 笔高于 25K 的异常项**，即 `JRN-003514`，金额 **SGD 99,900**。
 - **休眠供应商（`V0006`）：** `V0006 OldTech Supplies` 的 `Status = Dormant`，共有 **3 行**：1 月/2 月有 2 笔低于 **3.5K** 的小额历史清理项目，另有 **1 笔高于 25K 的异常项**，即 `JRN-003574`，金额 **SGD 450,000**。
+- **工作表状态：** 跟进操作会追加其余 **13 行**供应商条目且不重复 `JRN-003574`，使 `Unusual_Journal_Review` 共计 **21 行不重复数据**（**14 行** `Vendor_Flag = "Yes"`，**7 行** `Vendor_Flag = "No"`），并包含实时 `XLOOKUP`（`Vendor_Status`、`Related_Party`）和 `IF`/`OR`（`Vendor_Flag`）公式；`Vendor ID` 为空的 `JRN-003600` 保持未标记（`"No"` 且无 `#N/A`），且 `General_Ledger` 未被修改。
 
-> 如果 Copilot 漏掉行，请使用针对 `VendorsTable` 中 `Vendor ID` 的 `XLOOKUP`，核对 `Status` 和 `Related Party`。
+> 如果 Copilot 误改了 `General_Ledger`，请先撤销；如果漏掉行，请重新对照 `VendorsTable` 检查 `GeneralLedgerTable`（`Status = Dormant` 或 `Related Party = Yes`：`V0005` 11 行、`V0006` 3 行），将缺失的 `Journal ID` 去重追加到 `Unusual_Journal_Review`，再使用兼容空值的 `XLOOKUP`（为空或未找到时返回 `""`）核对 `Vendor_Status` 和 `Related_Party`，并用 `IF(OR(...),"Yes","No")` 核对 `Vendor_Flag`。
 
 </details>
 
 ## 阶段 6 — 对前 5 项排序并复核
 
-**实操 · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
+**实操 · `Unusual_Journal_Review` / `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
-按优先级总结 General_Ledger 中我的前 5 个异常，并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。按已核实的阶段 4–5 异常证据排序（将重复项或拆分付款等相关条目分组），而不是仅依据 Review_Tier。
+按优先级总结 Unusual_Journal_Review 中我的前 5 个异常（必要时核对 General_Ledger 来源行），并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。按已核实的阶段 4–5 异常证据排序（将重复项或拆分付款等相关条目分组），而不是仅依据 Review_Tier。
 ```
 
 将已核实的前 5 项复制到 `Audit_Findings`，然后打开 `Trainer_Answer_Key` 进行比较并解释差异。
@@ -249,7 +251,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 
 _注：`Exposure (SGD)` 显示绝对风险敞口（与 `Trainer_Answer_Key` 一致），而 `General_Ledger!N3604` 将 `JRN-003600` 存储为带符号贷项 `-1,250,000`。_
 
-`Trainer_Answer_Key` 还列出了在**可选延伸 A：Python in Excel** 中发现的 `JRN-002551`，以及在**可选延伸 B：Expenses** 中发现的 `EXP-00383 / EXP-00384`。
+`Trainer_Answer_Key` 还列出了 `JRN-002551`（`General_Ledger` 中 `THB` 的 `FX Rate` 异常值：`0.041` 对比 `0.039`，差异 `SGD 4,200`），以及在**可选延伸 A：Expenses** 中发现的 `EXP-00383 / EXP-00384`。
 
 </details>
 
@@ -280,27 +282,7 @@ _注：`Exposure (SGD)` 显示绝对风险敞口（与 `Trainer_Answer_Key` 一�
 > [!NOTE]
 > **可选延伸 — 时间不足时可跳过。**各延伸内容彼此独立。
 
-## 可选延伸 A — 使用 Python in Excel 进行高级分析
-
-使用同一份 [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) 工作簿和 `General_Ledger` 工作表。
-
-> [!WARNING]
-> 此项需要**启用 Python 的 Copilot in Excel**。**Formulas → Insert Python** 会打开 Python 代码编辑器，而不是自然语言提示界面。如未启用 Copilot 中的 Python，请跳过此延伸内容。
-
-```text
-在 Excel 中使用 Python 分析 General_Ledger 的 GeneralLedgerTable，按小时和 Source 分析 Posting Time（绘制图表），并检查每个 Currency 的 FX Rate 一致性，以标记任何异常值。
-```
-
-<details>
-<summary><strong>核对示例 — 可选延伸 A 标准结果</strong></summary>
-
-- **21:00–23:59 有 7 行，且 100% 为 Manual：**`JRN-003364`、`JRN-003365`、`JRN-003514`、`JRN-003533`、`JRN-003534`、`JRN-003535` 和 `JRN-003600`。
-- FX 一致性：`SGD = 1.000`（**1,607 行**）、`MYR = 0.310`（**1,133 行**）和 `THB = 0.039`（**860 行中的 859 行**）。
-- 1 个异常值：`JRN-002551`，日期 **2026-09-30**、Manual、**THB 2,100,000 × 0.041 = SGD 86,100**；相较于按 `0.039` 计算的 **SGD 81,900**，差异为 **SGD 4,200**。
-
-</details>
-
-## 可选延伸 B — Expenses 重复项
+## 可选延伸 A — Expenses 重复项
 
 使用同一份 [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) 工作簿和 `Expenses` 工作表。
 
@@ -309,7 +291,7 @@ _注：`Exposure (SGD)` 显示绝对风险敞口（与 `Trainer_Answer_Key` 一�
 ```
 
 <details>
-<summary><strong>核对示例 — 可选延伸 B 标准结果</strong></summary>
+<summary><strong>核对示例 — 可选延伸 A 标准结果</strong></summary>
 
 - **450** 笔多币种报销：`SGD` **285**、`THB` **88** 和 `MYR` **77**。
 - 状态：`Paid` **344**、`Approved` **67** 和 `Submitted` **39**。
@@ -321,7 +303,7 @@ _注：`Exposure (SGD)` 显示绝对风险敞口（与 `Trainer_Answer_Key` 一�
 
 </details>
 
-## 可选延伸 C — 企业所得税复核（第二份工作簿）
+## 可选延伸 B — 企业所得税复核（第二份工作簿）
 
 主线 `04_Audit_Analytics.xlsx` 已完成。将 [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx) 上传至 **OneDrive** 并打开，同时启用 **Allow editing** 和 **AutoSave**。
 

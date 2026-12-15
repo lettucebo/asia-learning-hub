@@ -102,26 +102,26 @@ Manual 仕訳の月別 Count を示すグラフを作成し、ピボットテー
 
 ## 11. Stage 5 — 例外を探索し、ベンダーを確認する（プロンプト）
 
-- **対象：** `General_Ledger`
+- **対象：** `General_Ledger`；`Unusual_Journal_Review` を作成
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 - **状態：** Stage 5 の前に `General_Ledger` へ戻ります。
 
 ```text
-同じ転記日に同じベンダーへ計上された同額の仕訳、SGD 25,000 をわずかに下回る金額の仕訳、12 月の丸め金額の Manual 仕訳など、異常の可能性がある仕訳を見つけ、それぞれが異常と考えられる理由を説明してください。
+GeneralLedgerTable で次のいずれかの異常パターンに該当する仕訳を見つけてください：同じ Posting Date に同じ Vendor ID へ計上された同じ Local Amount、Local Amount が SGD 24,000 以上 SGD 25,000 未満の仕訳、または 12 月の SGD 1,000 の整数倍（負の金額を含む）の Manual 仕訳。Unusual_Journal_Review という新しいワークシートを作成し（General_Ledger は変更しないでください）、該当する Journal ID ごとに 1 行で、Journal ID、Posting Date、Vendor ID、Source、Local Amount、Description、異常と考えられる理由を一覧表示してください。
 ```
 
 ## 12. Stage 5 — 例外を探索し、ベンダーを確認する（フォローアップ）
 
-- **対象：** `General_Ledger` と `Vendors`
+- **対象：** `Unusual_Journal_Review`（`General_Ledger` と `Vendors` を参照；`General_Ledger` は変更しない）
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-Vendors ワークシートで各 Vendor ID を参照し、Dormant または Related Party に該当するベンダーに関連付けられた仕訳にフラグを付けてください。
+Unusual_Journal_Review ワークシートを更新してください（General_Ledger は変更しないでください）。Vendors ワークシートの VendorsTable と GeneralLedgerTable を照合し、Status = Dormant または Related Party = Yes のベンダーに関連付けられた未記載の仕訳があれば Unusual_Journal_Review に追記してください（Journal ID が重複しないようにしてください）。次に Unusual_Journal_Review で、Vendor ID に対して VendorsTable を参照する XLOOKUP のライブ数式で Vendor_Status と Related_Party を追加し（Vendor ID が空白または一致しない場合は "" を返す）、さらに IF と OR を使って Vendor_Status = "Dormant" または Related_Party = "Yes" の場合に "Yes"、それ以外は "No" を返す Vendor_Flag 列を追加してください。最後に、フラグが付いた Vendor ID ごとの合計行数をチャットで報告してください。
 ```
 
 ## 13. Stage 6 — 上位 5 件を優先順位付けし、レビューする（プロンプト）
 
-- **対象：** `General_Ledger` と `Audit_Findings`
+- **対象：** `Unusual_Journal_Review`、`General_Ledger` と `Audit_Findings`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
@@ -130,17 +130,7 @@ Vendors ワークシートで各 Vendor ID を参照し、Dormant または Rela
 
 - **状態：** `Trainer_Answer_Key` を開く前に、上位 5 件を `Audit_Findings` に手動でコピーします。
 
-## 14. 任意演習 A — Python in Excel を使った高度な分析（プロンプト）
-
-- **対象：** `General_Ledger`
-- **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
-- **状態：** 任意演習 A の前に `General_Ledger` へ戻ります。
-
-```text
-GeneralLedgerTable に対して Python in Excel を使用し、Posting Time を時間帯別および Source 別に分析してグラフを作成し、各 Currency の FX Rate の整合性を確認して外れ値にフラグを付けてください。
-```
-
-## 15. 任意演習 B — Expenses の重複（プロンプト）
+## 14. 任意演習 A — Expenses の重複（プロンプト）
 
 - **対象：** `Expenses` — `ExpensesTable`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -149,17 +139,17 @@ GeneralLedgerTable に対して Python in Excel を使用し、Posting Time を�
 ExpensesTable で重複する請求と、Approver が Employee ID と一致する請求（自己承認フラグ）を検出してください。
 ```
 
-## 16. 任意演習 C — 法人税レビュー：Tax_Adjustments（プロンプト）
+## 15. 任意演習 B — 法人税レビュー：Tax_Adjustments（プロンプト）
 
 - **対象：** `Tax_Adjustments`
 - **ファイル：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)
-- **状態：** 任意演習 C になってから `05_Corporate_Tax_Computation.xlsx` を開きます。
+- **状態：** 任意演習 B になってから `05_Corporate_Tax_Computation.xlsx` を開きます。
 
 ```text
 監査シニアとして回答してください。Tax_Adjustments ワークシートで、Evidence Status が Provided ではない項目を一覧にし、まだ必要な証跡と、各項目が記載されている行を示してください。これらは研修用の前提であり、税務助言ではないと明記してください。
 ```
 
-## 17. 任意演習 C — 法人税レビュー：Review_Summary（プロンプト）
+## 16. 任意演習 B — 法人税レビュー：Review_Summary（プロンプト）
 
 - **対象：** `Review_Summary`
 - **ファイル：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)

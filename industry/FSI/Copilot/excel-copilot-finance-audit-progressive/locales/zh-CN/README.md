@@ -61,9 +61,8 @@ flowchart LR
 
 可选的演示后延伸内容：
 
-- **可选 A — 在 04 中使用 Python in Excel：**在 [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) 中使用 Python 量化所选模式。
-- **可选 B — 在 04 中检查 Expenses 重复项：**在 [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) 中调查重复和反复报销。
-- **可选 C — 企业所得税：**将该复核方法应用于 [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)。
+- **可选 A — 在 04 中检查 Expenses 重复项：**在 [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) 中调查重复和反复报销。
+- **可选 B — 企业所得税：**将该复核方法应用于 [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)。
 
 ## 演示成果
 
@@ -80,7 +79,6 @@ flowchart LR
 - Microsoft 365 Copilot 许可证。
 - 桌面版或网页版 Excel。
 - 已启用 AutoSave 和 **Allow editing** 的 OneDrive 或 SharePoint。
-- 可选 A 需要 Python in Excel 功能。
 
 ## 本套材料文件
 
@@ -90,7 +88,7 @@ flowchart LR
 | [`./prompt-pack.md`](./prompt-pack.md) | 每个阶段可直接使用的提示词。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | 引导提示、节奏安排和复核指引。 |
 | [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) | **409 KB**；3,600 笔总账分录 + 450 笔 Expenses + 25 家 Vendors + 16 名 Employees + Budget vs Actual + `Audit_Findings` + `Trainer_Answer_Key`。 |
-| [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**；仅用于可选 C。 |
+| [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**；仅用于可选 B。 |
 | 本地化文档 | [English（`../../README.md`）](../../README.md) 是主要权威版本；翻译版本：[简体中文](./README.md) · [繁體中文](../zh-TW/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md)。 |
 
 ## 快速参考

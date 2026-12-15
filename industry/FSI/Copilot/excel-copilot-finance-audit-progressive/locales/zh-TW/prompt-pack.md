@@ -103,26 +103,26 @@
 
 ## 11. 階段 5 — 找出例外項目並檢查供應商（提示語）
 
-- **位置：** `General_Ledger`
+- **位置：** `General_Ledger`；建立 `Unusual_Journal_Review`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 - **狀態：** 階段 5 前回到 `General_Ledger`。
 
 ```text
-請找出看似異常的分錄：在同一 Posting Date 將相同金額過帳至同一 Vendor ID、略低於 SGD 25,000 的金額，以及 12 月金額為 SGD 1,000 整數倍（含負數）的 Manual 分錄。說明每項為何異常。
+請在 GeneralLedgerTable 中找出符合任一異常型態的分錄：在同一 Posting Date 將相同 Local Amount 過帳至同一 Vendor ID、Local Amount 介於 SGD 24,000（含）至低於 SGD 25,000，或 12 月金額為 SGD 1,000 整數倍（含負數）的 Manual 分錄。請建立名為 Unusual_Journal_Review 的新工作表（請勿修改 General_Ledger），每個符合的 Journal ID 佔一列，列出 Journal ID、Posting Date、Vendor ID、Source、Local Amount、Description 及異常原因。
 ```
 
 ## 12. 階段 5 — 找出例外項目並檢查供應商（追問）
 
-- **位置：** `General_Ledger` 與 `Vendors`
+- **位置：** `Unusual_Journal_Review`（讀取 `General_Ledger` 與 `Vendors`；請勿修改 `General_Ledger`）
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-請在 Vendors 工作表中查詢每個 Vendor ID，並將連結至 Status = Dormant 或 Related Party = Yes 的供應商的分錄加上旗標。
+請更新 Unusual_Journal_Review 工作表（請勿修改 General_Ledger）：針對 Vendors 工作表中的 VendorsTable 檢查 GeneralLedgerTable，找出尚未列入且連結至 Status = Dormant 或 Related Party = Yes 供應商的所有其餘分錄，並附加至 Unusual_Journal_Review（避免重複 Journal ID）。接著在 Unusual_Journal_Review 新增即時公式欄位：使用 XLOOKUP 依 Vendor ID 查詢 VendorsTable 建立 Vendor_Status 與 Related_Party（當 Vendor ID 為空白或查無資料時回傳 ""），並使用 IF 與 OR 建立 Vendor_Flag，當 Vendor_Status = "Dormant" 或 Related_Party = "Yes" 時回傳 "Yes"，否則回傳 "No"。最後在聊天視窗依 Vendor ID 回報加上旗標的總筆數。
 ```
 
 ## 13. 階段 6 — 排列前 5 名並複核（提示語）
 
-- **位置：** `General_Ledger` 與 `Audit_Findings`
+- **位置：** `Unusual_Journal_Review`、`General_Ledger` 與 `Audit_Findings`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
@@ -131,17 +131,7 @@
 
 - **狀態：** 開啟 `Trainer_Answer_Key` 前，先手動將前 5 名複製至 `Audit_Findings`。
 
-## 14. 選修延伸 A — 使用 Python in Excel 進行進階分析（提示語）
-
-- **位置：** `General_Ledger`
-- **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
-- **狀態：** 選修 A 前回到 `General_Ledger`。
-
-```text
-在 Excel 中使用 Python 對 GeneralLedgerTable 進行分析：依小時與 Source 分析 Posting Time（繪製圖表），並檢查每種 Currency 的 FX Rate 一致性，以標記任何離群值。
-```
-
-## 15. 選修延伸 B — Expenses 重複項目（提示語）
+## 14. 選修延伸 A — Expenses 重複項目（提示語）
 
 - **位置：** `Expenses` — `ExpensesTable`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -150,17 +140,17 @@
 請在 ExpensesTable 中找出重複申報，以及 Approver 等於 Employee ID 的申報（自行核准旗標）。
 ```
 
-## 16. 選修延伸 C — 公司稅複核：Tax_Adjustments（提示語）
+## 15. 選修延伸 B — 公司稅複核：Tax_Adjustments（提示語）
 
 - **位置：** `Tax_Adjustments`
 - **檔案：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)
-- **狀態：** 僅在選修 C 開啟 `05_Corporate_Tax_Computation.xlsx`。
+- **狀態：** 僅在選修 B 開啟 `05_Corporate_Tax_Computation.xlsx`。
 
 ```text
 請以資深稽核員身分，在 Tax_Adjustments 工作表中列出 Evidence Status 不是 Provided 的項目、仍需的佐證，以及各項所在的資料列。請註明這些是訓練假設，而非稅務意見。
 ```
 
-## 17. 選修延伸 C — 公司稅複核：Review_Summary（提示語）
+## 16. 選修延伸 B — 公司稅複核：Review_Summary（提示語）
 
 - **位置：** `Review_Summary`
 - **檔案：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)

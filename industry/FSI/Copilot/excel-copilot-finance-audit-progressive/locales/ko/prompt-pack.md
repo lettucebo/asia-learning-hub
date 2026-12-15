@@ -102,26 +102,26 @@ GeneralLedgerTable에서 새 워크시트에 피벗 테이블을 만들고, 행�
 
 ## 11. 5단계 — 예외 항목 및 공급업체 확인(프롬프트)
 
-- **위치:** `General_Ledger`
+- **위치:** `General_Ledger`; `Unusual_Journal_Review` 생성
 - **파일:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 - **상태:** 5단계 전에 `General_Ledger`로 돌아가세요.
 
 ```text
-비정상적으로 보이는 분개 항목을 찾아 주세요. 같은 Posting Date에 동일한 공급업체로 동일한 금액이 전기된 항목, SGD 25,000 바로 아래의 금액, 12월의 SGD 1,000 정수배(음수 포함) Manual 항목을 대상으로 각 항목이 비정상인 이유를 설명해 주세요.
+GeneralLedgerTable에서 다음 비정상 패턴 중 하나 이상에 해당하는 분개 항목을 찾아 주세요: 같은 Posting Date에 동일한 Vendor ID로 동일한 Local Amount가 전기된 항목, Local Amount가 SGD 24,000 이상 SGD 25,000 미만인 항목, 또는 12월의 SGD 1,000 정수배(음수 포함) Manual 항목. Unusual_Journal_Review라는 새 워크시트를 만들고(General_Ledger는 수정하지 마세요), 일치하는 Journal ID당 한 행씩 Journal ID, Posting Date, Vendor ID, Source, Local Amount, Description과 비정상인 이유를 정리해 주세요.
 ```
 
 ## 12. 5단계 — 예외 항목 및 공급업체 확인(후속 질문)
 
-- **위치:** `General_Ledger` 및 `Vendors`
+- **위치:** `Unusual_Journal_Review`(`General_Ledger` 및 `Vendors` 참조; `General_Ledger` 수정 금지)
 - **파일:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-Vendors 워크시트에서 각 Vendor ID를 조회하고 Dormant 상태이거나 Related Party인 공급업체와 연결된 분개 항목에 플래그를 지정해 주세요.
+Unusual_Journal_Review 워크시트를 업데이트해 주세요(General_Ledger는 수정하지 마세요): Vendors 워크시트의 VendorsTable과 GeneralLedgerTable을 대조해 Status = Dormant이거나 Related Party = Yes인 공급업체와 연결된 나머지 분개 항목 중 아직 목록에 없는 항목을 Unusual_Journal_Review에 추가해 주세요(Journal ID 중복 금지). 그런 다음 Unusual_Journal_Review에 라이브 수식 열을 추가해 주세요: Vendor ID로 VendorsTable을 조회하는 XLOOKUP으로 Vendor_Status와 Related_Party를 만들고(Vendor ID가 비어 있거나 일치하지 않으면 "" 반환), IF와 OR를 사용해 Vendor_Status = "Dormant" 또는 Related_Party = "Yes"이면 "Yes", 그렇지 않으면 "No"를 반환하는 Vendor_Flag 열을 추가해 주세요. 마지막으로 플래그가 지정된 Vendor ID별 총 행 수를 채팅으로 보고해 주세요.
 ```
 
 ## 13. 6단계 — 상위 5개 우선순위 지정 및 검토(프롬프트)
 
-- **위치:** `General_Ledger` 및 `Audit_Findings`
+- **위치:** `Unusual_Journal_Review`, `General_Ledger` 및 `Audit_Findings`
 - **파일:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
@@ -130,17 +130,7 @@ Journal ID, 금액, 비정상인 이유와 요청해야 할 증빙을 포함해 
 
 - **상태:** `Trainer_Answer_Key`를 열기 전에 상위 5개를 수동으로 `Audit_Findings`에 복사하세요.
 
-## 14. 선택 확장 A — Excel에서 Python 고급 분석(프롬프트)
-
-- **위치:** `General_Ledger`
-- **파일:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
-- **상태:** 선택 A 전에 `General_Ledger`로 돌아가세요.
-
-```text
-Python in Excel을 사용해 GeneralLedgerTable의 Posting Time을 시간대와 Source별로 분석하고 차트로 표시한 뒤, 각 Currency의 FX Rate 일관성을 확인해 이상값에 플래그를 지정해 주세요.
-```
-
-## 15. 선택 확장 B — Expenses 중복(프롬프트)
+## 14. 선택 확장 A — Expenses 중복(프롬프트)
 
 - **위치:** `Expenses` — `ExpensesTable`
 - **파일:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -149,17 +139,17 @@ Python in Excel을 사용해 GeneralLedgerTable의 Posting Time을 시간대와 
 ExpensesTable에서 중복 경비 청구와 Approver가 Employee ID와 같은 청구(자가 승인 플래그)를 찾아 주세요.
 ```
 
-## 16. 선택 확장 C — 법인세 검토: Tax_Adjustments(프롬프트)
+## 15. 선택 확장 B — 법인세 검토: Tax_Adjustments(프롬프트)
 
 - **위치:** `Tax_Adjustments`
 - **파일:** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)
-- **상태:** `05_Corporate_Tax_Computation.xlsx`는 선택 C에서만 여세요.
+- **상태:** `05_Corporate_Tax_Computation.xlsx`는 선택 B에서만 여세요.
 
 ```text
 감사 시니어 역할을 수행해 주세요. Tax_Adjustments 워크시트에서 Evidence Status가 Provided가 아닌 항목을 찾아, 아직 필요한 증빙과 해당 행을 나열해 주세요. 이는 세무 자문이 아니라 교육용 가정이라고 명시해 주세요.
 ```
 
-## 17. 선택 확장 C — 법인세 검토: Review_Summary(프롬프트)
+## 16. 선택 확장 B — 법인세 검토: Review_Summary(프롬프트)
 
 - **위치:** `Review_Summary`
 - **파일:** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)

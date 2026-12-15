@@ -61,9 +61,8 @@ flowchart LR
 
 선택적 데모 후 확장:
 
-- **선택 A — 04에서 Python in Excel 사용:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)에서 선택한 패턴을 Python으로 정량화합니다.
-- **선택 B — 04의 Expenses 중복:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)에서 중복 및 반복 비용 청구를 조사합니다.
-- **선택 C — 법인세:** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)에 동일한 검토 방식을 적용합니다.
+- **선택 A — 04의 Expenses 중복:** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)에서 중복 및 반복 비용 청구를 조사합니다.
+- **선택 B — 법인세:** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)에 동일한 검토 방식을 적용합니다.
 
 ## 데모 결과
 
@@ -80,7 +79,6 @@ flowchart LR
 - Microsoft 365 Copilot 라이선스.
 - 데스크톱 또는 웹용 Excel.
 - AutoSave와 **편집 허용(Allow editing)**이 활성화된 OneDrive 또는 SharePoint.
-- 선택 A를 위한 선택적 Python in Excel 기능.
 
 ## 패키지 파일
 
@@ -90,7 +88,7 @@ flowchart LR
 | [`./prompt-pack.md`](./prompt-pack.md) | 각 단계에서 즉시 사용할 수 있는 프롬프트. |
 | [`./instructor-guide.md`](./instructor-guide.md) | 진행 요령, 시간 배분 및 검토 지침. |
 | [`../../data-files/04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) | **409 KB**; 3,600 GL + 450 Expenses + 25 Vendors + 16 Employees + Budget vs Actual + `Audit_Findings` + `Trainer_Answer_Key`. |
-| [`../../data-files/05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**; 선택 C 전용. |
+| [`../../data-files/05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**; 선택 B 전용. |
 | 영어 원본 ([`../../README.md`](../../README.md)) | **주요 권위 버전(primary authoritative version)**입니다. 이 한국어 문서는 번역본입니다. |
 | 현지화 문서 | 번역본: [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [日本語](../ja/README.md) · [한국어](./README.md). |
 
