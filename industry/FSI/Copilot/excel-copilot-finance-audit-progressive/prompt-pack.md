@@ -28,7 +28,7 @@ Which columns in this table could help us spot unusual manual journals, and whic
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
 
 ```text
-Highlight cells in Local Amount that are greater than 50,000 or less than -50,000 in light red fill with dark red text.
+Highlight cells in Local Amount that are greater than 10,000 or less than -10,000 in light red fill with dark red text.
 ```
 
 ## 4. Stage 2 — Basic editing: Highlight, filter and sort (Follow-up)

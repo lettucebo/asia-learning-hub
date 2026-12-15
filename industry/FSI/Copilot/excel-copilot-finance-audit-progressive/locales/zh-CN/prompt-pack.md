@@ -30,7 +30,7 @@
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-在 General_Ledger 中，将 Local Amount 大于 50,000 或小于 -50,000 的单元格突出显示，使用浅红色填充和深红色文字。
+在 General_Ledger 中，将 Local Amount 大于 10,000 或小于 -10,000 的单元格突出显示，使用浅红色填充和深红色文字。
 ```
 
 ## 4. 阶段 2 — 基础编辑：突出显示、筛选与排序（跟进）

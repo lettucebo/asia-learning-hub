@@ -56,7 +56,7 @@ Which columns in this table could help us spot unusual manual journals, and whic
 **Demo / Warm-up · `General_Ledger`**
 
 ```text
-Highlight cells in Local Amount that are greater than 50,000 or less than -50,000 in light red fill with dark red text.
+Highlight cells in Local Amount that are greater than 10,000 or less than -10,000 in light red fill with dark red text.
 ```
 
 **Follow-up**
@@ -68,10 +68,10 @@ Filter the table to show only Source = Manual and sort by Local Amount from larg
 <details>
 <summary><strong>Check example — Stage 2 ground truth</strong></summary>
 
-- The rule highlights **14 rows total: 11 positive + 3 negative**. Existing **Data Bars on column N stay intact**.
+- The rule highlights **230 rows total: 214 positive + 16 negative**. Existing **Data Bars on column N stay intact**.
 - Legitimate large examples include `JRN-003060` (**SGD 112,640.50**, renovation), `JRN-001799` (**SGD 94,320.85**, stock receipt), `JRN-002963` (**-84,250.30**, 11.11 sales) and `JRN-003158` (**-68,420.55**, Black Friday).
 - Major anomalies include `JRN-003574` (**450,000**), `JRN-003364` and `JRN-003365` (**100,000** each), `JRN-003514` (**99,900**), `JRN-002551` (**86,100**) and `JRN-003600` (**-1,250,000**).
-- Keeping the **less than -50,000** branch matters: otherwise the rule misses `JRN-003600`.
+- Keeping the **less than -10,000** branch matters: otherwise the rule misses `JRN-003600`.
 - `Source = Manual` returns **320 rows**. Sorted descending, the top three positive entries are `JRN-003574` (**450,000**), `JRN-003364` (**100,000**) and `JRN-003365` (**100,000**). The most negative is `JRN-003600` (**-1,250,000**).
 
 </details>

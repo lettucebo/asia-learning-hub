@@ -50,7 +50,7 @@
 
 ### Stage 2 — Highlight, filter & sort
 
-- **Say:** Highlight `>50,000` or `<-50,000`: the check hits `14` rows (`11` positive and `3` negative). The result mixes normal large ERP, 11.11 and Black Friday entries with anomalies: `JRN-003574` at `450,000` and `JRN-003600` at `-1,250,000`. Within `Manual`, descending `Local Amount` gives `JRN-003574`, `JRN-003364` and `JRN-003365`; the most negative is `JRN-003600`.
+- **Say:** Highlight `>10,000` or `<-10,000`: the check hits `230` rows (`214` positive and `16` negative). The result mixes normal large ERP, 11.11 and Black Friday entries with anomalies: `JRN-003574` at `450,000` and `JRN-003600` at `-1,250,000`. Within `Manual`, descending `Local Amount` gives `JRN-003574`, `JRN-003364` and `JRN-003365`; the most negative is `JRN-003600`.
 - **Ask:** “Which highlights are explainable by business activity, and which need evidence?”
 - **Watch for:** Clear all filters and restore `Journal ID` A→Z sort before Stage 3.
 
