@@ -39,15 +39,20 @@ Which columns in this table could help us spot unusual manual journals, and whic
 ```
 
 <details>
-<summary><strong>Check example — Stage 1 ground truth</strong></summary>
+<summary><strong>Check example — Stage 1 ground truth (Main prompt and Follow-up)</strong></summary>
 
-- **3,600** chronological rows from **2026-01-01** to **2026-12-31**.
+**Main prompt**
+
+- **Date range and rows:** **3,600** chronological rows (`2026-01-01` to `2026-12-31`).
 - **Source:** `POS` **1,510**; `E-commerce` **1,000**; `ERP` **770**; `Manual` **320**.
 - **Entity:** `SG` **1,607** (`SGD`); `MY` **1,133** (`MYR`); `TH` **860** (`THB`).
-- `Local Amount` is already converted to `SGD`, with **2,256 positive** and **1,344 negative** rows; the range is **-1,250,000 to 450,000**.
-- `Posting Time` is stored as text and ranges from **08:00 to 23:48**.
-- Data quirks: **2,345** rows have a blank `Vendor ID`; **427** rows have `Document Date` earlier than `Posting Date`; **1** row has `Reversal = Yes` (`JRN-003600`).
-- Reference sheets: `Chart_of_Accounts` (**15**), `Vendors` (**25**), `Employees` (**16**), `Expenses` (**450**), `Budget_vs_Actual` (**12 months**) and `Audit_Findings` (**empty output**).
+- **Amounts and timestamps:** `Local Amount` converted to `SGD` (**2,256 positive**, **1,344 negative**; range **-1,250,000 to 450,000**); `Posting Time` stored as text (**08:00** to **23:48**).
+- **Data quirks:** **2,345** blank `Vendor ID`; **427** `Document Date` earlier than `Posting Date`; **1** `Reversal = Yes` (`JRN-003600`).
+
+**Follow-up**
+
+- **Columns for spotting unusual Manual journals:** `Source` (filter `Manual`), `Local Amount` (large, negative, round, or just-below-threshold values), `Prepared By` and `Approved By` (self-approval), `Posting Time` (late postings), `Posting Date` and `Document Date` (year-end clustering or backdating), `Vendor ID` (cross-check against `Vendors`), `Currency` and `FX Rate` (FX outliers), `Reversal` (credit reversals), and `Description` (context).
+- **Reference sheets (excluding `Trainer_Answer_Key`):** `Chart_of_Accounts` (**15**), `Vendors` (**25**), `Employees` (**16**), `Expenses` (**450**), and `Budget_vs_Actual` (**12 months**); `Audit_Findings` is the empty participant output sheet (not a reference data sheet).
 
 </details>
 
@@ -66,13 +71,18 @@ Filter the table to show only Source = Manual and sort by Local Amount from larg
 ```
 
 <details>
-<summary><strong>Check example — Stage 2 ground truth</strong></summary>
+<summary><strong>Check example — Stage 2 ground truth (Main prompt and Follow-up)</strong></summary>
 
-- The rule highlights **14 rows total: 11 positive + 3 negative**. Existing **Data Bars on column N stay intact**.
-- Legitimate large examples include `JRN-003060` (**SGD 112,640.50**, renovation), `JRN-001799` (**SGD 94,320.85**, stock receipt), `JRN-002963` (**-84,250.30**, 11.11 sales) and `JRN-003158` (**-68,420.55**, Black Friday).
-- Major anomalies include `JRN-003574` (**450,000**), `JRN-003364` and `JRN-003365` (**100,000** each), `JRN-003514` (**99,900**), `JRN-002551` (**86,100**) and `JRN-003600` (**-1,250,000**).
-- Keeping the **less than -50,000** branch matters: otherwise the rule misses `JRN-003600`.
-- `Source = Manual` returns **320 rows**. Sorted descending, the top three positive entries are `JRN-003574` (**450,000**), `JRN-003364` (**100,000**) and `JRN-003365` (**100,000**). The most negative is `JRN-003600` (**-1,250,000**).
+**Main prompt**
+
+- **Highlighted rows:** The rule highlights **14 rows total: 11 positive + 3 negative**. Existing **Data Bars on column N stay intact**.
+- **Legitimate large examples:** `JRN-003060` (**SGD 112,640.50**, renovation), `JRN-001799` (**SGD 94,320.85**, stock receipt), `JRN-002963` (**-84,250.30**, 11.11 sales) and `JRN-003158` (**-68,420.55**, Black Friday).
+- **Major anomalies:** `JRN-003574` (**450,000**), `JRN-003364` and `JRN-003365` (**100,000** each), `JRN-003514` (**99,900**), `JRN-002551` (**86,100**) and `JRN-003600` (**-1,250,000**).
+- **Negative branch check:** Keeping the **less than -50,000** branch matters: otherwise the rule misses `JRN-003600`.
+
+**Follow-up**
+
+- **Filtered and sorted Manual entries:** `Source = Manual` returns **320 rows**. Sorted descending, the top three positive entries are `JRN-003574` (**450,000**), `JRN-003364` (**100,000**) and `JRN-003365` (**100,000**). The most negative is `JRN-003600` (**-1,250,000**).
 
 </details>
 
@@ -100,14 +110,21 @@ Explain the formula in the Late_Posting column step by step, and verify what it 
 ```
 
 <details>
-<summary><strong>Check example — Stage 3 ground truth</strong></summary>
+<summary><strong>Check example — Stage 3 ground truth (Main prompt and Follow-ups)</strong></summary>
 
-- `Self_Approved = Yes`: **2 rows** — `JRN-003005` (`E007`, **SGD 18,420**, `10:05`) and `JRN-003514` (`E001`, **SGD 99,900**, `22:55`).
-- `Late_Posting = Yes` (`> 20:00`): **165 rows** across all sources, including **51 Manual** rows.
-- Manual + self-approved + late: **1 row** — `JRN-003514`, `Expedited year-end cross-border distribution charter - Inv MEL-261231`, **SGD 99,900**.
-- Exact `20:00` edge cases must return **No**: `JRN-001658` (Manual), `JRN-000974` (POS) and `JRN-002152` (E-commerce).
+**Main prompt**
 
-If text-time comparison misbehaves, use this fallback in the table: `=IF(TIMEVALUE([@[Posting Time]])>TIME(20,0,0),"Yes","No")`.
+- **`Self_Approved = Yes`:** **2 rows** — `JRN-003005` (`E007`, **SGD 18,420**, `10:05`) and `JRN-003514` (`E001`, **SGD 99,900**, `22:55`).
+- **`Late_Posting = Yes` (`> 20:00`):** **165 rows** across all sources, including **51 Manual** rows.
+- **Fallback formula:** If text-time comparison misbehaves, use this fallback in the table: `=IF(TIMEVALUE([@[Posting Time]])>TIME(20,0,0),"Yes","No")`.
+
+**Follow-up 1**
+
+- **Manual + self-approved + late:** **1 row** — `JRN-003514`, `Expedited year-end cross-border distribution charter - Inv MEL-261231`, **SGD 99,900**.
+
+**Follow-up 2**
+
+- **Exact `20:00` boundary check:** Strict `>` comparison (`TIME(20,0,0)` with `TIMEVALUE` parsing text timestamps) means exactly `20:00` returns **No** — `JRN-001658` (Manual), `JRN-000974` (POS) and `JRN-002152` (E-commerce).
 
 </details>
 
@@ -129,7 +146,9 @@ Create a chart showing monthly Count of Manual journals and explain which month 
 ```
 
 <details>
-<summary><strong>Check example — Stage 4 ground truth</strong></summary>
+<summary><strong>Check example — Stage 4 ground truth (Main prompt and Follow-up)</strong></summary>
+
+**Main prompt**
 
 The PivotTable covers **3,600 rows** and a net `Sum of Local Amount` of **SGD 5,706,104.51**.
 
@@ -140,13 +159,15 @@ The PivotTable covers **3,600 rows** and a net `Sum of Local Amount` of **SGD 5,
 | POS | 402,629.61 |
 | E-commerce | 113,848.56 |
 
+**Follow-up**
+
 **December stands out clearly:**
 
-- **410** total journals, including **58 Manual journals** — more than double the **22–25 Manual journals per month** in January–November.
-- December is the **only month with a negative Manual net**, at **-211,052.53**, versus **+14,050.83 to +205,729.04** in January–November.
-- This drags the all-source December net to the year's lowest month, **+239,890.55**.
-- Audit tip: the full-year Manual net of **SGD 632,797.87** hides **SGD 4,064,780.99** in gross absolute volume (over 6× net), because `-1,250,000` offsets large debits.
-- Optional comparison: the `Budget_vs_Actual` worksheet shows **SGD 151.8M** FY2026 actual revenue and **SGD 39.6M** actual opex, with a pre-built monthly **Revenue Budget vs Actual** chart.
+- **Volume spike:** **410** total journals, including **58 Manual journals** — more than double the **22–25 Manual journals per month** in January–November.
+- **Negative Manual net:** December is the **only month with a negative Manual net**, at **-211,052.53**, versus **+14,050.83 to +205,729.04** in January–November.
+- **All-source impact:** This drags the all-source December net to the year's lowest month, **+239,890.55**.
+- **Audit tip:** The full-year Manual net of **SGD 632,797.87** hides **SGD 4,064,780.99** in gross absolute volume (over 6× net), because `-1,250,000` offsets large debits.
+- **Optional comparison:** The `Budget_vs_Actual` worksheet shows **SGD 151.8M** FY2026 actual revenue and **SGD 39.6M** actual opex, with a pre-built monthly **Revenue Budget vs Actual** chart.
 
 </details>
 
@@ -167,13 +188,18 @@ Look up each Vendor ID in the Vendors sheet and flag journal entries linked to v
 ```
 
 <details>
-<summary><strong>Check example — Stage 5 ground truth</strong></summary>
+<summary><strong>Check example — Stage 5 ground truth (Main prompt and Follow-up)</strong></summary>
+
+**Main prompt**
 
 - **Same vendor, same day, same amount:** `JRN-003364` and `JRN-003365` are each **SGD 100,000** to `V0007 Harbour Legal` on **2026-12-15** (**200,000 total**), at `23:01` and `23:03`. Also check `JRN-003533`–`JRN-003535` to `V0001` on **2026-12-28** for **SGD 24,950 each**.
 - **Just below SGD 25,000:** `JRN-003533` to `JRN-003535` are three late entries to `V0001 Pacific Freight Solutions` on **2026-12-28**, each **24,950**, totalling **SGD 74,850** between `21:10` and `21:14`. Compare the one-off, benign routine ERP invoice `JRN-001198` on **2026-05-14** to `V0019` for **SGD 24,485.60**: an isolated value below a threshold is not itself a split-payment pattern.
 - **Round-number Manual entries in December:** **4 of 58** — `JRN-003364` **100,000**, `JRN-003365` **100,000**, `JRN-003574` **450,000** and `JRN-003600` **-1,250,000**.
-- **Vendor check:** `V0005 Meridian Executive Logistics` has `Related Party = Yes` and **11 rows**: 10 routine ERP invoices below **25K**, plus **1 anomaly above 25K**, `JRN-003514` for **SGD 99,900**.
-- `V0006 OldTech Supplies` has `Status = Dormant` and **3 rows**: 2 small legacy-closeout items below **3.5K** in January/February, plus **1 anomaly above 25K**, `JRN-003574` for **SGD 450,000**.
+
+**Follow-up**
+
+- **Related-party vendor (`V0005`):** `V0005 Meridian Executive Logistics` has `Related Party = Yes` and **11 rows**: 10 routine ERP invoices below **25K**, plus **1 anomaly above 25K**, `JRN-003514` for **SGD 99,900**.
+- **Dormant vendor (`V0006`):** `V0006 OldTech Supplies` has `Status = Dormant` and **3 rows**: 2 small legacy-closeout items below **3.5K** in January/February, plus **1 anomaly above 25K**, `JRN-003574` for **SGD 450,000**.
 
 > If Copilot misses rows, use `XLOOKUP` against `VendorsTable` on `Vendor ID` to verify `Status` and `Related Party`.
 
