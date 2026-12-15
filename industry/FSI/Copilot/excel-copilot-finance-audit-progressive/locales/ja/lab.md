@@ -106,7 +106,13 @@ Self_Approved と Late_Posting の両方が Yes となる Manual 仕訳は何件
 **フォローアップ 2**
 
 ```text
-Late_Posting 列の数式をステップごとに説明し、Posting Time が 20:00 というテキストの場合（例：JRN-001658）に何が返されるか確認してください。
+GeneralLedgerTable のアクティブなフィルターをすべてクリアし、テーブルの末尾に 2 列の数式列を次の順序で追加してください：(1) Account_Category 列を追加し、XLOOKUP を使って各行の Account を Chart_of_Accounts の AccountsTable[Account] と照合して AccountsTable[Category] を返します（一致しない場合は "Unknown"）。(2) Review_Tier 列を追加し、IFS、AND、OR、ABS、WEEKDAY を使って各行を分類します。Self_Approved = Yes、または (Source = Manual かつ Account_Category = Revenue)、または (Source = Manual かつ Late_Posting = Yes かつ ABS(Local Amount) >= 50,000) の場合は "High"；それ以外の行で Source = Manual AND (ABS(Local Amount) >= 50,000 OR (ABS(Local Amount) >= 10,000 AND (Late_Posting = Yes OR WEEKDAY(Posting Date, 2) >= 6))) を満たす場合は "Medium"；それ以外は "Low" とします。次に、Review_Tier ごとの全テーブルの行数をチャットに報告してください（ピボットテーブルは作成しません）。
+```
+
+**フォローアップ 3**
+
+```text
+Late_Posting、Account_Category、Review_Tier の数式をステップごとに説明してください。XLOOKUP、IFS の最初に一致した条件の優先、ネストされた AND/OR のグループ化、ABS、WEEKDAY、Posting Time の比較がどのように連携するかを含めます。次に、Posting Time が 20:00 のテキストの場合（例：JRN-001658）の返り値をたどって検証し、JRN-003600、JRN-002551、JRN-000266、JRN-003060 の正確な結果も確認してください。
 ```
 
 <details>
@@ -124,7 +130,22 @@ Late_Posting 列の数式をステップごとに説明し、Posting Time が 20
 
 **フォローアップ 2**
 
+- **`Account_Category`（`XLOOKUP`）：** 全 **3,600 行**に一致し（`Unknown = 0`）、6 カテゴリに分類される（`Asset` 1,360、`Revenue` 1,159、`Operating expense` 709、`Liability` 188、`COGS` 134、`Non-cash expense` 50）。
+- **`Review_Tier` の全テーブル件数：** **High = 6**、**Medium = 24**、**Low = 3,570**（このデータセットでは `>` と `>=` の件数は同じ）。**High の 6 行**は `JRN-003005`、`JRN-003364`、`JRN-003365`、`JRN-003514`、`JRN-003574`、`JRN-003600`。
+- **トリアージ範囲（Stage 6 Top 5 ランキングではない）：** `Review_Tier` は **最終的な Stage 6 Top 5 ランキングではなく、初期トリアージフラグ**です。たとえば `JRN-003005` は自己承認のため `High` ですが Top 5 に含まれません。一方、`JRN-003533` ～ `JRN-003535` は個別に `Medium` ですが、Stage 5 では合わせて SGD 74,850 の分割支払パターンとしてグループ化します。
+- **検証済み代替数式：**
+  - **`Account_Category`：** `=XLOOKUP([@Account],AccountsTable[Account],AccountsTable[Category],"Unknown")`
+  - **`Review_Tier`：** `=IFS(OR([@Self_Approved]="Yes",AND([@Source]="Manual",[@Account_Category]="Revenue"),AND([@Source]="Manual",[@Late_Posting]="Yes",ABS([@[Local Amount]])>=50000)),"High",AND([@Source]="Manual",OR(ABS([@[Local Amount]])>=50000,AND(ABS([@[Local Amount]])>=10000,OR([@Late_Posting]="Yes",WEEKDAY([@[Posting Date]],2)>=6)))),"Medium",TRUE,"Low")`
+
+**フォローアップ 3**
+
 - **`20:00` の境界値チェック：** 条件は厳密な `>` 比較（`TIME(20,0,0)` と `TIMEVALUE` によるテキスト時刻の解析）であるため、ちょうど `20:00` は **No** を返す必要があります — `JRN-001658`（Manual）、`JRN-000974`（POS）、`JRN-002152`（E-commerce）。
+- **代表 5 行のトレース検証：**
+  - `JRN-001658`（`Manual`、Tue `20:00`、`Account 2200`、`-4,825.45`）→ `Late_Posting = No`、`Account_Category = Liability`、`Review_Tier = Low`（厳密な `> 20:00` 境界）。
+  - `JRN-003600`（`Manual`、Thu `23:48`、`Account 4010`、`-1,250,000`）→ `Account_Category = Revenue`、`Review_Tier = High`（ワークシートをまたぐ `XLOOKUP` により `4010` → `Revenue`。`Manual + Revenue` と `Manual + Late_Posting = Yes + ABS >= 50,000` の両方で一致し、`IFS` の最初の `TRUE` 分岐が `High`）。
+  - `JRN-002551`（`Manual`、Wed `18:20`、`Account 1300`、`86,100`）→ `Account_Category = Asset`、`Review_Tier = Medium`（自己承認でもなく、`Revenue`でもなく、`Late_Posting = No`であるため `High` をスキップし、Manual の大口 `>= 50,000` に該当して `Medium`）。
+  - `JRN-000266`（`Manual`、Sat `2026-01-31` `17:29`、`Document Date` Thu `2026-01-29`、`Account 2200`、`-11,267.51`）→ `Late_Posting = No`、`Account_Category = Liability`、`Review_Tier = Medium`（負の金額に対する `ABS()` と、`Posting Date` に対する `WEEKDAY([@[Posting Date]],2)=6` を証明。`ABS()` を省略するか `Document Date` を使用すると、誤って `Low` に分類される）。
+  - `JRN-003060`（`ERP`、Fri `16:12`、`Account 6500`、`112,640.50`）→ `Account_Category = Operating expense`、`Review_Tier = Low`（`Source = Manual` に限定することで、通常の高額 `ERP` 仕訳が除外されることを証明）。
 
 </details>
 
@@ -210,7 +231,7 @@ Vendors ワークシートで各 Vendor ID を参照し、Dormant または Rela
 **ハンズオン · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
-優先度順に上位 5 件の例外を要約し、Journal ID、金額、異常と考えられる理由、取得すべき証跡を示してください。
+優先度順に上位 5 件の例外を要約し、Journal ID、金額、異常と考えられる理由、取得すべき証跡を示してください。検証済みの Stage 4 ～ 5 の例外証跡に基づいて順位付けし（重複や分割支払などの関連する仕訳をグループ化）、Review_Tier だけで順位付けしないでください。
 ```
 
 検証した上位 5 件を `Audit_Findings` にコピーしてから、`Trainer_Answer_Key` を開き、差異を比較して説明してください。
@@ -249,7 +270,7 @@ _注：`Exposure (SGD)` は `Trainer_Answer_Key` と一致させるため絶対�
 | --- | --- |
 | 1 | ブックを要約し、出所となるワークシートを把握する。 |
 | 2 | 既存の書式を失わずに強調表示、フィルター、並べ替えを行う。 |
-| 3 | 数式フラグを追加し、境界ケースを検証する。 |
+| 3 | 簡易および複数関数の数式フラグ（`XLOOKUP`、`IFS`、`AND`/`OR`、`ABS`、`WEEKDAY`）を追加し、境界ケースをテストして数式ロジックを説明する。 |
 | 4 | ピボットテーブルとグラフで月次パターンを可視化する。 |
 | 5 | 例外パターンを分析し、ベンダーステータスを付加する。 |
 | 6 | 所見を優先順位付けし、必要な証跡を記録し、差異をレビューする。 |

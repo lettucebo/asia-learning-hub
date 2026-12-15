@@ -64,16 +64,25 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 
 ## 7. 阶段 3 — 公式标记与公式说明（跟进 2）
 
-- **位置：**`General_Ledger` — `Late_Posting`
+- **位置：**`General_Ledger` 和 `Chart_of_Accounts`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-逐步解释 General_Ledger 中 Late_Posting 列的公式，并验证当 Posting Time 是等于 20:00 的文本（例如 JRN-001658）时，公式返回什么结果。
+清除 GeneralLedgerTable 上的所有活动筛选，然后按顺序在表末尾添加两个公式列：（1）添加 Account_Category 列，使用 XLOOKUP 将本行 Account 与 Chart_of_Accounts 工作表中 AccountsTable[Account] 匹配，并返回 AccountsTable[Category]（未匹配时默认返回 "Unknown"）；（2）添加 Review_Tier 列，使用 IFS、AND、OR、ABS 和 WEEKDAY 对每行分类：若满足 Self_Approved = Yes，或（Source = Manual 且 Account_Category = Revenue），或（Source = Manual 且 Late_Posting = Yes 且 ABS(Local Amount) >= 50,000），则标记为 "High"；其余行若满足 Source = Manual AND (ABS(Local Amount) >= 50,000 OR (ABS(Local Amount) >= 10,000 AND (Late_Posting = Yes OR WEEKDAY(Posting Date, 2) >= 6)))，则标记为 "Medium"；其他情况标记为 "Low"。然后在聊天中报告每个 Review_Tier 的完整表格行数（不要创建数据透视表）。
+```
+
+## 8. 阶段 3 — 公式标记与公式说明（跟进 3）
+
+- **位置：**`General_Ledger` — `Late_Posting`、`Account_Category` 和 `Review_Tier`
+- **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
+
+```text
+逐步解释 Late_Posting、Account_Category 和 Review_Tier 中的公式，包括 XLOOKUP、IFS 的首次匹配顺序、嵌套的 AND/OR 分组、ABS、WEEKDAY 与 Posting Time 比较如何协同工作。然后追溯并核实 Posting Time 为等于 20:00 的文本（例如 JRN-001658）时它们返回什么，并追溯 JRN-003600、JRN-002551、JRN-000266 和 JRN-003060 的精确输出。
 ```
 
 - **状态：**阶段 3 后清除筛选。
 
-## 8. 阶段 4 — 可视化模式：数据透视表与图表（提示词）
+## 9. 阶段 4 — 可视化模式：数据透视表与图表（提示词）
 
 - **位置：**`General_Ledger`；在新工作表上创建 PivotTable
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -82,7 +91,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 基于 General_Ledger 的 GeneralLedgerTable，在新工作表上创建一个 PivotTable，将 Posting Date 按 Month 分组作为行，将 Source 作为列，并将 Count of Journal ID 和 Sum of Local Amount 作为值。
 ```
 
-## 9. 阶段 4 — 可视化模式：数据透视表与图表（跟进）
+## 10. 阶段 4 — 可视化模式：数据透视表与图表（跟进）
 
 - **位置：**新数据透视表工作表
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -91,7 +100,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 创建一个图表，按月显示 Manual 日记账的 Count，并说明数据透视表中哪一个月最为突出。
 ```
 
-## 10. 阶段 5 — 查找异常项并核对供应商（提示词）
+## 11. 阶段 5 — 查找异常项并核对供应商（提示词）
 
 - **位置：**`General_Ledger`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -101,7 +110,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 在 General_Ledger 中找出看起来异常的日记账：在同一 Posting Date 向同一 Vendor ID 过入相同金额、略低于 SGD 25,000 的金额，以及 12 月金额为 SGD 1,000 整数倍（含负数）的 Manual 日记账。说明每项为何异常。
 ```
 
-## 11. 阶段 5 — 查找异常项并核对供应商（跟进）
+## 12. 阶段 5 — 查找异常项并核对供应商（跟进）
 
 - **位置：**`General_Ledger` 和 `Vendors`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -110,18 +119,18 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 在 Vendors 中查找每个 Vendor ID，并标记 General_Ledger 中与 Dormant 或 Related Party 供应商相关的日记账。
 ```
 
-## 12. 阶段 6 — 对前 5 项排序并复核（提示词）
+## 13. 阶段 6 — 对前 5 项排序并复核（提示词）
 
 - **位置：**`General_Ledger` 和 `Audit_Findings`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-按优先级总结 General_Ledger 中我的前 5 个异常，并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。
+按优先级总结 General_Ledger 中我的前 5 个异常，并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。按已核实的阶段 4–5 异常证据排序（将重复项或拆分付款等相关条目分组），而不是仅依据 Review_Tier。
 ```
 
 - **状态：**打开 `Trainer_Answer_Key` 前，手动将前 5 项复制到 `Audit_Findings`。
 
-## 13. 可选延伸 A — 使用 Python in Excel 进行高级分析（提示词）
+## 14. 可选延伸 A — 使用 Python in Excel 进行高级分析（提示词）
 
 - **位置：**`General_Ledger`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -131,7 +140,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 在 Excel 中使用 Python 分析 General_Ledger 的 GeneralLedgerTable，按小时和 Source 分析 Posting Time（绘制图表），并检查每个 Currency 的 FX Rate 一致性，以标记任何异常值。
 ```
 
-## 14. 可选延伸 B — Expenses 重复项（提示词）
+## 15. 可选延伸 B — Expenses 重复项（提示词）
 
 - **位置：**`Expenses`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -140,7 +149,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 在 Expenses 的 ExpensesTable 中查找重复报销单，以及 Approver 等于 Employee ID（自我批准标记）的报销单。
 ```
 
-## 15. 可选延伸 C — 企业所得税复核：Tax_Adjustments（提示词）
+## 16. 可选延伸 C — 企业所得税复核：Tax_Adjustments（提示词）
 
 - **位置：**`Tax_Adjustments`
 - **文件：**[`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)
@@ -150,7 +159,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 以高级审计员的身份，在 Tax_Adjustments 工作表中列出 Evidence Status 不是 Provided 的项目，并注明仍需补充的证据和对应行。说明这些是培训假设，而不是税务建议。
 ```
 
-## 16. 可选延伸 C — 企业所得税复核：Review_Summary（提示词）
+## 17. 可选延伸 C — 企业所得税复核：Review_Summary（提示词）
 
 - **位置：**`Review_Summary`
 - **文件：**[`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)

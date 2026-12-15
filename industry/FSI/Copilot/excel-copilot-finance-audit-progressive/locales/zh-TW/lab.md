@@ -106,7 +106,13 @@
 **追問 2**
 
 ```text
-請逐步解釋 Late_Posting 欄位的公式，並驗證當 Posting Time 的文字值等於 20:00（例如 JRN-001658）時的傳回值。
+請清除 GeneralLedgerTable 上所有作用中的篩選條件，再依序在表格尾端新增兩個公式欄位：(1) 新增 Account_Category 欄位，使用 XLOOKUP 將本列 Account 與 Chart_of_Accounts 工作表中 AccountsTable[Account] 比對，並傳回 AccountsTable[Category]（未命中時預設傳回 "Unknown"）；及 (2) 新增 Review_Tier 欄位，使用 IFS、AND、OR、ABS 與 WEEKDAY 將每一列分類：若符合 Self_Approved = Yes，或 (Source = Manual 且 Account_Category = Revenue)，或 (Source = Manual 且 Late_Posting = Yes 且 ABS(Local Amount) >= 50,000) 則標示為 "High"；其餘資料列若符合 Source = Manual AND (ABS(Local Amount) >= 50,000 OR (ABS(Local Amount) >= 10,000 AND (Late_Posting = Yes OR WEEKDAY(Posting Date, 2) >= 6))) 則標示為 "Medium"；其餘則為 "Low"。接著在聊天中報告各 Review_Tier 的完整表格資料列筆數（不要建立樞紐分析表）。
+```
+
+**追問 3**
+
+```text
+請逐步解釋 Late_Posting、Account_Category 與 Review_Tier 中的公式，包括 XLOOKUP、IFS 的第一個符合順序、巢狀 AND/OR 分組、ABS、WEEKDAY，以及 Posting Time 比較如何搭配運作。接著追蹤並驗證當 Posting Time 的文字值等於 20:00（例如 JRN-001658）時的傳回值，並追蹤 JRN-003600、JRN-002551、JRN-000266 與 JRN-003060 的精確輸出。
 ```
 
 <details>
@@ -124,7 +130,22 @@
 
 **追問 2**
 
+- **`Account_Category`（`XLOOKUP`）：** 比對全部 **3,600 筆資料列**（`Unknown = 0`），涵蓋 6 個類別（`Asset` 1,360；`Revenue` 1,159；`Operating expense` 709；`Liability` 188；`COGS` 134；`Non-cash expense` 50）。
+- **`Review_Tier` 全表筆數：** **High = 6**、**Medium = 24**、**Low = 3,570**（此資料集的 `>` 與 `>=` 筆數相同）。**6 筆 High 資料列**為 `JRN-003005`、`JRN-003364`、`JRN-003365`、`JRN-003514`、`JRN-003574` 與 `JRN-003600`。
+- **初篩範圍聲明（非階段 6 前 5 名排序）：** `Review_Tier` 是**初始的分流旗標，而不是最終的階段 6 前 5 名排名**；例如，`JRN-003005` 因自行核准而為 `High`，卻不在前 5 名；而 `JRN-003533`–`JRN-003535` 個別為 `Medium`，直到階段 5 將它們合併為總額 SGD 74,850 的拆單付款型態。
+- **已驗證備援公式：**
+  - **`Account_Category`：** `=XLOOKUP([@Account],AccountsTable[Account],AccountsTable[Category],"Unknown")`
+  - **`Review_Tier`：** `=IFS(OR([@Self_Approved]="Yes",AND([@Source]="Manual",[@Account_Category]="Revenue"),AND([@Source]="Manual",[@Late_Posting]="Yes",ABS([@[Local Amount]])>=50000)),"High",AND([@Source]="Manual",OR(ABS([@[Local Amount]])>=50000,AND(ABS([@[Local Amount]])>=10000,OR([@Late_Posting]="Yes",WEEKDAY([@[Posting Date]],2)>=6)))),"Medium",TRUE,"Low")`
+
+**追問 3**
+
 - **精確的 `20:00` 邊界案例：** 必須傳回 **No**：`JRN-001658`（Manual）、`JRN-000974`（POS）及 `JRN-002152`（E-commerce）。
+- **5 筆代表列追蹤驗證：**
+  - `JRN-001658`（`Manual`，週二 `20:00`，`Account 2200`，`-4,825.45`）→ `Late_Posting = No`、`Account_Category = Liability`、`Review_Tier = Low`（嚴格的 `> 20:00` 邊界）。
+  - `JRN-003600`（`Manual`，週四 `23:48`，`Account 4010`，`-1,250,000`）→ `Account_Category = Revenue`、`Review_Tier = High`（跨工作表 `XLOOKUP` 將 `4010` → `Revenue`；`IFS` 的第一個符合的 `TRUE` 分支透過 `Manual + Revenue` 及 `Manual + Late + ABS >= 50,000` 傳回 `High`）。
+  - `JRN-002551`（`Manual`，週三 `18:20`，`Account 1300`，`86,100`）→ `Account_Category = Asset`、`Review_Tier = Medium`（不符合 High 的原因為：未自行核准、非 Revenue，且未晚間過帳；符合 Medium 的大額 Manual `>= 50,000` 條件）。
+  - `JRN-000266`（`Manual`，週六 `2026-01-31` `17:29`，`Document Date` 週四 `2026-01-29`，`Account 2200`，`-11,267.51`）→ `Late_Posting = No`、`Account_Category = Liability`、`Review_Tier = Medium`（證明負數金額會由 `ABS()` 處理，且以 `WEEKDAY([@[Posting Date]],2)=6` 檢查 `Posting Date`；省略 `ABS()` 或使用 `Document Date` 都會誤分為 `Low`）。
+  - `JRN-003060`（`ERP`，週五 `16:12`，`Account 6500`，`112,640.50`）→ `Account_Category = Operating expense`、`Review_Tier = Low`（證明 `Source = Manual` 範圍限制可排除例行的高額 `ERP` 資料列）。
 
 </details>
 
@@ -210,7 +231,7 @@
 **實作 · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
-請依優先順序摘要前 5 個例外項目，包含 Journal ID、金額、異常原因，以及我們應要求補充的佐證。
+請依優先順序摘要前 5 個例外項目，包含 Journal ID、金額、異常原因，以及我們應要求補充的佐證。請依已驗證的階段 4–5 例外佐證排列（將重複項目或拆單付款等相關分錄合併分組），不要僅依 Review_Tier 排名。
 ```
 
 將已驗證的前 5 名複製到 `Audit_Findings`，再開啟 `Trainer_Answer_Key` 比較，並說明差異。
@@ -249,7 +270,7 @@ _註：`Exposure (SGD)` 顯示絕對曝險金額（與 `Trainer_Answer_Key` 一�
 | --- | --- |
 | 1 | 摘要活頁簿並熟悉其來源工作表。 |
 | 2 | 在不破壞既有格式的情況下醒目標示、篩選與排序。 |
-| 3 | 新增公式旗標並測試邊界案例。 |
+| 3 | 新增簡單及多功能公式旗標（`XLOOKUP`、`IFS`、`AND`/`OR`、`ABS`、`WEEKDAY`）、測試邊界案例並說明公式邏輯。 |
 | 4 | 使用樞紐分析表與圖表視覺化每月型態。 |
 | 5 | 分析例外型態，並補入供應商狀態。 |
 | 6 | 排列發現優先順序、記錄證據需求並複核差異。 |

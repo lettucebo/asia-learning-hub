@@ -56,9 +56,9 @@
 
 ### Stage 3 — Formula flags & explain
 
-- **Say:** `Self_Approved = Yes` returns `2` rows: `JRN-003005` and `JRN-003514`. `Late_Posting = Yes` returns `165` rows in total, including `51` Manual rows. The one row meeting both tests is `JRN-003514` for SGD `99,900`. At the `20:00` edge, `JRN-001658` (Manual), `JRN-000974` (POS) and `JRN-002152` (E-commerce) all correctly return `No`.
-- **Ask:** “Why is the exact boundary not late, and what would an off-by-one formula miss?”
-- **Watch for:** Clear filters between checks and verify that `Posting Time` text is parsed correctly with `TIMEVALUE`; do not accept a visual time sort as proof.
+- **Say:** `Self_Approved = Yes` returns `2` rows: `JRN-003005` and `JRN-003514`. `Late_Posting = Yes` returns `165` rows in total, including `51` Manual rows. The one row meeting both tests is `JRN-003514` for SGD `99,900`. At the `20:00` edge, `JRN-001658` (Manual), `JRN-000974` (POS) and `JRN-002152` (E-commerce) all correctly return `No`. For Follow-up 2, `Account_Category` via `XLOOKUP` matches all `3,600` rows, and `Review_Tier` splits into `High = 6`, `Medium = 24` and `Low = 3,570`. Follow-up 3 should walk through `JRN-001658`, `JRN-003600`, `JRN-002551`, `JRN-000266` and `JRN-003060` to verify the boundary, `XLOOKUP`, `IFS` first-match order, `ABS()`, `WEEKDAY` on `Posting Date` and `Source = Manual` scoping.
+- **Ask:** “Why is the exact `20:00` boundary not late, what would an off-by-one formula miss, and why does `ABS()`, specifying `Posting Date` in `WEEKDAY`, `IFS` branch order and `Source = Manual` scoping catch negative or weekend anomalies while filtering out routine non-Manual noise?”
+- **Watch for:** Clear filters between checks and verify that `Posting Time` text is parsed correctly with `TIMEVALUE`; do not accept a visual time sort as proof. Clear filters and append `Account_Category` then `Review_Tier` at the end of `GeneralLedgerTable` before reporting counts in chat, with no extra PivotTable. Verify the `AccountsTable` reference and nested `AND`/`OR` grouping against the fallback formulas if Copilot syntax varies. Emphasise that `Review_Tier` is an initial triage flag, not the Stage 6 Top 5 ranking—for example, `JRN-003005` is `High` but is not in Top 5, while `JRN-003533`–`JRN-003535` are individually `Medium` until Stage 5 groups them as a combined SGD 74,850 split-payment pattern.
 
 ### Stage 4 — PivotTable & chart
 
@@ -100,7 +100,7 @@
 
 1. What did the row, source, geography and field-type checks prevent us from assuming?
 2. Why should a large value be investigated but not automatically treated as an anomaly?
-3. How do the time formula and its `20:00` boundary control reduce false positives?
+3. How do the 20:00 time boundary, ABS() and multi-condition Review_Tier rules reduce both false positives and missed negative or weekend anomalies?
 4. Why can net Manual journal value conceal gross absolute activity?
 5. Which IDs combined approval, duplication, split, vendor or timing evidence, and what corroborated each risk?
 6. What would you record in `Audit_Findings` so another reviewer could reproduce the conclusion?

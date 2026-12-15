@@ -106,7 +106,13 @@ How many Manual journals are both self-approved and posted late? List them with 
 **Follow-up 2**
 
 ```text
-Explain the formula in the Late_Posting column step by step, and verify what it returns when Posting Time is text equal to 20:00 (such as JRN-001658).
+Clear any active filters on GeneralLedgerTable, then add two formula columns at the end of the table in order: (1) Account_Category using XLOOKUP to match Account against AccountsTable on Chart_of_Accounts and return Category (defaulting to "Unknown"); and (2) Review_Tier using IFS, AND, OR, ABS and WEEKDAY to label each row "High" if Self_Approved = Yes, or if Source = Manual and Account_Category = Revenue, or if Source = Manual, Late_Posting = Yes and ABS(Local Amount) >= 50,000; "Medium" for any remaining row where Source = Manual and either ABS(Local Amount) >= 50,000 or (ABS(Local Amount) >= 10,000 and (Late_Posting = Yes or WEEKDAY(Posting Date, 2) >= 6)); and "Low" otherwise. Then report the full-table row count for each Review_Tier in chat (without creating a PivotTable).
+```
+
+**Follow-up 3**
+
+```text
+Explain the formulas in Late_Posting, Account_Category and Review_Tier step by step — including how XLOOKUP, IFS first-match order, nested AND/OR grouping, ABS, WEEKDAY and the Posting Time comparison work together. Then trace and verify what they return when Posting Time is text equal to 20:00 (such as JRN-001658), and trace the exact outputs for JRN-003600, JRN-002551, JRN-000266 and JRN-003060.
 ```
 
 <details>
@@ -124,7 +130,22 @@ Explain the formula in the Late_Posting column step by step, and verify what it 
 
 **Follow-up 2**
 
+- **`Account_Category` (`XLOOKUP`):** Matches all **3,600 rows** (`Unknown = 0`) across 6 categories (`Asset` 1,360; `Revenue` 1,159; `Operating expense` 709; `Liability` 188; `COGS` 134; `Non-cash expense` 50).
+- **`Review_Tier` full-table counts:** **High = 6**, **Medium = 24**, **Low = 3,570** (`>` and `>=` give the same counts on this dataset). The **6 High rows** are `JRN-003005`, `JRN-003364`, `JRN-003365`, `JRN-003514`, `JRN-003574` and `JRN-003600`.
+- **Triage scope (not Stage 6 Top 5 ranking):** `Review_Tier` is an **initial triage flag, not the final Stage 6 Top 5 ranking** — e.g., `JRN-003005` is `High` due to self-approval but not in Top 5, while `JRN-003533`–`JRN-003535` are individually `Medium` until Stage 5 groups them as a combined SGD 74,850 split-payment pattern.
+- **Verified fallback formulas:**
+  - `Account_Category`: `=XLOOKUP([@Account],AccountsTable[Account],AccountsTable[Category],"Unknown")`
+  - `Review_Tier`: `=IFS(OR([@Self_Approved]="Yes",AND([@Source]="Manual",[@Account_Category]="Revenue"),AND([@Source]="Manual",[@Late_Posting]="Yes",ABS([@[Local Amount]])>=50000)),"High",AND([@Source]="Manual",OR(ABS([@[Local Amount]])>=50000,AND(ABS([@[Local Amount]])>=10000,OR([@Late_Posting]="Yes",WEEKDAY([@[Posting Date]],2)>=6)))),"Medium",TRUE,"Low")`
+
+**Follow-up 3**
+
 - **Exact `20:00` boundary check:** Strict `>` comparison (`TIME(20,0,0)` with `TIMEVALUE` parsing text timestamps) means exactly `20:00` returns **No** — `JRN-001658` (Manual), `JRN-000974` (POS) and `JRN-002152` (E-commerce).
+- **Trace verification for the 5 showcase rows:**
+  - `JRN-001658` (`Manual`, Tue `20:00`, `Account 2200`, `-4,825.45`) → `Late_Posting = No`, `Account_Category = Liability`, `Review_Tier = Low` (strict `> 20:00` boundary).
+  - `JRN-003600` (`Manual`, Thu `23:48`, `Account 4010`, `-1,250,000`) → `Account_Category = Revenue`, `Review_Tier = High` (cross-sheet `XLOOKUP` `4010` → `Revenue`; first `TRUE` branch of `IFS` matches `High` via both `Manual + Revenue` and `Manual + Late + ABS >= 50,000`).
+  - `JRN-002551` (`Manual`, Wed `18:20`, `Account 1300`, `86,100`) → `Account_Category = Asset`, `Review_Tier = Medium` (skips `High` because not self-approved, not `Revenue`, and not late; matches `Medium` large Manual `>= 50,000`).
+  - `JRN-000266` (`Manual`, Sat `2026-01-31` `17:29`, `Document Date` Thu `2026-01-29`, `Account 2200`, `-11,267.51`) → `Late_Posting = No`, `Account_Category = Liability`, `Review_Tier = Medium` (proves `ABS()` on negative amounts and `WEEKDAY([@[Posting Date]],2)=6` on `Posting Date`; omitting `ABS()` or using `Document Date` misclassifies it as `Low`).
+  - `JRN-003060` (`ERP`, Fri `16:12`, `Account 6500`, `112,640.50`) → `Account_Category = Operating expense`, `Review_Tier = Low` (proves `Source = Manual` scoping excludes routine high-value `ERP` rows).
 
 </details>
 
@@ -210,7 +231,7 @@ Look up each Vendor ID in the Vendors sheet and flag journal entries linked to v
 **Hands-on · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
-Summarise my top 5 exceptions by priority with Journal ID, amount, why it is unusual and the evidence we should request.
+Summarise my top 5 exceptions by priority with Journal ID, amount, why it is unusual and the evidence we should request. Rank by verified Stage 4–5 exception evidence (grouping related entries such as duplicates or split payments), not by Review_Tier alone.
 ```
 
 Copy your verified top 5 into `Audit_Findings`, then open `Trainer_Answer_Key` to compare and explain any differences.
@@ -249,7 +270,7 @@ _Note: `Exposure (SGD)` shows absolute exposure (matching `Trainer_Answer_Key`),
 | --- | --- |
 | 1 | Summarise the workbook and know its source sheets. |
 | 2 | Highlight, filter and sort without losing existing formatting. |
-| 3 | Add formula flags and test edge cases. |
+| 3 | Add simple and multi-function formula flags (`XLOOKUP`, `IFS`, `AND`/`OR`, `ABS`, `WEEKDAY`), test edge cases and explain formula logic. |
 | 4 | Visualise monthly patterns with a PivotTable and chart. |
 | 5 | Analyse exception patterns and enrich them with vendor status. |
 | 6 | Prioritise findings, document evidence needs and review differences. |
