@@ -62,16 +62,25 @@ How many Manual journals are both self-approved and posted late? List them with 
 
 ## 7. Stage 3 — Formula flags and formula explanation (Follow-up 2)
 
-- **Where:** `General_Ledger` — `Late_Posting`
+- **Where:** `General_Ledger` and `Chart_of_Accounts`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
 
 ```text
-Explain the formula in the Late_Posting column step by step, and verify what it returns when Posting Time is text equal to 20:00 (such as JRN-001658).
+Clear any active filters on GeneralLedgerTable, then add two formula columns at the end of the table in order: (1) Account_Category using XLOOKUP to match Account against AccountsTable on Chart_of_Accounts and return Category (defaulting to "Unknown"); and (2) Review_Tier using IFS, AND, OR, ABS and WEEKDAY to label each row "High" if Self_Approved = Yes, or if Source = Manual and Account_Category = Revenue, or if Source = Manual, Late_Posting = Yes and ABS(Local Amount) >= 50,000; "Medium" for any remaining row where Source = Manual and either ABS(Local Amount) >= 50,000 or (ABS(Local Amount) >= 10,000 and (Late_Posting = Yes or WEEKDAY(Posting Date, 2) >= 6)); and "Low" otherwise. Then report the full-table row count for each Review_Tier in chat (without creating a PivotTable).
+```
+
+## 8. Stage 3 — Formula flags and formula explanation (Follow-up 3)
+
+- **Where:** `General_Ledger` — `Late_Posting`, `Account_Category` and `Review_Tier`
+- **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
+
+```text
+Explain the formulas in Late_Posting, Account_Category and Review_Tier step by step — including how XLOOKUP, IFS first-match order, nested AND/OR grouping, ABS, WEEKDAY and the Posting Time comparison work together. Then trace and verify what they return when Posting Time is text equal to 20:00 (such as JRN-001658), and trace the exact outputs for JRN-003600, JRN-002551, JRN-000266 and JRN-003060.
 ```
 
 - **State:** Clear the filters after Stage 3.
 
-## 8. Stage 4 — Visualise patterns: PivotTable and chart (Prompt)
+## 9. Stage 4 — Visualise patterns: PivotTable and chart (Prompt)
 
 - **Where:** `General_Ledger`; create a PivotTable on a new sheet
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
@@ -80,7 +89,7 @@ Explain the formula in the Late_Posting column step by step, and verify what it 
 Create a PivotTable on a new sheet from GeneralLedgerTable showing Posting Date grouped by Month in rows, Source in columns, and both Count of Journal ID and Sum of Local Amount as values.
 ```
 
-## 9. Stage 4 — Visualise patterns: PivotTable and chart (Follow-up)
+## 10. Stage 4 — Visualise patterns: PivotTable and chart (Follow-up)
 
 - **Where:** The new PivotTable sheet
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
@@ -89,7 +98,7 @@ Create a PivotTable on a new sheet from GeneralLedgerTable showing Posting Date 
 Create a chart showing monthly Count of Manual journals and explain which month stands out most in the PivotTable.
 ```
 
-## 10. Stage 5 — Hunt for exceptions and check vendors (Prompt)
+## 11. Stage 5 — Hunt for exceptions and check vendors (Prompt)
 
 - **Where:** `General_Ledger`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
@@ -99,7 +108,7 @@ Create a chart showing monthly Count of Manual journals and explain which month 
 Find journal entries that look unusual: the same amount posted to the same vendor on the same posting date, amounts just below SGD 25,000, and round-number manual entries in December. Explain why each one is unusual.
 ```
 
-## 11. Stage 5 — Hunt for exceptions and check vendors (Follow-up)
+## 12. Stage 5 — Hunt for exceptions and check vendors (Follow-up)
 
 - **Where:** `General_Ledger` and `Vendors`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
@@ -108,18 +117,18 @@ Find journal entries that look unusual: the same amount posted to the same vendo
 Look up each Vendor ID in the Vendors sheet and flag journal entries linked to vendors that are Dormant or a Related Party.
 ```
 
-## 12. Stage 6 — Prioritise Top 5 and review (Prompt)
+## 13. Stage 6 — Prioritise Top 5 and review (Prompt)
 
 - **Where:** `General_Ledger` and `Audit_Findings`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
 
 ```text
-Summarise my top 5 exceptions by priority with Journal ID, amount, why it is unusual and the evidence we should request.
+Summarise my top 5 exceptions by priority with Journal ID, amount, why it is unusual and the evidence we should request. Rank by verified Stage 4–5 exception evidence (grouping related entries such as duplicates or split payments), not by Review_Tier alone.
 ```
 
 - **State:** Copy the Top 5 to `Audit_Findings` manually before opening `Trainer_Answer_Key`.
 
-## 13. Optional extension A — Advanced analysis with Python in Excel (Prompt)
+## 14. Optional extension A — Advanced analysis with Python in Excel (Prompt)
 
 - **Where:** `General_Ledger`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
@@ -129,7 +138,7 @@ Summarise my top 5 exceptions by priority with Journal ID, amount, why it is unu
 Using Python in Excel on GeneralLedgerTable, analyse Posting Time by hour and Source (plot a chart), and check FX Rate consistency for each Currency to flag any outliers.
 ```
 
-## 14. Optional extension B — Expenses duplicates (Prompt)
+## 15. Optional extension B — Expenses duplicates (Prompt)
 
 - **Where:** `Expenses`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
@@ -138,7 +147,7 @@ Using Python in Excel on GeneralLedgerTable, analyse Posting Time by hour and So
 Find duplicate claims and claims where Approver equals Employee ID (self-approval flags).
 ```
 
-## 15. Optional extension C — Corporate tax review: Tax_Adjustments (Prompt)
+## 16. Optional extension C — Corporate tax review: Tax_Adjustments (Prompt)
 
 - **Where:** `Tax_Adjustments`
 - **File:** [`05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx)
@@ -148,7 +157,7 @@ Find duplicate claims and claims where Approver equals Employee ID (self-approva
 Act as an audit senior. In the Tax_Adjustments sheet, list the items whose Evidence Status is not Provided, with the evidence still needed and the row each comes from. Say these are training assumptions, not tax advice.
 ```
 
-## 16. Optional extension C — Corporate tax review: Review_Summary (Prompt)
+## 17. Optional extension C — Corporate tax review: Review_Summary (Prompt)
 
 - **Where:** `Review_Summary`
 - **File:** [`05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx)

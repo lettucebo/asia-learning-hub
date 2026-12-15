@@ -96,7 +96,13 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 **跟进 2**
 
 ```text
-逐步解释 General_Ledger 中 Late_Posting 列的公式，并验证当 Posting Time 是等于 20:00 的文本（例如 JRN-001658）时，公式返回什么结果。
+清除 GeneralLedgerTable 上的所有活动筛选，然后按顺序在表末尾添加两个公式列：（1）添加 Account_Category 列，使用 XLOOKUP 将本行 Account 与 Chart_of_Accounts 工作表中 AccountsTable[Account] 匹配，并返回 AccountsTable[Category]（未匹配时默认返回 "Unknown"）；（2）添加 Review_Tier 列，使用 IFS、AND、OR、ABS 和 WEEKDAY 对每行分类：若满足 Self_Approved = Yes，或（Source = Manual 且 Account_Category = Revenue），或（Source = Manual 且 Late_Posting = Yes 且 ABS(Local Amount) >= 50,000），则标记为 "High"；其余行若满足 Source = Manual AND (ABS(Local Amount) >= 50,000 OR (ABS(Local Amount) >= 10,000 AND (Late_Posting = Yes OR WEEKDAY(Posting Date, 2) >= 6)))，则标记为 "Medium"；其他情况标记为 "Low"。然后在聊天中报告每个 Review_Tier 的完整表格行数（不要创建数据透视表）。
+```
+
+**跟进 3**
+
+```text
+逐步解释 Late_Posting、Account_Category 和 Review_Tier 中的公式，包括 XLOOKUP、IFS 的首次匹配顺序、嵌套的 AND/OR 分组、ABS、WEEKDAY 与 Posting Time 比较如何协同工作。然后追溯并核实 Posting Time 为等于 20:00 的文本（例如 JRN-001658）时它们返回什么，并追溯 JRN-003600、JRN-002551、JRN-000266 和 JRN-003060 的精确输出。
 ```
 
 <details>
@@ -106,8 +112,22 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 - `Late_Posting = Yes`（`> 20:00`）：所有来源合计 **165 行**，其中包含 **51 行 Manual**。
 - Manual + 自我批准 + 延迟过账：**1 行** — `JRN-003514`、`Expedited year-end cross-border distribution charter - Inv MEL-261231`、**SGD 99,900**。
 - 恰好为 `20:00` 的边界情形必须返回 **No**：`JRN-001658`（Manual）、`JRN-000974`（POS）和 `JRN-002152`（E-commerce）。
+- `Account_Category`（`XLOOKUP`）：匹配全部 **3,600 行**（`Unknown = 0`），分为 6 个类别（`Asset` 1,360；`Revenue` 1,159；`Operating expense` 709；`Liability` 188；`COGS` 134；`Non-cash expense` 50）。
+- `Review_Tier` 全表计数：**High = 6**、**Medium = 24**、**Low = 3,570**（此数据集中 `>` 与 `>=` 得到相同计数）。**6 个 High 行**为 `JRN-003005`、`JRN-003364`、`JRN-003365`、`JRN-003514`、`JRN-003574` 和 `JRN-003600`。
+- 5 个展示行的追溯核验：
+  - `JRN-001658`（`Manual`，周二 `20:00`，`Account 2200`，`-4,825.45`）→ `Late_Posting = No`，`Account_Category = Liability`，`Review_Tier = Low`（严格的 `> 20:00` 边界）。
+  - `JRN-003600`（`Manual`，周四 `23:48`，`Account 4010`，`-1,250,000`）→ `Account_Category = Revenue`，`Review_Tier = High`（跨工作表 `XLOOKUP` 将 `4010` → `Revenue`；`IFS` 的第一个 `TRUE` 分支通过 `Manual + Revenue` 与 `Manual + Late + ABS >= 50,000` 同时匹配到 `High`）。
+  - `JRN-002551`（`Manual`，周三 `18:20`，`Account 1300`，`86,100`）→ `Account_Category = Asset`，`Review_Tier = Medium`（因未满足自我批准、非 `Revenue` 且未延迟过账而跳过 `High`；符合 `Medium` 中 `Manual` 且大额 `>= 50,000` 的条件）。
+  - `JRN-000266`（`Manual`，周六 `2026-01-31` `17:29`，`Document Date` 周四 `2026-01-29`，`Account 2200`，`-11,267.51`）→ `Late_Posting = No`，`Account_Category = Liability`，`Review_Tier = Medium`（验证负数金额的 `ABS()` 和在 `Posting Date` 上使用 `WEEKDAY([@[Posting Date]],2)=6`；省略 `ABS()` 或使用 `Document Date` 会将其误分类为 `Low`）。
+  - `JRN-003060`（`ERP`，周五 `16:12`，`Account 6500`，`112,640.50`）→ `Account_Category = Operating expense`，`Review_Tier = Low`（验证限定 `Source = Manual` 可排除例行的高额 `ERP` 行）。
+- `Review_Tier` 是**初始分诊标记，而不是阶段 6 最终的前 5 项排序**——例如，`JRN-003005` 因自我批准而为 `High`，但不在前 5 项中；而 `JRN-003533`–`JRN-003535` 单独为 `Medium`，直到阶段 5 将它们组合为合计 SGD 74,850 的拆分付款模式。
 
 如果文本时间比较异常，请在表中使用此备用公式：`=IF(TIMEVALUE([@[Posting Time]])>TIME(20,0,0),"Yes","No")`。
+
+已核实的备用公式：
+
+- `Account_Category`：`=XLOOKUP([@Account],AccountsTable[Account],AccountsTable[Category],"Unknown")`
+- `Review_Tier`：`=IFS(OR([@Self_Approved]="Yes",AND([@Source]="Manual",[@Account_Category]="Revenue"),AND([@Source]="Manual",[@Late_Posting]="Yes",ABS([@[Local Amount]])>=50000)),"High",AND([@Source]="Manual",OR(ABS([@[Local Amount]])>=50000,AND(ABS([@[Local Amount]])>=10000,OR([@Late_Posting]="Yes",WEEKDAY([@[Posting Date]],2)>=6)))),"Medium",TRUE,"Low")`
 
 </details>
 
@@ -184,7 +204,7 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 **实操 · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
-按优先级总结 General_Ledger 中我的前 5 个异常，并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。
+按优先级总结 General_Ledger 中我的前 5 个异常，并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。按已核实的阶段 4–5 异常证据排序（将重复项或拆分付款等相关条目分组），而不是仅依据 Review_Tier。
 ```
 
 将已核实的前 5 项复制到 `Audit_Findings`，然后打开 `Trainer_Answer_Key` 进行比较并解释差异。
@@ -223,7 +243,7 @@ _注：`Exposure (SGD)` 显示绝对风险敞口（与 `Trainer_Answer_Key` 一�
 | --- | --- |
 | 1 | 汇总工作簿并识别其来源工作表。 |
 | 2 | 在不破坏现有格式的前提下突出显示、筛选和排序。 |
-| 3 | 添加公式标记并测试边界情形。 |
+| 3 | 添加简单与多函数公式标记（`XLOOKUP`、`IFS`、`AND`/`OR`、`ABS`、`WEEKDAY`），测试边界情形并说明公式逻辑。 |
 | 4 | 使用数据透视表和图表可视化每月模式。 |
 | 5 | 分析异常模式并补充供应商状态。 |
 | 6 | 对发现排序、记录证据需求并复核差异。 |

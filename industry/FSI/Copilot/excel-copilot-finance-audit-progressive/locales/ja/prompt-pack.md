@@ -64,16 +64,25 @@ Self_Approved と Late_Posting の両方が Yes となる Manual 仕訳は何件
 
 ## 7. Stage 3 — 数式フラグと数式の説明（フォローアップ 2）
 
-- **対象：** `General_Ledger` — `Late_Posting`
+- **対象：** `General_Ledger` と `Chart_of_Accounts`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-Late_Posting 列の数式をステップごとに説明し、Posting Time が 20:00 というテキストの場合（例：JRN-001658）に何が返されるか確認してください。
+GeneralLedgerTable のアクティブなフィルターをすべてクリアし、テーブルの末尾に 2 列の数式列を次の順序で追加してください：(1) Account_Category 列を追加し、XLOOKUP を使って各行の Account を Chart_of_Accounts の AccountsTable[Account] と照合して AccountsTable[Category] を返します（一致しない場合は "Unknown"）。(2) Review_Tier 列を追加し、IFS、AND、OR、ABS、WEEKDAY を使って各行を分類します。Self_Approved = Yes、または (Source = Manual かつ Account_Category = Revenue)、または (Source = Manual かつ Late_Posting = Yes かつ ABS(Local Amount) >= 50,000) の場合は "High"；それ以外の行で Source = Manual AND (ABS(Local Amount) >= 50,000 OR (ABS(Local Amount) >= 10,000 AND (Late_Posting = Yes OR WEEKDAY(Posting Date, 2) >= 6))) を満たす場合は "Medium"；それ以外は "Low" とします。次に、Review_Tier ごとの全テーブルの行数をチャットに報告してください（ピボットテーブルは作成しません）。
+```
+
+## 8. Stage 3 — 数式フラグと数式の説明（フォローアップ 3）
+
+- **対象：** `General_Ledger` — `Late_Posting`、`Account_Category`、`Review_Tier`
+- **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
+
+```text
+Late_Posting、Account_Category、Review_Tier の数式をステップごとに説明してください。XLOOKUP、IFS の最初に一致した条件の優先、ネストされた AND/OR のグループ化、ABS、WEEKDAY、Posting Time の比較がどのように連携するかを含めます。次に、Posting Time が 20:00 のテキストの場合（例：JRN-001658）の返り値をたどって検証し、JRN-003600、JRN-002551、JRN-000266、JRN-003060 の正確な結果も確認してください。
 ```
 
 - **状態：** Stage 3 の後にフィルターをクリアします。
 
-## 8. Stage 4 — パターンの可視化：ピボットテーブルとグラフ（プロンプト）
+## 9. Stage 4 — パターンの可視化：ピボットテーブルとグラフ（プロンプト）
 
 - **対象：** `General_Ledger`。新しいワークシートにピボットテーブルを作成
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -82,7 +91,7 @@ Late_Posting 列の数式をステップごとに説明し、Posting Time が 20
 GeneralLedgerTable から新しいワークシート上にピボットテーブルを作成し、Posting Date を Month 単位でグループ化して行に配置し、Source を列に配置し、値として Count of Journal ID と Sum of Local Amount の両方を表示してください。
 ```
 
-## 9. Stage 4 — パターンの可視化：ピボットテーブルとグラフ（フォローアップ）
+## 10. Stage 4 — パターンの可視化：ピボットテーブルとグラフ（フォローアップ）
 
 - **対象：** 新しいピボットテーブル ワークシート
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -91,7 +100,7 @@ GeneralLedgerTable から新しいワークシート上にピボットテーブ�
 Manual 仕訳の月別 Count を示すグラフを作成し、ピボットテーブルで最も際立つ月を説明してください。
 ```
 
-## 10. Stage 5 — 例外を探索し、ベンダーを確認する（プロンプト）
+## 11. Stage 5 — 例外を探索し、ベンダーを確認する（プロンプト）
 
 - **対象：** `General_Ledger`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -101,7 +110,7 @@ Manual 仕訳の月別 Count を示すグラフを作成し、ピボットテー
 同じ転記日に同じベンダーへ計上された同額の仕訳、SGD 25,000 をわずかに下回る金額の仕訳、12 月の丸め金額の Manual 仕訳など、異常の可能性がある仕訳を見つけ、それぞれが異常と考えられる理由を説明してください。
 ```
 
-## 11. Stage 5 — 例外を探索し、ベンダーを確認する（フォローアップ）
+## 12. Stage 5 — 例外を探索し、ベンダーを確認する（フォローアップ）
 
 - **対象：** `General_Ledger` と `Vendors`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -110,18 +119,18 @@ Manual 仕訳の月別 Count を示すグラフを作成し、ピボットテー
 Vendors ワークシートで各 Vendor ID を参照し、Dormant または Related Party に該当するベンダーに関連付けられた仕訳にフラグを付けてください。
 ```
 
-## 12. Stage 6 — 上位 5 件を優先順位付けし、レビューする（プロンプト）
+## 13. Stage 6 — 上位 5 件を優先順位付けし、レビューする（プロンプト）
 
 - **対象：** `General_Ledger` と `Audit_Findings`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-優先度順に上位 5 件の例外を要約し、Journal ID、金額、異常と考えられる理由、取得すべき証跡を示してください。
+優先度順に上位 5 件の例外を要約し、Journal ID、金額、異常と考えられる理由、取得すべき証跡を示してください。検証済みの Stage 4 ～ 5 の例外証跡に基づいて順位付けし（重複や分割支払などの関連する仕訳をグループ化）、Review_Tier だけで順位付けしないでください。
 ```
 
 - **状態：** `Trainer_Answer_Key` を開く前に、上位 5 件を `Audit_Findings` に手動でコピーします。
 
-## 13. 任意演習 A — Python in Excel を使った高度な分析（プロンプト）
+## 14. 任意演習 A — Python in Excel を使った高度な分析（プロンプト）
 
 - **対象：** `General_Ledger`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -131,7 +140,7 @@ Vendors ワークシートで各 Vendor ID を参照し、Dormant または Rela
 GeneralLedgerTable に対して Python in Excel を使用し、Posting Time を時間帯別および Source 別に分析してグラフを作成し、各 Currency の FX Rate の整合性を確認して外れ値にフラグを付けてください。
 ```
 
-## 14. 任意演習 B — Expenses の重複（プロンプト）
+## 15. 任意演習 B — Expenses の重複（プロンプト）
 
 - **対象：** `Expenses` — `ExpensesTable`
 - **ファイル：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -140,7 +149,7 @@ GeneralLedgerTable に対して Python in Excel を使用し、Posting Time を�
 ExpensesTable で重複する請求と、Approver が Employee ID と一致する請求（自己承認フラグ）を検出してください。
 ```
 
-## 15. 任意演習 C — 法人税レビュー：Tax_Adjustments（プロンプト）
+## 16. 任意演習 C — 法人税レビュー：Tax_Adjustments（プロンプト）
 
 - **対象：** `Tax_Adjustments`
 - **ファイル：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)
@@ -150,7 +159,7 @@ ExpensesTable で重複する請求と、Approver が Employee ID と一致す�
 監査シニアとして回答してください。Tax_Adjustments ワークシートで、Evidence Status が Provided ではない項目を一覧にし、まだ必要な証跡と、各項目が記載されている行を示してください。これらは研修用の前提であり、税務助言ではないと明記してください。
 ```
 
-## 16. 任意演習 C — 法人税レビュー：Review_Summary（プロンプト）
+## 17. 任意演習 C — 法人税レビュー：Review_Summary（プロンプト）
 
 - **対象：** `Review_Summary`
 - **ファイル：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)

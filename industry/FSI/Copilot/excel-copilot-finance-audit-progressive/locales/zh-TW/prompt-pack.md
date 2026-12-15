@@ -65,16 +65,25 @@
 
 ## 7. 階段 3 — 公式旗標與公式解說（追問 2）
 
-- **位置：** `General_Ledger` — `Late_Posting`
+- **位置：** `General_Ledger` 與 `Chart_of_Accounts`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-請逐步解釋 Late_Posting 欄位的公式，並驗證當 Posting Time 的文字值等於 20:00（例如 JRN-001658）時的傳回值。
+請清除 GeneralLedgerTable 上所有作用中的篩選條件，再依序在表格尾端新增兩個公式欄位：(1) 新增 Account_Category 欄位，使用 XLOOKUP 將本列 Account 與 Chart_of_Accounts 工作表中 AccountsTable[Account] 比對，並傳回 AccountsTable[Category]（未命中時預設傳回 "Unknown"）；及 (2) 新增 Review_Tier 欄位，使用 IFS、AND、OR、ABS 與 WEEKDAY 將每一列分類：若符合 Self_Approved = Yes，或 (Source = Manual 且 Account_Category = Revenue)，或 (Source = Manual 且 Late_Posting = Yes 且 ABS(Local Amount) >= 50,000) 則標示為 "High"；其餘資料列若符合 Source = Manual AND (ABS(Local Amount) >= 50,000 OR (ABS(Local Amount) >= 10,000 AND (Late_Posting = Yes OR WEEKDAY(Posting Date, 2) >= 6))) 則標示為 "Medium"；其餘則為 "Low"。接著在聊天中報告各 Review_Tier 的完整表格資料列筆數（不要建立樞紐分析表）。
+```
+
+## 8. 階段 3 — 公式旗標與公式解說（追問 3）
+
+- **位置：** `General_Ledger` — `Late_Posting`、`Account_Category` 與 `Review_Tier`
+- **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
+
+```text
+請逐步解釋 Late_Posting、Account_Category 與 Review_Tier 中的公式，包括 XLOOKUP、IFS 的第一個符合順序、巢狀 AND/OR 分組、ABS、WEEKDAY，以及 Posting Time 比較如何搭配運作。接著追蹤並驗證當 Posting Time 的文字值等於 20:00（例如 JRN-001658）時的傳回值，並追蹤 JRN-003600、JRN-002551、JRN-000266 與 JRN-003060 的精確輸出。
 ```
 
 - **狀態：** 階段 3 後清除篩選條件。
 
-## 8. 階段 4 — 視覺化型態：樞紐分析表與圖表（提示語）
+## 9. 階段 4 — 視覺化型態：樞紐分析表與圖表（提示語）
 
 - **位置：** `General_Ledger`；在新工作表建立樞紐分析表
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -83,7 +92,7 @@
 請從 GeneralLedgerTable 在新工作表建立樞紐分析表，將 Posting Date 依 Month 分組作為列、Source 作為欄，並同時以 Count of Journal ID 與 Sum of Local Amount 作為值。
 ```
 
-## 9. 階段 4 — 視覺化型態：樞紐分析表與圖表（追問）
+## 10. 階段 4 — 視覺化型態：樞紐分析表與圖表（追問）
 
 - **位置：** 新建立的樞紐分析表工作表
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -92,7 +101,7 @@
 請建立圖表顯示每月 Manual 分錄的 Count of Journal ID，並說明樞紐分析表中哪個月最突出。
 ```
 
-## 10. 階段 5 — 找出例外項目並檢查供應商（提示語）
+## 11. 階段 5 — 找出例外項目並檢查供應商（提示語）
 
 - **位置：** `General_Ledger`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -102,7 +111,7 @@
 請找出看似異常的分錄：在同一 Posting Date 將相同金額過帳至同一 Vendor ID、略低於 SGD 25,000 的金額，以及 12 月金額為 SGD 1,000 整數倍（含負數）的 Manual 分錄。說明每項為何異常。
 ```
 
-## 11. 階段 5 — 找出例外項目並檢查供應商（追問）
+## 12. 階段 5 — 找出例外項目並檢查供應商（追問）
 
 - **位置：** `General_Ledger` 與 `Vendors`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -111,18 +120,18 @@
 請在 Vendors 工作表中查詢每個 Vendor ID，並將連結至 Status = Dormant 或 Related Party = Yes 的供應商的分錄加上旗標。
 ```
 
-## 12. 階段 6 — 排列前 5 名並複核（提示語）
+## 13. 階段 6 — 排列前 5 名並複核（提示語）
 
 - **位置：** `General_Ledger` 與 `Audit_Findings`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-請依優先順序摘要前 5 個例外項目，包含 Journal ID、金額、異常原因，以及我們應要求補充的佐證。
+請依優先順序摘要前 5 個例外項目，包含 Journal ID、金額、異常原因，以及我們應要求補充的佐證。請依已驗證的階段 4–5 例外佐證排列（將重複項目或拆單付款等相關分錄合併分組），不要僅依 Review_Tier 排名。
 ```
 
 - **狀態：** 開啟 `Trainer_Answer_Key` 前，先手動將前 5 名複製至 `Audit_Findings`。
 
-## 13. 選修延伸 A — 使用 Python in Excel 進行進階分析（提示語）
+## 14. 選修延伸 A — 使用 Python in Excel 進行進階分析（提示語）
 
 - **位置：** `General_Ledger`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -132,7 +141,7 @@
 在 Excel 中使用 Python 對 GeneralLedgerTable 進行分析：依小時與 Source 分析 Posting Time（繪製圖表），並檢查每種 Currency 的 FX Rate 一致性，以標記任何離群值。
 ```
 
-## 14. 選修延伸 B — Expenses 重複項目（提示語）
+## 15. 選修延伸 B — Expenses 重複項目（提示語）
 
 - **位置：** `Expenses` — `ExpensesTable`
 - **檔案：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -141,7 +150,7 @@
 請在 ExpensesTable 中找出重複申報，以及 Approver 等於 Employee ID 的申報（自行核准旗標）。
 ```
 
-## 15. 選修延伸 C — 公司稅複核：Tax_Adjustments（提示語）
+## 16. 選修延伸 C — 公司稅複核：Tax_Adjustments（提示語）
 
 - **位置：** `Tax_Adjustments`
 - **檔案：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)
@@ -151,7 +160,7 @@
 請以資深稽核員身分，在 Tax_Adjustments 工作表中列出 Evidence Status 不是 Provided 的項目、仍需的佐證，以及各項所在的資料列。請註明這些是訓練假設，而非稅務意見。
 ```
 
-## 16. 選修延伸 C — 公司稅複核：Review_Summary（提示語）
+## 17. 選修延伸 C — 公司稅複核：Review_Summary（提示語）
 
 - **位置：** `Review_Summary`
 - **檔案：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)

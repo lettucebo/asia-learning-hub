@@ -96,7 +96,13 @@ Self_Approved가 Yes이고 Late_Posting이 Yes인 Manual 분개는 몇 개인가
 **후속 질문 2**
 
 ```text
-Late_Posting 열의 수식을 단계별로 설명하고 Posting Time이 20:00과 같은 텍스트인 경우(예: JRN-001658) 어떤 결과가 반환되는지 확인해 주세요.
+GeneralLedgerTable의 활성 필터를 모두 지우고, 테이블 끝에 수식 열 2개를 다음 순서대로 추가해 주세요. (1) Account_Category 열을 추가하고, XLOOKUP을 사용해 각 행의 Account를 Chart_of_Accounts의 AccountsTable[Account]와 일치시켜 AccountsTable[Category]를 반환하세요(일치 항목이 없으면 "Unknown"). (2) Review_Tier 열을 추가하고, IFS, AND, OR, ABS, WEEKDAY를 사용해 각 행을 분류하세요. Self_Approved = Yes이거나, (Source = Manual이고 Account_Category = Revenue)이거나, (Source = Manual이고 Late_Posting = Yes이며 ABS(Local Amount) >= 50,000)이면 "High"; 나머지 행 중 Source = Manual AND (ABS(Local Amount) >= 50,000 OR (ABS(Local Amount) >= 10,000 AND (Late_Posting = Yes OR WEEKDAY(Posting Date, 2) >= 6))) 조건을 충족하면 "Medium"; 그 외에는 "Low"로 지정하세요. PivotTable은 만들지 말고 채팅에 각 Review_Tier의 전체 테이블 행 수를 보고해 주세요.
+```
+
+**후속 질문 3**
+
+```text
+Late_Posting, Account_Category, Review_Tier의 수식을 단계별로 설명해 주세요. XLOOKUP, IFS의 첫 번째 일치 순서, 중첩된 AND/OR 그룹화, ABS, WEEKDAY 및 Posting Time 비교가 함께 작동하는 방식도 포함해 주세요. 그런 다음 Posting Time이 20:00과 같은 텍스트인 경우(예: JRN-001658) 어떤 결과가 반환되는지 추적하고 검증하세요. JRN-003600, JRN-002551, JRN-000266, JRN-003060의 정확한 출력도 추적해 주세요.
 ```
 
 <details>
@@ -106,8 +112,22 @@ Late_Posting 열의 수식을 단계별로 설명하고 Posting Time이 20:00과
 - `Late_Posting = Yes`(`> 20:00`): 전체 Source 기준 **165행**, 이 중 **Manual 51행**.
 - Manual + 자가 승인 + 야간 전기: **1행** — `JRN-003514`, `Expedited year-end cross-border distribution charter - Inv MEL-261231`, **SGD 99,900**.
 - 정확히 `20:00`인 경계 사례는 반드시 **No**를 반환해야 합니다: `JRN-001658`(Manual), `JRN-000974`(POS), `JRN-002152`(E-commerce).
+- `Account_Category`(`XLOOKUP`): 6개 범주에서 전체 **3,600행**을 일치시킵니다(`Unknown = 0`이며 `Asset 1,360`, `Revenue 1,159`, `Operating expense 709`, `Liability 188`, `COGS 134`, `Non-cash expense 50`).
+- `Review_Tier` 전체 테이블 건수는 **High = 6**, **Medium = 24**, **Low = 3,570**입니다(이 데이터셋에서는 `>`와 `>=`의 건수가 같습니다). **High 6행**은 `JRN-003005`, `JRN-003364`, `JRN-003365`, `JRN-003514`, `JRN-003574`, `JRN-003600`입니다.
+- 5개 대표 행 추적 검증:
+  - `JRN-001658`(`Manual`, 화요일 `20:00`, 계정 `2200`, `-4,825.45`) → `Late_Posting = No`, `Account_Category = Liability`, `Review_Tier = Low`(`> 20:00`의 엄격한 경계).
+  - `JRN-003600`(`Manual`, 목요일 `23:48`, 계정 `4010`, `-1,250,000`) → `Account_Category = Revenue`, `Review_Tier = High`(워크시트 간 `XLOOKUP`으로 `4010`을 `Revenue`와 일치시키며, IFS의 첫 번째 `TRUE` 분기에서 `Manual + Revenue`와 `Manual + Late_Posting + ABS >= 50,000`을 통해 `High`와 일치).
+  - `JRN-002551`(`Manual`, 수요일 `18:20`, 계정 `1300`, `86,100`) → `Account_Category = Asset`, `Review_Tier = Medium`(자가 승인도 아니고 `Revenue`도 아니며 야간 전기도 아니므로 `High`를 건너뛰고, `50,000` 이상인 대형 `Manual` 항목의 `Medium` 조건과 일치).
+  - `JRN-000266`(`Manual`, 토요일 `2026-01-31` `17:29`, `Document Date` 목요일 `2026-01-29`, 계정 `2200`, `-11,267.51`) → `Late_Posting = No`, `Account_Category = Liability`, `Review_Tier = Medium`(음수 금액에 `ABS()`를 적용하고 `Posting Date`를 기준으로 `WEEKDAY([@[Posting Date]],2)=6`을 계산함을 검증하며, `ABS()`를 생략하거나 `Document Date`를 사용하면 `Low`로 오분류).
+  - `JRN-003060`(`ERP`, 금요일 `16:12`, 계정 `6500`, `112,640.50`) → `Account_Category = Operating expense`, `Review_Tier = Low`(`Source = Manual` 범위 지정으로 일상적인 고액 `ERP` 행은 제외됨을 검증).
+- `Review_Tier`는 **초기 분류 플래그이지 최종 6단계 상위 5개 순위가 아닙니다**. 예를 들어 `JRN-003005`는 자가 승인으로 `High`이지만 상위 5개에는 포함되지 않으며, `JRN-003533`~`JRN-003535`는 5단계에서 합계 SGD 74,850의 분할 지급 패턴으로 묶이기 전까지 개별적으로는 `Medium`입니다.
 
 텍스트 시간 비교가 제대로 작동하지 않으면 테이블에서 다음 대체 수식을 사용하세요. `=IF(TIMEVALUE([@[Posting Time]])>TIME(20,0,0),"Yes","No")`
+
+검증된 대체 수식:
+
+- `Account_Category`: `=XLOOKUP([@Account],AccountsTable[Account],AccountsTable[Category],"Unknown")`
+- `Review_Tier`: `=IFS(OR([@Self_Approved]="Yes",AND([@Source]="Manual",[@Account_Category]="Revenue"),AND([@Source]="Manual",[@Late_Posting]="Yes",ABS([@[Local Amount]])>=50000)),"High",AND([@Source]="Manual",OR(ABS([@[Local Amount]])>=50000,AND(ABS([@[Local Amount]])>=10000,OR([@Late_Posting]="Yes",WEEKDAY([@[Posting Date]],2)>=6)))),"Medium",TRUE,"Low")`
 
 </details>
 
@@ -184,7 +204,7 @@ Vendors 워크시트에서 각 Vendor ID를 조회하고 Dormant 상태이거나
 **실습 · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
-Journal ID, 금액, 비정상인 이유와 요청해야 할 증빙을 포함해 우선순위별 상위 5개 예외 항목을 요약해 주세요.
+Journal ID, 금액, 비정상인 이유와 요청해야 할 증빙을 포함해 우선순위별 상위 5개 예외 항목을 요약해 주세요. 중복 또는 분할 지급처럼 관련 항목을 묶어 집계하는 등 4~5단계에서 검증된 예외 항목 증빙을 기준으로 순위를 매기고, Review_Tier만으로 순위를 매기지 마세요.
 ```
 
 검증한 상위 5개를 `Audit_Findings`에 복사한 다음, `Trainer_Answer_Key`를 열어 비교하고 차이점을 설명하세요.
@@ -223,7 +243,7 @@ _참고: `Exposure (SGD)`는 절대 노출액(`Trainer_Answer_Key`과 동일)을
 | --- | --- |
 | 1 | 통합 문서를 요약하고 원본 워크시트를 파악합니다. |
 | 2 | 기존 서식을 손상하지 않고 강조, 필터 및 정렬을 적용합니다. |
-| 3 | 수식 플래그를 추가하고 경계 사례를 검증합니다. |
+| 3 | 단순 및 복합 수식 플래그(`XLOOKUP`, `IFS`, `AND`/`OR`, `ABS`, `WEEKDAY`)를 추가하고, 경계 사례를 테스트한 뒤 수식 로직을 설명합니다. |
 | 4 | 피벗 테이블과 차트로 월별 패턴을 시각화합니다. |
 | 5 | 예외 패턴을 분석하고 공급업체 상태를 결합합니다. |
 | 6 | 결과의 우선순위를 정하고 필요한 증빙을 기록하며 차이점을 검토합니다. |
