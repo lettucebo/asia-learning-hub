@@ -100,26 +100,26 @@ Create a chart showing monthly Count of Manual journals and explain which month 
 
 ## 11. Stage 5 — Hunt for exceptions and check vendors (Prompt)
 
-- **Where:** `General_Ledger`
+- **Where:** `General_Ledger`; create `Unusual_Journal_Review`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
 - **State:** Switch back to `General_Ledger` before Stage 5.
 
 ```text
-Find journal entries that look unusual: the same amount posted to the same vendor on the same posting date, amounts just below SGD 25,000, and round-number manual entries in December. Explain why each one is unusual.
+Find journal entries in GeneralLedgerTable that match any of these unusual patterns: the same Local Amount posted to the same Vendor ID on the same Posting Date, Local Amount from SGD 24,000 up to (but below) SGD 25,000, or December Manual entries in multiples of SGD 1,000 (including negative amounts). Create a new sheet called Unusual_Journal_Review (do not modify General_Ledger) with one row per matching Journal ID listing Journal ID, Posting Date, Vendor ID, Source, Local Amount, Description and why it is unusual.
 ```
 
 ## 12. Stage 5 — Hunt for exceptions and check vendors (Follow-up)
 
-- **Where:** `General_Ledger` and `Vendors`
+- **Where:** `Unusual_Journal_Review` (reading `General_Ledger` and `Vendors`; do not modify `General_Ledger`)
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
 
 ```text
-Look up each Vendor ID in the Vendors sheet and flag journal entries linked to vendors that are Dormant or a Related Party.
+Update the Unusual_Journal_Review sheet (do not modify General_Ledger): check GeneralLedgerTable against VendorsTable on the Vendors sheet for any remaining journal entries linked to vendors with Status = Dormant or Related Party = Yes, and append any not already listed (avoiding duplicate Journal IDs). Then on Unusual_Journal_Review, add live formulas for Vendor_Status and Related_Party using XLOOKUP on Vendor ID against VendorsTable (returning "" when Vendor ID is blank or not found), and Vendor_Flag using IF and OR to return "Yes" when Vendor_Status = "Dormant" or Related_Party = "Yes" and "No" otherwise. Report the total flagged row counts by Vendor ID in chat.
 ```
 
 ## 13. Stage 6 — Prioritise Top 5 and review (Prompt)
 
-- **Where:** `General_Ledger` and `Audit_Findings`
+- **Where:** `Unusual_Journal_Review`, `General_Ledger` and `Audit_Findings`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
 
 ```text
@@ -128,17 +128,7 @@ Summarise my top 5 exceptions by priority with Journal ID, amount, why it is unu
 
 - **State:** Copy the Top 5 to `Audit_Findings` manually before opening `Trainer_Answer_Key`.
 
-## 14. Optional extension A — Advanced analysis with Python in Excel (Prompt)
-
-- **Where:** `General_Ledger`
-- **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
-- **State:** Switch back to `General_Ledger` before Optional A.
-
-```text
-Using Python in Excel on GeneralLedgerTable, analyse Posting Time by hour and Source (plot a chart), and check FX Rate consistency for each Currency to flag any outliers.
-```
-
-## 15. Optional extension B — Expenses duplicates (Prompt)
+## 14. Optional extension A — Expenses duplicates (Prompt)
 
 - **Where:** `Expenses`
 - **File:** [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx)
@@ -147,17 +137,17 @@ Using Python in Excel on GeneralLedgerTable, analyse Posting Time by hour and So
 Find duplicate claims and claims where Approver equals Employee ID (self-approval flags).
 ```
 
-## 16. Optional extension C — Corporate tax review: Tax_Adjustments (Prompt)
+## 15. Optional extension B — Corporate tax review: Tax_Adjustments (Prompt)
 
 - **Where:** `Tax_Adjustments`
 - **File:** [`05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx)
-- **State:** Open `05_Corporate_Tax_Computation.xlsx` only at Optional C.
+- **State:** Open `05_Corporate_Tax_Computation.xlsx` only at Optional B.
 
 ```text
 Act as an audit senior. In the Tax_Adjustments sheet, list the items whose Evidence Status is not Provided, with the evidence still needed and the row each comes from. Say these are training assumptions, not tax advice.
 ```
 
-## 17. Optional extension C — Corporate tax review: Review_Summary (Prompt)
+## 16. Optional extension B — Corporate tax review: Review_Summary (Prompt)
 
 - **Where:** `Review_Summary`
 - **File:** [`05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx)

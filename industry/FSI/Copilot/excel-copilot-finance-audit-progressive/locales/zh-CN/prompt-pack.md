@@ -102,45 +102,35 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 
 ## 11. 阶段 5 — 查找异常项并核对供应商（提示词）
 
-- **位置：**`General_Ledger`
+- **位置：**`General_Ledger`；创建 `Unusual_Journal_Review`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 - **状态：**阶段 5 前切换回 `General_Ledger`。
 
 ```text
-在 General_Ledger 中找出看起来异常的日记账：在同一 Posting Date 向同一 Vendor ID 过入相同金额、略低于 SGD 25,000 的金额，以及 12 月金额为 SGD 1,000 整数倍（含负数）的 Manual 日记账。说明每项为何异常。
+在 GeneralLedgerTable 中找出符合任一异常模式的日记账：在同一 Posting Date 向同一 Vendor ID 过入相同 Local Amount、Local Amount 从 SGD 24,000（含）起且低于 SGD 25,000，或 12 月金额为 SGD 1,000 整数倍（含负数）的 Manual 日记账。请创建一个名为 Unusual_Journal_Review 的新工作表（不要修改 General_Ledger），每个匹配的 Journal ID 占一行，列出 Journal ID、Posting Date、Vendor ID、Source、Local Amount、Description 及异常原因。
 ```
 
 ## 12. 阶段 5 — 查找异常项并核对供应商（跟进）
 
-- **位置：**`General_Ledger` 和 `Vendors`
+- **位置：**`Unusual_Journal_Review`（读取 `General_Ledger` 和 `Vendors`；不要修改 `General_Ledger`）
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-在 Vendors 中查找每个 Vendor ID，并标记 General_Ledger 中与 Dormant 或 Related Party 供应商相关的日记账。
+更新 Unusual_Journal_Review 工作表（不要修改 General_Ledger）：对照 Vendors 工作表中的 VendorsTable 检查 GeneralLedgerTable，找出尚未列入且与 Status = Dormant 或 Related Party = Yes 供应商相关的其余日记账，并将其追加到 Unusual_Journal_Review（避免重复 Journal ID）。然后在 Unusual_Journal_Review 上添加实时公式列：使用 XLOOKUP 按 Vendor ID 查询 VendorsTable 生成 Vendor_Status 和 Related_Party（当 Vendor ID 为空或未找到时返回 ""），并使用 IF 和 OR 生成 Vendor_Flag，当 Vendor_Status = "Dormant" 或 Related_Party = "Yes" 时返回 "Yes"，否则返回 "No"。最后在聊天中按 Vendor ID 报告已标记的总行数。
 ```
 
 ## 13. 阶段 6 — 对前 5 项排序并复核（提示词）
 
-- **位置：**`General_Ledger` 和 `Audit_Findings`
+- **位置：**`Unusual_Journal_Review`、`General_Ledger` 和 `Audit_Findings`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
 
 ```text
-按优先级总结 General_Ledger 中我的前 5 个异常，并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。按已核实的阶段 4–5 异常证据排序（将重复项或拆分付款等相关条目分组），而不是仅依据 Review_Tier。
+按优先级总结 Unusual_Journal_Review 中我的前 5 个异常（必要时核对 General_Ledger 来源行），并列出 Journal ID、Local Amount、异常原因以及应要求补充的证据，供记录到 Audit_Findings。按已核实的阶段 4–5 异常证据排序（将重复项或拆分付款等相关条目分组），而不是仅依据 Review_Tier。
 ```
 
 - **状态：**打开 `Trainer_Answer_Key` 前，手动将前 5 项复制到 `Audit_Findings`。
 
-## 14. 可选延伸 A — 使用 Python in Excel 进行高级分析（提示词）
-
-- **位置：**`General_Ledger`
-- **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
-- **状态：**可选 A 前切换回 `General_Ledger`。
-
-```text
-在 Excel 中使用 Python 分析 General_Ledger 的 GeneralLedgerTable，按小时和 Source 分析 Posting Time（绘制图表），并检查每个 Currency 的 FX Rate 一致性，以标记任何异常值。
-```
-
-## 15. 可选延伸 B — Expenses 重复项（提示词）
+## 14. 可选延伸 A — Expenses 重复项（提示词）
 
 - **位置：**`Expenses`
 - **文件：**[`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx)
@@ -149,17 +139,17 @@ General_Ledger 中有多少笔 Manual 日记账同时满足 Self_Approved = Yes 
 在 Expenses 的 ExpensesTable 中查找重复报销单，以及 Approver 等于 Employee ID（自我批准标记）的报销单。
 ```
 
-## 16. 可选延伸 C — 企业所得税复核：Tax_Adjustments（提示词）
+## 15. 可选延伸 B — 企业所得税复核：Tax_Adjustments（提示词）
 
 - **位置：**`Tax_Adjustments`
 - **文件：**[`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)
-- **状态：**仅在可选 C 时打开 `05_Corporate_Tax_Computation.xlsx`。
+- **状态：**仅在可选 B 时打开 `05_Corporate_Tax_Computation.xlsx`。
 
 ```text
 以高级审计员的身份，在 Tax_Adjustments 工作表中列出 Evidence Status 不是 Provided 的项目，并注明仍需补充的证据和对应行。说明这些是培训假设，而不是税务建议。
 ```
 
-## 17. 可选延伸 C — 企业所得税复核：Review_Summary（提示词）
+## 16. 可选延伸 B — 企业所得税复核：Review_Summary（提示词）
 
 - **位置：**`Review_Summary`
 - **文件：**[`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx)

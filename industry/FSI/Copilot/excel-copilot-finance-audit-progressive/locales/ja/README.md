@@ -61,9 +61,8 @@ flowchart LR
 
 任意のデモ後演習：
 
-- **任意 A — 04 で Python in Excel を使用：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) で選択したパターンを Python を使って定量化する。
-- **任意 B — 04 で経費の重複を確認：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) で重複および反復する経費申請を調査する。
-- **任意 C — 法人税：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) にレビュー手法を適用する。
+- **任意 A — 04 で経費の重複を確認：** [`04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) で重複および反復する経費申請を調査する。
+- **任意 B — 法人税：** [`05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) にレビュー手法を適用する。
 
 ## デモの成果
 
@@ -80,7 +79,6 @@ flowchart LR
 - Microsoft 365 Copilot ライセンス。
 - デスクトップ版または Web 版 Excel。
 - AutoSave と **Allow editing** が有効な OneDrive または SharePoint。
-- 任意 A で使用する、Python in Excel の機能（任意）。
 
 ## パッケージ内のファイル
 
@@ -90,7 +88,7 @@ flowchart LR
 | [`./prompt-pack.md`](./prompt-pack.md) | 各段階ですぐに使えるプロンプト。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | 進行のヒント、時間配分、レビュー指針。 |
 | [`../../data-files/04_Audit_Analytics.xlsx`](../../data-files/04_Audit_Analytics.xlsx) | **409 KB**。3,600 件の GL、450 件の Expenses、25 社の Vendors、16 名の Employees、Budget vs Actual、`Audit_Findings`、`Trainer_Answer_Key` を収録。 |
-| [`../../data-files/05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**。任意 C のみで使用。 |
+| [`../../data-files/05_Corporate_Tax_Computation.xlsx`](../../data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**。任意 B のみで使用。 |
 | ローカライズ済み文書 | English ([../../README.md](../../README.md)) が主要かつ正式な権威版です。翻訳：[简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **日本語** · [한국어](../ko/README.md)。 |
 
 ## クイックリファレンス

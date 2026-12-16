@@ -22,7 +22,7 @@
 4. **3 つの習慣**を各段階に組み込みます：**ワークシートを確認する · すべての主張を出所までたどる · 発表前に検証する**。
 
 > [!NOTE]
-> [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx) は、**任意演習 C まで不要です**。メイン手順では開かないでください。
+> [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx) は、**任意演習 B まで不要です**。メイン手順では開かないでください。
 
 ## Stage 1 — ブックを理解する
 
@@ -194,18 +194,18 @@ Manual 仕訳の月別 Count を示すグラフを作成し、ピボットテー
 
 ## Stage 5 — 例外を探索し、ベンダーを確認する
 
-**ハンズオン · `General_Ledger` + `Vendors` に戻る**
+**ハンズオン · `General_Ledger` → `Unusual_Journal_Review` + `Vendors`**
 
 1. **`General_Ledger`** に戻り、**`GeneralLedgerTable`** 内をクリックします。
 
 ```text
-同じ転記日に同じベンダーへ計上された同額の仕訳、SGD 25,000 をわずかに下回る金額の仕訳、12 月の丸め金額の Manual 仕訳など、異常の可能性がある仕訳を見つけ、それぞれが異常と考えられる理由を説明してください。
+GeneralLedgerTable で次のいずれかの異常パターンに該当する仕訳を見つけてください：同じ Posting Date に同じ Vendor ID へ計上された同じ Local Amount、Local Amount が SGD 24,000 以上 SGD 25,000 未満の仕訳、または 12 月の SGD 1,000 の整数倍（負の金額を含む）の Manual 仕訳。Unusual_Journal_Review という新しいワークシートを作成し（General_Ledger は変更しないでください）、該当する Journal ID ごとに 1 行で、Journal ID、Posting Date、Vendor ID、Source、Local Amount、Description、異常と考えられる理由を一覧表示してください。
 ```
 
 **フォローアップ**
 
 ```text
-Vendors ワークシートで各 Vendor ID を参照し、Dormant または Related Party に該当するベンダーに関連付けられた仕訳にフラグを付けてください。
+Unusual_Journal_Review ワークシートを更新してください（General_Ledger は変更しないでください）。Vendors ワークシートの VendorsTable と GeneralLedgerTable を照合し、Status = Dormant または Related Party = Yes のベンダーに関連付けられた未記載の仕訳があれば Unusual_Journal_Review に追記してください（Journal ID が重複しないようにしてください）。次に Unusual_Journal_Review で、Vendor ID に対して VendorsTable を参照する XLOOKUP のライブ数式で Vendor_Status と Related_Party を追加し（Vendor ID が空白または一致しない場合は "" を返す）、さらに IF と OR を使って Vendor_Status = "Dormant" または Related_Party = "Yes" の場合に "Yes"、それ以外は "No" を返す Vendor_Flag 列を追加してください。最後に、フラグが付いた Vendor ID ごとの合計行数をチャットで報告してください。
 ```
 
 <details>
@@ -216,19 +216,21 @@ Vendors ワークシートで各 Vendor ID を参照し、Dormant または Rela
 - **同じベンダー、同日、同額：** `JRN-003364` と `JRN-003365` は、どちらも **2026-12-15** の **SGD 100,000** で `V0007 Harbour Legal` 向け（合計 **200,000**）、時刻はそれぞれ `23:01` と `23:03`。さらに、**2026-12-28** の `V0001` 向け `JRN-003533` ～ `JRN-003535`（各 **SGD 24,950**）も確認する。
 - **SGD 25,000 をわずかに下回る金額：** `JRN-003533` ～ `JRN-003535` は、`V0001 Pacific Freight Solutions` に対する **3 件**の遅い時間帯の仕訳で、**2026-12-28**、各 **24,950**、合計 **SGD 74,850**、`21:10` ～ `21:14`。一方、**2026-05-14** の `V0019` 向け **SGD 24,485.60** の単発で問題のない通常 ERP 請求書 `JRN-001198` と比較する。しきい値直下の単独金額だけでは、分割支払パターンとはいえない。
 - **12 月の丸め金額の Manual 仕訳：** **58 件中 4 件** — `JRN-003364` **100,000**、`JRN-003365` **100,000**、`JRN-003574` **450,000**、`JRN-003600` **-1,250,000**。
+- **出力シート：** `Unusual_Journal_Review` に重複なしの **8 データ行**を出力し（`Journal ID` ごとに 1 行：`JRN-001198`、`JRN-003364`、`JRN-003365`、`JRN-003533` ～ `JRN-003535`、`JRN-003574`、`JRN-003600`）、`General_Ledger` は変更しないままにする。
 
 **フォローアップ**
 
 - **関連当事者ベンダー（`V0005`）：** `V0005 Meridian Executive Logistics` は `Related Party = Yes` で **11 行**。その内訳は、**25K 未満**の通常 ERP 請求書 10 件に加え、**25K 超**の異常 1 件として `JRN-003514`（**SGD 99,900**）。
 - **休眠ベンダー（`V0006`）：** `V0006 OldTech Supplies` は `Status = Dormant` で **3 行**。1 月／2 月の旧取引精算を示す **3.5K 未満**の小額 2 件に加え、**25K 超**の異常 1 件として `JRN-003574`（**SGD 450,000**）。
+- **シート状態：** フォローアップで不足していた **13 行**のベンダー行が `JRN-003574` を重複させずに追記され、`Unusual_Journal_Review` は合計 **21 データ行（重複なし）**（`Vendor_Flag = "Yes"` が **14 行**、`"No"` が **7 行**）になる。`Vendor_Status`・`Related_Party`（`XLOOKUP`）と `Vendor_Flag`（`IF`／`OR`）がライブ数式で入り、`Vendor ID` が空白の `JRN-003600` は `#N/A` なしで `"No"`、`General_Ledger` は変更されていない。
 
-> Copilot が行を見落とした場合は、`VendorsTable` で `Vendor ID` をキーに `XLOOKUP` を使用し、`Status` と `Related Party` を検証してください。
+> Copilot が誤って `General_Ledger` を編集した場合は元に戻す。行が漏れている場合は、`GeneralLedgerTable` と `VendorsTable` を再照合して `Status = Dormant` または `Related Party = Yes` の行（`V0005` 11 行、`V0006` 3 行）から未記載の `Journal ID` を重複なく `Unusual_Journal_Review` に追記し、空白・不一致時に `""` を返す `XLOOKUP` で `Vendor_Status`・`Related_Party` を、`IF(OR(...),"Yes","No")` で `Vendor_Flag` を検証してください。
 
 </details>
 
 ## Stage 6 — 上位 5 件を優先順位付けし、レビューする
 
-**ハンズオン · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
+**ハンズオン · `Unusual_Journal_Review` / `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
 優先度順に上位 5 件の例外を要約し、Journal ID、金額、異常と考えられる理由、取得すべき証跡を示してください。検証済みの Stage 4 ～ 5 の例外証跡に基づいて順位付けし（重複や分割支払などの関連する仕訳をグループ化）、Review_Tier だけで順位付けしないでください。
@@ -249,7 +251,7 @@ Vendors ワークシートで各 Vendor ID を参照し、Dormant または Rela
 
 _注：`Exposure (SGD)` は `Trainer_Answer_Key` と一致させるため絶対額で表示しています。一方、`General_Ledger!N3604` では `JRN-003600` を符号付き貸方 `-1,250,000` として保持しています。_
 
-`Trainer_Answer_Key` には、**任意演習 A：Python in Excel** で抽出される `JRN-002551` と、**任意演習 B：Expenses** で抽出される `EXP-00383 / EXP-00384` も記載されています。
+`Trainer_Answer_Key` には、`JRN-002551`（`General_Ledger` 上の `THB` `FX Rate` 外れ値：`0.041` 対 `0.039`、差額 `SGD 4,200`）と、**任意演習 A：Expenses** で抽出される `EXP-00383 / EXP-00384` も記載されています。
 
 </details>
 
@@ -280,27 +282,7 @@ _注：`Exposure (SGD)` は `Trainer_Answer_Key` と一致させるため絶対�
 > [!NOTE]
 > **任意演習 — 時間がない場合は省略してください。** 各演習は独立しています。
 
-## 任意演習 A — Python in Excel を使った高度な分析
-
-同じ [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) ブックと `General_Ledger` ワークシートを使用します。
-
-> [!WARNING]
-> この演習には **Copilot in Excel の Python 機能の有効化**が必要です。**Formulas → Insert Python** を選択すると、自然言語プロンプトではなく Python コードエディターが開きます。Python in Copilot が有効でない場合は、この演習を省略してください。
-
-```text
-GeneralLedgerTable に対して Python in Excel を使用し、Posting Time を時間帯別および Source 別に分析してグラフを作成し、各 Currency の FX Rate の整合性を確認して外れ値にフラグを付けてください。
-```
-
-<details>
-<summary><strong>確認例 — 任意演習 A の正解データ</strong></summary>
-
-- **21:00 ～ 23:59 は 7 行、100% が Manual：** `JRN-003364`、`JRN-003365`、`JRN-003514`、`JRN-003533`、`JRN-003534`、`JRN-003535`、`JRN-003600`。
-- FX の整合性：`SGD = 1.000`（**1,607 行**）、`MYR = 0.310`（**1,133 行**）、`THB = 0.039`（**860 行中 859 行**）。
-- 外れ値 1 件：`JRN-002551`、**2026-09-30**、Manual、**THB 2,100,000 × 0.041 = SGD 86,100**。`0.039` の場合の **SGD 81,900** と比較すると、差額は **SGD 4,200**。
-
-</details>
-
-## 任意演習 B — Expenses の重複
+## 任意演習 A — Expenses の重複
 
 同じ [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) ブックの `Expenses` ワークシートと `ExpensesTable` を使用します。
 
@@ -309,7 +291,7 @@ ExpensesTable で重複する請求と、Approver が Employee ID と一致す�
 ```
 
 <details>
-<summary><strong>確認例 — 任意演習 B の正解データ</strong></summary>
+<summary><strong>確認例 — 任意演習 A の正解データ</strong></summary>
 
 - **450** 件の多通貨請求：`SGD` **285** 件、`THB` **88** 件、`MYR` **77** 件。
 - Status：`Paid` **344** 件、`Approved` **67** 件、`Submitted` **39** 件。
@@ -321,7 +303,7 @@ ExpensesTable で重複する請求と、Approver が Employee ID と一致す�
 
 </details>
 
-## 任意演習 C — 法人税レビュー（2 つ目のブック）
+## 任意演習 B — 法人税レビュー（2 つ目のブック）
 
 `04_Audit_Analytics.xlsx` のメイン手順は完了です。[05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx) を **OneDrive** にアップロードし、**Allow editing** と **AutoSave** をオンにして開きます。
 

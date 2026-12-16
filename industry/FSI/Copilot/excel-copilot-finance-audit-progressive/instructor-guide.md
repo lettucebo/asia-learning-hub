@@ -24,7 +24,7 @@
 | 45–54 min | 9 min | Hands-on | **Stage 6 (Prioritise Top 5 → `Audit_Findings` → reveal `Trainer_Answer_Key`)**. |
 | 54–60 min | 6 min | Review & Close | **Six review questions & takeaways**. |
 
-**Optional A (Python in Excel)**, **Optional B (Expenses)**, and **Optional C (Tax — `05_Corporate_Tax_Computation.xlsx`)** are spare-time or take-home extensions; do not use them to overrun the 60-minute core session.
+**Optional A (Expenses)** and **Optional B (Tax — `05_Corporate_Tax_Computation.xlsx`)** are spare-time or take-home extensions; do not use them to overrun the 60-minute core session.
 
 ## The Meridian story (1-minute script)
 
@@ -70,27 +70,21 @@
 
 - **Say:** Follow the evidence across entries and vendors. The duplicate pair `JRN-003364` and `JRN-003365` is for `V0007`, `100,000` each. The split trio `JRN-003533`–`JRN-003535` is for `V0001`, 3 × `24,950` = `74,850`, unlike the benign `JRN-001198` at `24,485.60`. The four December round-1,000 Manual entries are `JRN-003364`, `JRN-003365`, `JRN-003574` and `JRN-003600`. For vendors, `V0005` has `11` entries total and `1` above 25K: `JRN-003514` at `99,900`; `V0006` has `3` total and `1` above 25K: `JRN-003574` at `450,000`.
 - **Ask:** “Which pattern is strongest: duplicate, split, round amount, approval breach or vendor concentration—and what is the supporting evidence?”
-- **Watch for:** Switch back to `General_Ledger` (`GeneralLedgerTable`) after the PivotTable. Clear earlier filters, verify the IDs in the source rows, and use `XLOOKUP` as the fallback when a cross-sheet vendor retrieval is not reliable.
+- **Watch for:** Switch back to `General_Ledger` (`GeneralLedgerTable`) after the PivotTable and clear earlier filters. Confirm Main prompt creates `Unusual_Journal_Review` (`8` unique rows) and Follow-up updates `Unusual_Journal_Review` without modifying `General_Ledger`—appending the `13` missing `Dormant` / `Related Party` rows from `GeneralLedgerTable` without duplicating `JRN-003574` (`21` unique rows total, `14` flagged), leaving blank `Vendor ID` (`JRN-003600`) unflagged (`"No"`, no `#N/A`), verifying IDs in source rows, and using a full-ledger re-check plus blank-safe `XLOOKUP` (`Vendor_Status`, `Related_Party`) and `IF`/`OR` (`Vendor_Flag`) on `Unusual_Journal_Review` as fallback if Copilot misses rows or edits `General_Ledger`.
 
 ### Stage 6 — Prioritise and document
 
-- **Say:** Stay on `General_Ledger` and use only verified IDs. Ask learners to save their Top 5 in `Audit_Findings` first. Then open `Trainer_Answer_Key` and compare against these findings: `JRN-003600`; `JRN-003574`; `JRN-003364`/`JRN-003365`; `JRN-003514`; and `JRN-003533`–`JRN-003535`.
+- **Say:** Use only verified IDs from `Unusual_Journal_Review` and `General_Ledger`. Ask learners to save their Top 5 in `Audit_Findings` first. Then open `Trainer_Answer_Key` and compare against these findings: `JRN-003600`; `JRN-003574`; `JRN-003364`/`JRN-003365`; `JRN-003514`; and `JRN-003533`–`JRN-003535`.
 - **Ask:** “Which finding is most urgent, what evidence supports it, and what follow-up should the audit team assign?”
 - **Watch for:** Reveal the answer key only after each learner has recorded a Top 5 with a reason. Finish with the six review questions below; discuss evidence and judgement, not a memorised list.
 
-### Optional A — Python in Excel
-
-- **Say:** This extension requires Copilot with Python enabled; manually selecting **Insert Python** opens a code editor rather than invoking Copilot. The analysis surfaces `21:00`–`23:59` as `7` rows, 100% Manual. It also identifies the THB FX outlier `JRN-002551`: `0.041` versus `0.039` across `859` other THB rows, a difference of SGD `4,200`.
-- **Ask:** “Which result is a concentration pattern, and which is a value anomaly that needs a source-rate check?”
-- **Watch for:** Confirm the environment supports Copilot with Python. Treat the Python output as analysis evidence and reconcile its selected rows and rate comparison back to the workbook.
-
-### Optional B — Expenses
+### Optional A — Expenses
 
 - **Say:** The expense population has `450` claims: `28` with no receipt and `18` self-approval flags (`Approver = Employee ID`; `3` of those, including `EXP-00383`, are still `Submitted` rather than completed approvals). The buried duplicate is `EXP-00383` and `EXP-00384`—15 November, employee `E007`, vendor `V0008`, SGD `18,420` each. It carries the same cost as `JRN-003005`; do not double-count the amount across expense and journal views.
 - **Ask:** “How would you test that this is one underlying event represented in two populations?”
 - **Watch for:** Keep the duplicate, missing-receipt and self-approval findings distinct, while avoiding double-counting the duplicated underlying cost.
 
-### Optional C — Tax
+### Optional B — Tax
 
 - **Say:** Open [`05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx) only at this point. Walk the calculation in sequence: `5,500,000` → `-145,000` → `5,355,000` × `17%` = `910,350` − `75,000` = `835,350`, an effective rate of `15.19%`. The workbook also contains `5` incomplete evidence items and `4` areas in `Review_Summary`.
 - **Ask:** “Which evidence gap could change the provisional computation, and which review area should own the follow-up?”

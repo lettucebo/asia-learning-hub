@@ -22,7 +22,7 @@
 4. **세 가지 습관**을 계속 적용합니다. **워크시트 확인 · 모든 주장을 출처와 연결 · 발표 전에 검증**.
 
 > [!NOTE]
-> [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx)는 **선택 확장 C가 될 때까지 필요하지 않습니다.** 핵심 경로 중에는 열지 마세요.
+> [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx)는 **선택 확장 B가 될 때까지 필요하지 않습니다.** 핵심 경로 중에는 열지 마세요.
 
 ## 1단계 — 통합 문서 이해
 
@@ -195,18 +195,18 @@ GeneralLedgerTable에서 새 워크시트에 피벗 테이블을 만들고, 행�
 
 ## 5단계 — 예외 항목을 찾고 공급업체 확인
 
-**실습 · `General_Ledger` + `Vendors`로 전환**
+**실습 · `General_Ledger` → `Unusual_Journal_Review` + `Vendors`**
 
 1. **`General_Ledger`**로 돌아가 **`GeneralLedgerTable`** 내부를 클릭합니다.
 
 ```text
-비정상적으로 보이는 분개 항목을 찾아 주세요. 같은 Posting Date에 동일한 공급업체로 동일한 금액이 전기된 항목, SGD 25,000 바로 아래의 금액, 12월의 SGD 1,000 정수배(음수 포함) Manual 항목을 대상으로 각 항목이 비정상인 이유를 설명해 주세요.
+GeneralLedgerTable에서 다음 비정상 패턴 중 하나 이상에 해당하는 분개 항목을 찾아 주세요: 같은 Posting Date에 동일한 Vendor ID로 동일한 Local Amount가 전기된 항목, Local Amount가 SGD 24,000 이상 SGD 25,000 미만인 항목, 또는 12월의 SGD 1,000 정수배(음수 포함) Manual 항목. Unusual_Journal_Review라는 새 워크시트를 만들고(General_Ledger는 수정하지 마세요), 일치하는 Journal ID당 한 행씩 Journal ID, Posting Date, Vendor ID, Source, Local Amount, Description과 비정상인 이유를 정리해 주세요.
 ```
 
 **후속 질문**
 
 ```text
-Vendors 워크시트에서 각 Vendor ID를 조회하고 Dormant 상태이거나 Related Party인 공급업체와 연결된 분개 항목에 플래그를 지정해 주세요.
+Unusual_Journal_Review 워크시트를 업데이트해 주세요(General_Ledger는 수정하지 마세요): Vendors 워크시트의 VendorsTable과 GeneralLedgerTable을 대조해 Status = Dormant이거나 Related Party = Yes인 공급업체와 연결된 나머지 분개 항목 중 아직 목록에 없는 항목을 Unusual_Journal_Review에 추가해 주세요(Journal ID 중복 금지). 그런 다음 Unusual_Journal_Review에 라이브 수식 열을 추가해 주세요: Vendor ID로 VendorsTable을 조회하는 XLOOKUP으로 Vendor_Status와 Related_Party를 만들고(Vendor ID가 비어 있거나 일치하지 않으면 "" 반환), IF와 OR를 사용해 Vendor_Status = "Dormant" 또는 Related_Party = "Yes"이면 "Yes", 그렇지 않으면 "No"를 반환하는 Vendor_Flag 열을 추가해 주세요. 마지막으로 플래그가 지정된 Vendor ID별 총 행 수를 채팅으로 보고해 주세요.
 ```
 
 <details>
@@ -217,19 +217,21 @@ Vendors 워크시트에서 각 Vendor ID를 조회하고 Dormant 상태이거나
 - **동일 공급업체, 동일 일자, 동일 금액:** `JRN-003364`와 `JRN-003365`는 **2026-12-15**에 각각 **SGD 100,000**이 `V0007 Harbour Legal`로 전기되었으며, 합계는 **200,000**, 시간은 `23:01`과 `23:03`입니다. **2026-12-28**에 `V0001`로 각각 **SGD 24,950**인 `JRN-003533`–`JRN-003535`도 확인하세요.
 - **SGD 25,000 바로 아래:** `JRN-003533`–`JRN-003535`는 **2026-12-28**에 `V0001 Pacific Freight Solutions`로 전기된 3건의 야간 항목으로, 각각 **24,950**, 합계는 **SGD 74,850**, 전기 시간은 `21:10`–`21:14`입니다. 정상적인 일회성 ERP 송장인 `JRN-001198`(**2026-05-14**, `V0019`, **SGD 24,485.60**)과 비교하세요. 기준값 바로 아래의 단일 금액만으로는 분할 지급 패턴이라고 볼 수 없습니다.
 - **12월의 SGD 1,000 정수배(음수 포함) Manual 항목:** **58건 중 4건** — `JRN-003364` **100,000**, `JRN-003365` **100,000**, `JRN-003574` **450,000**, `JRN-003600` **-1,250,000**.
+- **중복 없는 8개 데이터 행**이 `Unusual_Journal_Review`에 출력되고 `Journal ID`당 1행입니다: `JRN-001198`, `JRN-003364`, `JRN-003365`, `JRN-003533`–`JRN-003535`, `JRN-003574`, `JRN-003600`이며 `General_Ledger`는 변경되지 않습니다.
 
 **후속 질문**
 
 - **관련 당사자 공급업체 (`V0005`):** `V0005 Meridian Executive Logistics`는 `Related Party = Yes`이며 **11행**이 있습니다. 10건은 **25K** 미만의 일상적인 ERP 송장이고, **1건**은 **25K** 초과 이상 항목인 `JRN-003514`(**SGD 99,900**)입니다.
 - **휴면 공급업체 (`V0006`):** `V0006 OldTech Supplies`는 `Status = Dormant`이며 **3행**이 있습니다. 2건은 1월/2월의 **3.5K** 미만 소액 기존 정리 항목이고, **1건**은 **25K** 초과 이상 항목인 `JRN-003574`(**SGD 450,000**)입니다.
+- 후속 질문이 누락된 **13개** 공급업체 행을 `JRN-003574` 중복 없이 추가하여 `Unusual_Journal_Review`는 총 **21개 고유 데이터 행**(`Vendor_Flag = "Yes"` **14행**, `"No"` **7행**)이 되며, 라이브 `XLOOKUP`(`Vendor_Status`, `Related_Party`)과 `IF`/`OR`(`Vendor_Flag`) 수식이 포함되고, `Vendor ID`가 비어 있는 `JRN-003600`은 `#N/A` 없이 `"No"`로 유지되며, `General_Ledger`는 변경되지 않습니다.
 
-> Copilot이 행을 놓치면 `Vendor ID`를 기준으로 `VendorsTable`에서 `XLOOKUP`을 사용하여 `Status`와 `Related Party`를 확인하세요.
+> Copilot이 `General_Ledger`를 수정한 경우 실행 취소하세요. 누락된 행이 있으면 `GeneralLedgerTable`과 `VendorsTable`을 다시 대조해 `Status = Dormant` 또는 `Related Party = Yes` 행(`V0005` 11행, `V0006` 3행) 중 빠진 `Journal ID`를 중복 없이 `Unusual_Journal_Review`에 추가한 뒤, 빈 값/미일치 시 `""`를 반환하는 `XLOOKUP`으로 `Vendor_Status`와 `Related_Party`를, `IF(OR(...),"Yes","No")`로 `Vendor_Flag`를 확인하세요.
 
 </details>
 
 ## 6단계 — 상위 5개 우선순위 지정 및 검토
 
-**실습 · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
+**실습 · `Unusual_Journal_Review` / `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
 Journal ID, 금액, 비정상인 이유와 요청해야 할 증빙을 포함해 우선순위별 상위 5개 예외 항목을 요약해 주세요. 중복 또는 분할 지급처럼 관련 항목을 묶어 집계하는 등 4~5단계에서 검증된 예외 항목 증빙을 기준으로 순위를 매기고, Review_Tier만으로 순위를 매기지 마세요.
@@ -250,7 +252,7 @@ Journal ID, 금액, 비정상인 이유와 요청해야 할 증빙을 포함해 
 
 _참고: `Exposure (SGD)`는 절대 노출액(`Trainer_Answer_Key`과 동일)을 나타내지만, `General_Ledger!N3604`에는 `JRN-003600`이 `-1,250,000`인 부호 있는 대변으로 저장되어 있습니다._
 
-`Trainer_Answer_Key`에는 **선택 확장 A: Excel에서 Python**으로 확인하는 `JRN-002551`과 **선택 확장 B: Expenses**로 확인하는 `EXP-00383 / EXP-00384`도 나열되어 있습니다.
+`Trainer_Answer_Key`에는 `JRN-002551`(`General_Ledger`의 `THB` `FX Rate` 이상치: `0.041` 대 `0.039`, `SGD 4,200` 차이)과 **선택 확장 A: Expenses**로 확인하는 `EXP-00383 / EXP-00384`도 나열되어 있습니다.
 
 </details>
 
@@ -281,27 +283,7 @@ _참고: `Exposure (SGD)`는 절대 노출액(`Trainer_Answer_Key`과 동일)을
 > [!NOTE]
 > **선택 확장 — 시간이 부족하면 건너뛰세요.** 각 확장은 독립적으로 진행합니다.
 
-## 선택 확장 A — Excel에서 Python을 활용한 고급 분석
-
-동일한 [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) 통합 문서와 `General_Ledger` 워크시트를 사용합니다.
-
-> [!WARNING]
-> 이를 위해서는 **Excel용 Copilot의 Python 기능 활성화**가 필요합니다. **수식 → Python 삽입**은 자연어 프롬프트가 아니라 Python 코드 편집기를 엽니다. Python in Copilot이 활성화되지 않았다면 이 확장을 건너뛰세요.
-
-```text
-Python in Excel을 사용해 GeneralLedgerTable의 Posting Time을 시간대와 Source별로 분석하고 차트로 표시한 뒤, 각 Currency의 FX Rate 일관성을 확인해 이상값에 플래그를 지정해 주세요.
-```
-
-<details>
-<summary><strong>정답 예시 확인 — 선택 확장 A 기준 데이터</strong></summary>
-
-- **21:00~23:59**에는 **7행**이 있고 **100% Manual**입니다: `JRN-003364`, `JRN-003365`, `JRN-003514`, `JRN-003533`, `JRN-003534`, `JRN-003535`, `JRN-003600`.
-- FX 일관성: `SGD = 1.000`(**1,607행**), `MYR = 0.310`(**1,133행**), `THB = 0.039`(**860행 중 859행**).
-- 이상값 1건: **2026-09-30**의 `JRN-002551`, Manual, **THB 2,100,000 × 0.041 = SGD 86,100**. 이는 `0.039` 적용 시 **SGD 81,900**이며 차이는 **SGD 4,200**입니다.
-
-</details>
-
-## 선택 확장 B — Expenses 중복
+## 선택 확장 A — Expenses 중복
 
 동일한 [04_Audit_Analytics.xlsx](../../data-files/04_Audit_Analytics.xlsx) 통합 문서, `Expenses` 워크시트 및 `ExpensesTable`을 사용합니다.
 
@@ -310,7 +292,7 @@ ExpensesTable에서 중복 경비 청구와 Approver가 Employee ID와 같은 �
 ```
 
 <details>
-<summary><strong>정답 예시 확인 — 선택 확장 B 기준 데이터</strong></summary>
+<summary><strong>정답 예시 확인 — 선택 확장 A 기준 데이터</strong></summary>
 
 - 다중 통화 청구 **450**건: `SGD` **285**, `THB` **88**, `MYR` **77**.
 - 상태: `Paid` **344**, `Approved` **67**, `Submitted` **39**.
@@ -322,7 +304,7 @@ ExpensesTable에서 중복 경비 청구와 Approver가 Employee ID와 같은 �
 
 </details>
 
-## 선택 확장 C — 법인세 검토(두 번째 통합 문서)
+## 선택 확장 B — 법인세 검토(두 번째 통합 문서)
 
 `04_Audit_Analytics.xlsx` 핵심 경로를 모두 마쳤습니다. [05_Corporate_Tax_Computation.xlsx](../../data-files/05_Corporate_Tax_Computation.xlsx)를 **OneDrive**에 업로드하고 **편집 허용(Allow editing)**과 **AutoSave**를 켠 뒤 엽니다.
 

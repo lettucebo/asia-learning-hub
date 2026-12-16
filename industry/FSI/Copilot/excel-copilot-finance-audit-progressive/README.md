@@ -61,9 +61,8 @@ Follow the step-by-step [Lab guide](./lab.md) (with ready-to-copy prompts in [Pr
 
 Optional post-demo extensions:
 
-- **Optional A — Python in Excel on 04:** quantify selected patterns with Python in [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx).
-- **Optional B — Expenses duplicates on 04:** investigate duplicate and repeat expense claims in [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx).
-- **Optional C — Corporate Tax:** apply the review approach to [`05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx).
+- **Optional A — Expenses duplicates on 04:** investigate duplicate and repeat expense claims in [`04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx).
+- **Optional B — Corporate Tax:** apply the review approach to [`05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx).
 
 ## Demo outcome
 
@@ -80,7 +79,6 @@ By the end, the presenter/team produces:
 - A Microsoft 365 Copilot licence.
 - Excel on desktop or web.
 - OneDrive or SharePoint with AutoSave and **Allow editing** enabled.
-- Optional Python in Excel capability for Optional A.
 
 ## Files in this package
 
@@ -90,7 +88,7 @@ By the end, the presenter/team produces:
 | [`./prompt-pack.md`](./prompt-pack.md) | Ready-to-use prompts for each stage. |
 | [`./instructor-guide.md`](./instructor-guide.md) | Facilitation cues, pacing and review guidance. |
 | [`./data-files/04_Audit_Analytics.xlsx`](./data-files/04_Audit_Analytics.xlsx) | **409 KB**; 3,600 GL + 450 Expenses + 25 Vendors + 16 Employees + Budget vs Actual + `Audit_Findings` + `Trainer_Answer_Key`. |
-| [`./data-files/05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**; Optional C only. |
+| [`./data-files/05_Corporate_Tax_Computation.xlsx`](./data-files/05_Corporate_Tax_Computation.xlsx) | **13 KB**; Optional B only. |
 | Localised docs (`./locales/`) | English (root) is the primary version. Translations: [简体中文](./locales/zh-CN/README.md) · [繁體中文](./locales/zh-TW/README.md) · [日本語](./locales/ja/README.md) · [한국어](./locales/ko/README.md). |
 
 ## Quick reference

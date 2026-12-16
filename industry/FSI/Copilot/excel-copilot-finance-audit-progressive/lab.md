@@ -22,7 +22,7 @@
 4. Keep the **Three Habits** inline: **inspect the sheet · trace every claim to source · verify before presenting**.
 
 > [!NOTE]
-> [05_Corporate_Tax_Computation.xlsx](./data-files/05_Corporate_Tax_Computation.xlsx) is **not needed until Optional extension C**. Do not open it during the main path.
+> [05_Corporate_Tax_Computation.xlsx](./data-files/05_Corporate_Tax_Computation.xlsx) is **not needed until Optional extension B**. Do not open it during the main path.
 
 ## Stage 1 — Understand the workbook
 
@@ -194,18 +194,18 @@ The PivotTable covers **3,600 rows** and a net `Sum of Local Amount` of **SGD 5,
 
 ## Stage 5 — Hunt for exceptions and check vendors
 
-**Hands-on · switch back to `General_Ledger` + `Vendors`**
+**Hands-on · `General_Ledger` → `Unusual_Journal_Review` + `Vendors`**
 
 1. Switch back to **`General_Ledger`** and click inside **`GeneralLedgerTable`**.
 
 ```text
-Find journal entries that look unusual: the same amount posted to the same vendor on the same posting date, amounts just below SGD 25,000, and round-number manual entries in December. Explain why each one is unusual.
+Find journal entries in GeneralLedgerTable that match any of these unusual patterns: the same Local Amount posted to the same Vendor ID on the same Posting Date, Local Amount from SGD 24,000 up to (but below) SGD 25,000, or December Manual entries in multiples of SGD 1,000 (including negative amounts). Create a new sheet called Unusual_Journal_Review (do not modify General_Ledger) with one row per matching Journal ID listing Journal ID, Posting Date, Vendor ID, Source, Local Amount, Description and why it is unusual.
 ```
 
 **Follow-up**
 
 ```text
-Look up each Vendor ID in the Vendors sheet and flag journal entries linked to vendors that are Dormant or a Related Party.
+Update the Unusual_Journal_Review sheet (do not modify General_Ledger): check GeneralLedgerTable against VendorsTable on the Vendors sheet for any remaining journal entries linked to vendors with Status = Dormant or Related Party = Yes, and append any not already listed (avoiding duplicate Journal IDs). Then on Unusual_Journal_Review, add live formulas for Vendor_Status and Related_Party using XLOOKUP on Vendor ID against VendorsTable (returning "" when Vendor ID is blank or not found), and Vendor_Flag using IF and OR to return "Yes" when Vendor_Status = "Dormant" or Related_Party = "Yes" and "No" otherwise. Report the total flagged row counts by Vendor ID in chat.
 ```
 
 <details>
@@ -213,6 +213,7 @@ Look up each Vendor ID in the Vendors sheet and flag journal entries linked to v
 
 **Main prompt**
 
+- **Output:** The new `Unusual_Journal_Review` sheet contains **8 unique data rows**, one per `Journal ID`: `JRN-001198`, `JRN-003364`, `JRN-003365`, `JRN-003533`–`JRN-003535`, `JRN-003574`, `JRN-003600`; `General_Ledger` remains unmodified.
 - **Same vendor, same day, same amount:** `JRN-003364` and `JRN-003365` are each **SGD 100,000** to `V0007 Harbour Legal` on **2026-12-15** (**200,000 total**), at `23:01` and `23:03`. Also check `JRN-003533`–`JRN-003535` to `V0001` on **2026-12-28** for **SGD 24,950 each**.
 - **Just below SGD 25,000:** `JRN-003533` to `JRN-003535` are three late entries to `V0001 Pacific Freight Solutions` on **2026-12-28**, each **24,950**, totalling **SGD 74,850** between `21:10` and `21:14`. Compare the one-off, benign routine ERP invoice `JRN-001198` on **2026-05-14** to `V0019` for **SGD 24,485.60**: an isolated value below a threshold is not itself a split-payment pattern.
 - **Round-number Manual entries in December:** **4 of 58** — `JRN-003364` **100,000**, `JRN-003365` **100,000**, `JRN-003574` **450,000** and `JRN-003600` **-1,250,000**.
@@ -221,14 +222,15 @@ Look up each Vendor ID in the Vendors sheet and flag journal entries linked to v
 
 - **Related-party vendor (`V0005`):** `V0005 Meridian Executive Logistics` has `Related Party = Yes` and **11 rows**: 10 routine ERP invoices below **25K**, plus **1 anomaly above 25K**, `JRN-003514` for **SGD 99,900**.
 - **Dormant vendor (`V0006`):** `V0006 OldTech Supplies` has `Status = Dormant` and **3 rows**: 2 small legacy-closeout items below **3.5K** in January/February, plus **1 anomaly above 25K**, `JRN-003574` for **SGD 450,000**.
+- **Sheet state:** Follow-up appends the **13** missing vendor rows without duplicating `JRN-003574`, yielding **21 unique data rows** on `Unusual_Journal_Review` (**14** with `Vendor_Flag = "Yes"` and **7** with `Vendor_Flag = "No"`), with live `XLOOKUP` (`Vendor_Status`, `Related_Party`) and `IF`/`OR` (`Vendor_Flag`) formulas, `JRN-003600` (blank `Vendor ID`) unflagged as `"No"` without `#N/A`, and `General_Ledger` untouched.
 
-> If Copilot misses rows, use `XLOOKUP` against `VendorsTable` on `Vendor ID` to verify `Status` and `Related Party`.
+> If Copilot edits `General_Ledger`, undo that edit. If rows are missing, re-check `GeneralLedgerTable` against `VendorsTable` for `Status = Dormant` or `Related Party = Yes` (`V0005` = 11 rows, `V0006` = 3 rows), append any missing `Journal ID`s to `Unusual_Journal_Review` without duplicates, then verify `Vendor_Status` and `Related_Party` with blank-safe `XLOOKUP` (`""` when blank or not found) and `Vendor_Flag` via `IF(OR(...),"Yes","No")`.
 
 </details>
 
 ## Stage 6 — Prioritise Top 5 and review
 
-**Hands-on · `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
+**Hands-on · `Unusual_Journal_Review` / `General_Ledger` → `Audit_Findings` → `Trainer_Answer_Key`**
 
 ```text
 Summarise my top 5 exceptions by priority with Journal ID, amount, why it is unusual and the evidence we should request. Rank by verified Stage 4–5 exception evidence (grouping related entries such as duplicates or split payments), not by Review_Tier alone.
@@ -249,7 +251,7 @@ Copy your verified top 5 into `Audit_Findings`, then open `Trainer_Answer_Key` t
 
 _Note: `Exposure (SGD)` shows absolute exposure (matching `Trainer_Answer_Key`), whereas `General_Ledger!N3604` stores `JRN-003600` as a signed credit of `-1,250,000`._
 
-`Trainer_Answer_Key` also lists `JRN-002551`, surfaced in **Optional extension A: Python in Excel**, and `EXP-00383 / EXP-00384`, surfaced in **Optional extension B: Expenses**.
+`Trainer_Answer_Key` also lists `JRN-002551` (the `THB` `FX Rate` outlier on `General_Ledger`: `0.041` vs `0.039`, `SGD 4,200` difference) and `EXP-00383 / EXP-00384`, surfaced in **Optional extension A: Expenses**.
 
 </details>
 
@@ -280,27 +282,7 @@ _Note: `Exposure (SGD)` shows absolute exposure (matching `Trainer_Answer_Key`),
 > [!NOTE]
 > **Optional extensions — skip if out of time.** Each extension is independent.
 
-## Optional extension A — Advanced analysis with Python in Excel
-
-Use the same [04_Audit_Analytics.xlsx](./data-files/04_Audit_Analytics.xlsx) workbook and `General_Ledger` sheet.
-
-> [!WARNING]
-> This requires **Copilot in Excel with Python enabled**. **Formulas → Insert Python** opens a Python code editor rather than a natural-language prompt. Skip this extension if Python in Copilot is not enabled.
-
-```text
-Using Python in Excel on GeneralLedgerTable, analyse Posting Time by hour and Source (plot a chart), and check FX Rate consistency for each Currency to flag any outliers.
-```
-
-<details>
-<summary><strong>Check example — Optional extension A ground truth</strong></summary>
-
-- **21:00–23:59 has 7 rows, 100% Manual:** `JRN-003364`, `JRN-003365`, `JRN-003514`, `JRN-003533`, `JRN-003534`, `JRN-003535` and `JRN-003600`.
-- FX consistency: `SGD = 1.000` (**1,607 rows**), `MYR = 0.310` (**1,133 rows**) and `THB = 0.039` (**859 of 860 rows**).
-- One outlier: `JRN-002551` on **2026-09-30**, Manual, **THB 2,100,000 × 0.041 = SGD 86,100**, versus **SGD 81,900** at `0.039`; the difference is **SGD 4,200**.
-
-</details>
-
-## Optional extension B — Expenses duplicates
+## Optional extension A — Expenses duplicates
 
 Use the same [04_Audit_Analytics.xlsx](./data-files/04_Audit_Analytics.xlsx) workbook and the `Expenses` sheet.
 
@@ -309,7 +291,7 @@ Find duplicate claims and claims where Approver equals Employee ID (self-approva
 ```
 
 <details>
-<summary><strong>Check example — Optional extension B ground truth</strong></summary>
+<summary><strong>Check example — Optional extension A ground truth</strong></summary>
 
 - **450** multi-currency claims: `SGD` **285**, `THB` **88** and `MYR` **77**.
 - Status: `Paid` **344**, `Approved` **67** and `Submitted` **39**.
@@ -321,7 +303,7 @@ Find duplicate claims and claims where Approver equals Employee ID (self-approva
 
 </details>
 
-## Optional extension C — Corporate tax review (second workbook)
+## Optional extension B — Corporate tax review (second workbook)
 
 The main path on `04_Audit_Analytics.xlsx` is finished. Upload and open [05_Corporate_Tax_Computation.xlsx](./data-files/05_Corporate_Tax_Computation.xlsx) on **OneDrive** with **Allow editing** and **AutoSave** on.
 
