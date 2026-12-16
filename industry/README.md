@@ -9,6 +9,7 @@ This repository contains a collection of class-ready, use-case-led teaching fram
 | **Digital Native** | Agent Builder | [From Paid to Proven: E-Commerce Transaction Investigation Coach](Digital%20Native/Agent-Builder/From%20Paid%20to%20Proven%20-%20E-Commerce%20Transaction%20Investigation%20Coach) |
 | **Financial Services** | Copilot | [Banking Operations Performance & Risk Review](FSI/Copilot/Banking%20Operations%20Performance%20%26%20Risk%20Overview) |
 | **Financial Services** | Copilot | [Financial Audit and Risk Investigation](FSI/Copilot/Copilot%20For%20Finance%20And%20Audit%20Teams) |
+| **Financial Services** | Copilot | [Microsoft 365 Copilot in Excel — Progressive Finance & Audit Demo](FSI/Copilot/Excel%20Copilot%20Finance%20Audit%20Progressive) |
 | **Financial Services** | Agent Builder | [Relationship Manager Assistant](FSI/Agent%20builder/Relationship%20Manager%20Assistant) |
 | **Financial Services** | Agent Builder | [Insurance Claims Assistant](FSI/Agent-Builder/Insurance%20Claims%20Assistant) |
 | **Financial Services** | Copilot Studio | [Financial Inclusion Impact (Microsoft Copilot harness)](FSI/Copilot-Studio/Financial%20Inclusion%20Impact%20Agent) |
