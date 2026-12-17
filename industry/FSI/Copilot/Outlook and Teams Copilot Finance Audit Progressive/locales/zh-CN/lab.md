@@ -179,34 +179,37 @@
 
 打开每个频道并选择特定的多回复讨论。不要要求 Copilot 对整个团队或工作区进行一键摘要。
 
+> [!NOTE]
+> Teams 会将时间戳转换为本地时区；帖子在约一周内时可能只显示星期和时间（例如 `Saturday 11:00 AM`），悬停在时间戳上可查看完整日期。帖子正文中的日期（例如 `11 Dec 2026 at 23:48`）是分录过账日；请按作者、开头和帖子位置（第 4 条／最新）定位每个讨论串。
+
 ### A. `Audit-and-Exceptions`
 
-打开 `Audit-and-Exceptions` 中于 12 Dec 2026, 11:00 SGT 发布的对账讨论，并复核其回复：
+打开第 4 条（最新）于 `Audit-and-Exceptions`，由 **Lee Gu（Credit Lead）** 发布，开头为 `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`，发布于 `12 Dec 2026, 11:00 SGT`，并复核回复：
 
-- Financial Controller 于 11:45 SGT。
-- Operations Risk Lead 于 12:25 SGT。
-- Data Analytics Lead 于 13:05 SGT。
+- `Lidia Holloway`（Financial Controller）— 11:45 SGT。
+- `Adele Vance`（Operations Risk Lead）— 12:25 SGT。
+- `Grady Archie`（Data Analytics Lead）— 13:05 SGT。
 
 ```text
-为我总结这条于 12 Dec 2026 发布的 Audit-and-Exceptions讨论。指出五个异常组、确切合计 SGD 2,074,750、责任人、状态及截止日期。点击每个引用，并将 ER-04 和 ER-05 标记为 Unassigned。不要根据草稿或口头声明推断事项已关闭。
+为我总结由 Lee Gu 发起的 Audit-and-Exceptions 对账讨论中的五个异常组。指出五个异常组、确切合计 SGD 2,074,750、责任人、状态和截止日期。点击每个引用，并将 ER-04 和 ER-05 标记为 Unassigned。不要根据草稿或口头声明推断事项已关闭。
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-打开 `Collateral-and-IT-Controls` 中于 13 Dec 2026, 09:30 SGT 发布的抵押品与 ERP 时序讨论，并复核其回复：
+打开第 4 条（最新）于 `Collateral-and-IT-Controls`，由 **Diego Siciliani（IT Controls Lead）** 发布，开头为 `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`，发布于 `13 Dec 2026, 09:30 SGT`；抵押品计算位于第 3 条，由 `Alex Wilber` 发布。复核回复：
 
-- Security Audit Lead 于 10:15 SGT。
-- Credit Chair 于 10:55 SGT。
+- `Joni Sherman`（Security Audit Lead）— 10:15 SGT。
+- `Patti Fernandez`（Credit Chair）— 10:55 SGT。
 
 ```text
-为我总结这条于 13 Dec 2026 发布的 Collateral-and-IT-Controls讨论。追踪 FIN_POST_SG02 在 4 Dec、7 Dec 和 11 Dec 的情况；将其与 PCJ-2612-03A/B、PCJ-2612-04 和 PCJ-2612-01 联系起来；并将控制闸门与财务风险敞口分开保留。引用 11 Dec 23:48 的冲回及 ER-06 Partial 状态。除非具名操作员及补救边界均已确认，否则不要将访问日志视为完整。
+为我总结由 Diego Siciliani 发起的 Collateral-and-IT-Controls FIN_POST_SG02 ERP 访问年表讨论。追踪 FIN_POST_SG02 在 4 Dec、7 Dec 和 11 Dec 的情况；将其与 PCJ-2612-03A/B、PCJ-2612-04 和 PCJ-2612-01 联系起来；并将控制闸门与财务风险敞口分开。引用 11 Dec 23:48 的冲回及 ER-06 Partial 状态。除非具名操作员及补救边界均已确认，否则不要将访问日志视为完整。
 ```
 
 **后续提示 — 引用审计**
 
 ```text
 仅列出：
-1. 有选定邮件串及链接来源直接支持的已确认事实；
+1. 有选定讨论串及链接来源直接支持的已确认事实；
 2. 尚不完整的证据缺口：V0006 OldTech Supplies（PCJ-2612-02，SGD 450,000，ER-02 Partial）仅有口头保证及重新启用申请，缺少完整验收单（GRN）和采购链佐证，因此不得据口头保证调低风险敞口；V0007 Harbour Legal（PCJ-2612-03A/B，SGD 200,000，ER-05 Open & Unassigned，Due TBD）仅有重复摘要描述，缺少两张正式发票识别码、服务期间对应、委任范围及审批记录，因此不得直接结案；V0001 Pacific Freight（PCJ-2612-05A-C，SGD 74,850）需核查 PO/验收及是否规避 SGD 25,000 双签门槛，但不得仅凭数据推断主观动机；
 3. 已确认的共享账号事实，以及 FIN_POST_SG02 尚未解决的具名操作员归属；
 4. 缺失责任人的项目，尤其是 ER-04 和 ER-05。
@@ -230,7 +233,7 @@
 - `PCJ-2612-03A/B` 是 SGD 200,000 的 Harbour Legal 配对项目；ER-05 为 **Open、Unassigned、due TBD**。
 - `PCJ-2612-04` 是 SGD 99,900 的关联方/自行批准项目；ER-03 为 **Open**。
 - `PCJ-2612-05A-C` 是三笔 SGD 24,950 的付款，总额为 **SGD 74,850**。
-- 13 Dec 2026 在 `Collateral-and-IT-Controls` 中的抵押品与 ERP 时序讨论追踪了 4、7 和 11 December 的 `FIN_POST_SG02`。ER-06 为 **Partial**，并要求提供六周撤销轨迹及共享档案日志。
+- 13 Dec 2026 在 `Collateral-and-IT-Controls` 中由 Diego Siciliani 发起的 `FIN_POST_SG02` ERP 访问年表追踪了 4、7 和 11 December 的 `FIN_POST_SG02`。ER-06 为 **Partial**，并要求提供六周撤销轨迹及共享档案日志。
 
 **需要分类，而非自动确认**
 

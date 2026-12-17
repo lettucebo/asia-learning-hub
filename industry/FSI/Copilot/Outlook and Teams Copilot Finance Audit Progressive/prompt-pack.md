@@ -119,11 +119,11 @@ Use only the committee thread and the SharePoint Evidence Request Tracker for at
 
 - **Where:** Microsoft Teams
 - **Source / Channel:** `Audit-and-Exceptions`
-- **Source / Thread:** The reconciliation discussion posted 12 Dec 2026 at 11:00 SGT, including replies at 11:45, 12:25 and 13:05
+- **Source / Thread:** Post 4 (latest) by Lee Gu, opening with `"please reconcile all five exception groups..."`, 12 Dec 2026, 11:00 SGT (Teams shows local time zone / weekday within ~7 days); replies by Lidia Holloway (11:45), Adele Vance (12:25), and Grady Archie (13:05 SGT).
 - **State:** **Catch-Up read only — no Teams post.**
 
 ```text
-Catch me up on this 12 Dec 2026 Audit-and-Exceptions discussion. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
+Catch me up on this Audit-and-Exceptions reconciliation discussion started by Lee Gu on the five exception groups. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
 ```
 
 ## 11. Stage 4 — Audit citation check
@@ -141,11 +141,11 @@ Separate confirmed journal facts from unresolved evidence for PCJ-2612-01 throug
 
 - **Where:** Microsoft Teams
 - **Source / Channel:** `Collateral-and-IT-Controls`
-- **Source / Thread:** The collateral and ERP chronology posted 13 Dec 2026 at 09:30 SGT, including replies at 10:15 and 10:55
+- **Source / Thread:** Post 4 (latest) by Diego Siciliani, opening the `FIN_POST_SG02` ERP access chronology with `"close the FIN_POST_SG02 chronology..."`, 13 Dec 2026, 09:30 SGT; collateral calculation is in Post 3 by Alex Wilber. Replies: Joni Sherman (10:15), Patti Fernandez (10:55 SGT).
 - **State:** **Catch-Up read only — no Teams post.**
 
 ```text
-Catch me up on this 13 Dec 2026 Collateral-and-IT-Controls discussion. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
+Catch me up on this Collateral-and-IT-Controls FIN_POST_SG02 ERP access chronology discussion started by Diego Siciliani. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and the ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
 ```
 
 ## 13. Stage 4 — Verified facts versus unverified speech

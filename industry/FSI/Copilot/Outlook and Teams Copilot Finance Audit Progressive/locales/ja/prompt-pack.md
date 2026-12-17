@@ -119,11 +119,11 @@
 
 - **場所：** Microsoft Teams
 - **ソース／チャンネル：** `Audit-and-Exceptions`
-- **ソース／スレッド：** 12 Dec 2026, 11:00 SGTに投稿された調整ディスカッション。11:45、12:25、13:05の返信を含む
+- **ソース／スレッド：** 第4件（最新）、Lee Guが投稿。冒頭は `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`、2026年12月12日11:00 SGT（Teamsは約7日以内はローカルタイムゾーン／曜日で表示）。返信：`Lidia Holloway`（11:45）、`Adele Vance`（12:25）、`Grady Archie`（13:05 SGT）。
 - **状態：** **Catch-Upの閲覧のみ — Teamsに投稿しないでください。**
 
 ```text
-この12 Dec 2026 Audit-and-Exceptionsディスカッションを要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05はUnassignedとマークしてください。下書きや口頭の主張から完了を推定しないでください。
+Lee Guが開始した5つの例外グループに関するこのAudit-and-Exceptionsの照合ディスカッションについて要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05をUnassignedとマークしてください。下書きや口頭の主張からクローズを推定しないでください。
 ```
 
 ## 11. Stage 4 — 引用監査
@@ -141,11 +141,11 @@ PCJ-2612-01からPCJ-2612-05Cについて、確認済みの仕訳事実と未解
 
 - **場所：** Microsoft Teams
 - **ソース／チャンネル：** `Collateral-and-IT-Controls`
-- **ソース／スレッド：** 13 Dec 2026, 09:30 SGTに投稿された担保およびERPタイムライン。10:15と10:55の返信を含む
+- **ソース／スレッド：** 第4件（最新）、Diego Sicilianiが投稿。`FIN_POST_SG02` ERPアクセス年表を開く冒頭は `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`、2026年12月13日09:30 SGT。担保計算は第3件のAlex Wilberにあります。返信：`Joni Sherman`（10:15）、`Patti Fernandez`（10:55 SGT）。
 - **状態：** **Catch-Upの閲覧のみ — Teamsに投稿しないでください。**
 
 ```text
-この13 Dec 2026 Collateral-and-IT-Controlsディスカッションを要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
+Diego Sicilianiが開始したこのCollateral-and-IT-ControlsのFIN_POST_SG02 ERPアクセス年表ディスカッションについて要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
 ```
 
 ## 13. Stage 4 — 検証済み事実と未検証の発言

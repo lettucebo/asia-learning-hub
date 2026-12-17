@@ -179,27 +179,30 @@ Use only the committee thread and the SharePoint Evidence Request Tracker for at
 
 Open each channel and select a specific multi-reply discussion. Do not ask Copilot to give a one-click summary of the entire Team or Workspace.
 
+> [!NOTE]
+> Teams converts timestamps to your local time zone and may show only weekday and time (such as `Saturday 11:00 AM`) for posts within about a week — hover over the timestamp for the full date. Dates inside message text (such as `11 Dec 2026 at 23:48`) are journal posting dates; locate each thread by author, opening line, and post position (Post 4 / latest).
+
 ### A. `Audit-and-Exceptions`
 
-Open the reconciliation discussion in `Audit-and-Exceptions` posted 12 Dec 2026 at 11:00 SGT and review its replies:
+Open Post 4 (latest) in `Audit-and-Exceptions` by **Lee Gu (Credit Lead)**, opening with `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`, posted at `12 Dec 2026, 11:00 SGT`, and review the replies:
 
-- Financial Controller at 11:45 SGT.
-- Operations Risk Lead at 12:25 SGT.
-- Data Analytics Lead at 13:05 SGT.
+- `Lidia Holloway` (Financial Controller) — 11:45 SGT.
+- `Adele Vance` (Operations Risk Lead) — 12:25 SGT.
+- `Grady Archie` (Data Analytics Lead) — 13:05 SGT.
 
 ```text
-Catch me up on this 12 Dec 2026 Audit-and-Exceptions discussion. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
+Catch me up on this Audit-and-Exceptions reconciliation discussion started by Lee Gu on the five exception groups. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-Open the collateral and ERP chronology discussion in `Collateral-and-IT-Controls` posted 13 Dec 2026 at 09:30 SGT and review its replies:
+Open Post 4 (latest) in `Collateral-and-IT-Controls` by **Diego Siciliani (IT Controls Lead)**, opening with `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`, posted at `13 Dec 2026, 09:30 SGT`; note that the collateral haircut calculation is in Post 3 by `Alex Wilber`. Review the replies:
 
-- Security Audit Lead at 10:15 SGT.
-- Credit Chair at 10:55 SGT.
+- `Joni Sherman` (Security Audit Lead) — 10:15 SGT.
+- `Patti Fernandez` (Credit Chair) — 10:55 SGT.
 
 ```text
-Catch me up on this 13 Dec 2026 Collateral-and-IT-Controls discussion. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and the ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
+Catch me up on this Collateral-and-IT-Controls FIN_POST_SG02 ERP access chronology discussion started by Diego Siciliani. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and the ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
 ```
 
 **Follow-up — citation audit**
@@ -224,13 +227,13 @@ Use Confirmed, Inferred, Assumed, Conflicting or Unresolved. Cite every row.
 
 **Confirmed in the provided discussions**
 
-- The 12 Dec 2026 reconciliation discussion in `Audit-and-Exceptions` reconciles `PCJ-2612-01` to `PCJ-2612-05C` at exactly **SGD 2,074,750**.
+- The 12 Dec 2026 reconciliation discussion in `Audit-and-Exceptions` by Lee Gu reconciles `PCJ-2612-01` to `PCJ-2612-05C` at exactly **SGD 2,074,750**.
 - `PCJ-2612-01` posted 11 Dec 2026 at 23:48 for **SGD 1,250,000**.
 - `PCJ-2612-02` is the SGD 450,000 OldTech dormant-vendor item; ER-02 is **Partial**.
 - `PCJ-2612-03A/B` are the SGD 200,000 Harbour Legal pair; ER-05 is **Open, Unassigned, due TBD**.
 - `PCJ-2612-04` is the SGD 99,900 related-party/self-approved item; ER-03 is **Open**.
 - `PCJ-2612-05A-C` are three SGD 24,950 payments totaling **SGD 74,850**.
-- The 13 Dec 2026 collateral and ERP chronology in `Collateral-and-IT-Controls` traces `FIN_POST_SG02` across 4, 7 and 11 December. ER-06 is **Partial** and asks for the six-week revocation trail and shared-profile logs.
+- The 13 Dec 2026 `FIN_POST_SG02` ERP access chronology in `Collateral-and-IT-Controls` (by Diego Siciliani) traces `FIN_POST_SG02` across 4, 7 and 11 December. ER-06 is **Partial** and asks for the six-week revocation trail and shared-profile logs.
 
 **Needs classification, not automatic confirmation**
 

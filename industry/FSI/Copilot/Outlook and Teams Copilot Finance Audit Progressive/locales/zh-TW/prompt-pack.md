@@ -116,11 +116,11 @@
 
 - **位置：** Microsoft Teams
 - **來源／頻道：** `Audit-and-Exceptions`
-- **來源／討論串：** 2026 年 12 月 12 日 11:00 SGT 發佈的調和討論，回覆時間為 11:45、12:25 與 13:05
+- **來源／討論串：** 第 4 篇（最新），由 **Lee Gu（Credit Lead）** 發佈，開頭為 `"please reconcile all five exception groups..."`，`12 Dec 2026, 11:00 SGT`（Teams 可能依本機時區顯示約七日內的星期＋時間）；回覆由 Lidia Holloway（11:45）、Adele Vance（12:25）及 Grady Archie（13:05 SGT）發佈。
 - **狀態：** **僅閱讀 Catch-Up — 不要發佈 Teams 貼文。**
 
 ```text
-為我摘要此 2026 年 12 月 12 日的 Audit-and-Exceptions 討論。找出 five exception groups、精確總額 SGD 2,074,750、負責人、狀態及期限。點擊每項引用，並將 ER-04 與 ER-05 註記為 Unassigned。不要因草稿或口頭主張推論已結案。
+為我摘要由 Lee Gu 發起的 Audit-and-Exceptions 調和討論中的五個例外群組。找出五個例外群組、精確總額 SGD 2,074,750、負責人、狀態及截止日期。點擊每項引用，並將 ER-04 與 ER-05 註記為 Unassigned。不要因草稿或口頭主張推論已結案。
 ```
 
 ## 11. 階段 4 — 引用稽核
@@ -138,11 +138,11 @@
 
 - **位置：** Microsoft Teams
 - **來源／頻道：** `Collateral-and-IT-Controls`
-- **來源／討論串：** 2026 年 12 月 13 日 09:30 SGT 發佈的抵押品與 ERP 年表，回覆時間為 10:15 與 10:55
+- **來源／討論串：** 第 4 篇（最新），由 **Diego Siciliani（IT Controls Lead）** 發佈，以 `"close the FIN_POST_SG02 chronology..."` 開啟 `FIN_POST_SG02` ERP 存取年表，`13 Dec 2026, 09:30 SGT`；抵押品計算位於第 3 篇，由 Alex Wilber 發佈。回覆由 Joni Sherman（10:15）、Patti Fernandez（10:55 SGT）發佈。
 - **狀態：** **僅閱讀 Catch-Up — 不要發佈 Teams 貼文。**
 
 ```text
-為我摘要此 2026 年 12 月 13 日的 Collateral-and-IT-Controls 討論。追蹤 FIN_POST_SG02 在 4 Dec、7 Dec 與 11 Dec 的活動；將它連結至 PCJ-2612-03A/B、PCJ-2612-04 與 PCJ-2612-01；並將 control gate 與財務曝險分開處理。引用 11 Dec 23:48 reversal 與 ER-06 Partial 狀態。除非已確認具名操作員及 remediation boundary，否則不要將存取日誌視為完整。
+為我摘要由 Diego Siciliani 發起的 Collateral-and-IT-Controls FIN_POST_SG02 ERP 存取年表討論。追蹤 FIN_POST_SG02 在 4 Dec、7 Dec 與 11 Dec 的活動；將它連結至 PCJ-2612-03A/B、PCJ-2612-04 與 PCJ-2612-01；並將控制閘門與財務曝險分開處理。引用 11 Dec 23:48 的沖銷與 ER-06 Partial 狀態。除非已確認具名操作員與補救邊界，否則不要將存取日誌視為完整。
 ```
 
 ## 13. 階段 4 — 已驗證事實與未驗證口頭內容

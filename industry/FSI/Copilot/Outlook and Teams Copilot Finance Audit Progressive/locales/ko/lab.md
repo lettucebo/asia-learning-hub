@@ -181,27 +181,30 @@
 
 각 채널을 열고 특정 답글이 여러 달린 대화를 선택합니다. Copilot에 전체 Team 또는 Workspace를 원클릭으로 요약하도록 요청하지 않습니다.
 
+> [!NOTE]
+> Teams는 타임스탬프를 로컬 시간대로 변환하며 약 1주일 이내 게시물은 `Saturday 11:00 AM`처럼 요일과 시간만 표시될 수 있습니다. 전체 날짜는 타임스탬프에 마우스를 올려 확인하세요. 본문 날짜(예: `11 Dec 2026 at 23:48`)는 분개 게시일이므로 작성자, 시작 문구, 게시물 위치(Post 4 / 최신)로 각 스레드를 찾으세요.
+
 ### A. `Audit-and-Exceptions`
 
-2026년 12월 12일 11:00 SGT에 게시된 `Audit-and-Exceptions`의 조정 대화를 열고 다음 답글을 검토합니다.
+`Audit-and-Exceptions`의 4번째 게시물(최신)로서 **Lee Gu**(Credit Lead)가 작성한 대화를 엽니다. 시작 문구는 `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`, 게시 시각은 `12 Dec 2026, 11:00 SGT`입니다. 다음 답글을 검토합니다.
 
-- Financial Controller의 11:45 SGT 답글.
-- Operations Risk Lead의 12:25 SGT 답글.
-- Data Analytics Lead의 13:05 SGT 답글.
+- `Lidia Holloway` (Financial Controller) — 11:45 SGT.
+- `Adele Vance` (Operations Risk Lead) — 12:25 SGT.
+- `Grady Archie` (Data Analytics Lead) — 13:05 SGT.
 
 ```text
-이 2026년 12월 12일 Audit-and-Exceptions 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종료 상태를 추론하지 마세요.
+Lee Gu가 시작한 다섯 개 예외 그룹에 관한 이 Audit-and-Exceptions 조정 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종결을 추론하지 마세요.
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-2026년 12월 13일 09:30 SGT에 게시된 `Collateral-and-IT-Controls`의 담보 및 ERP 연표 대화를 열고 다음 답글을 검토합니다.
+`Collateral-and-IT-Controls`의 4번째 게시물(최신)로서 **Diego Siciliani**(IT Controls Lead)가 작성한 대화를 엽니다. 시작 문구는 `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`, 게시 시각은 `13 Dec 2026, 09:30 SGT`입니다. 담보 계산은 3번째 게시물의 `Alex Wilber`에 있습니다. 다음 답글을 검토합니다.
 
-- Security Audit Lead의 10:15 SGT 답글.
-- Credit Chair의 10:55 SGT 답글.
+- `Joni Sherman` (Security Audit Lead) — 10:15 SGT.
+- `Patti Fernandez` (Credit Chair) — 10:55 SGT.
 
 ```text
-이 2026년 12월 13일 Collateral-and-IT-Controls 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
+Diego Siciliani가 시작한 이 Collateral-and-IT-Controls FIN_POST_SG02 ERP 접근 타임라인 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
 ```
 
 **후속 질문 — 인용 감사**
@@ -232,7 +235,7 @@ Confirmed, Inferred, Assumed, Conflicting 또는 Unresolved를 사용하세요. 
 - `PCJ-2612-03A/B`는 SGD 200,000 Harbour Legal 쌍이며 ER-05는 **Open, Unassigned, due TBD**입니다.
 - `PCJ-2612-04`는 SGD 99,900 특수관계자/자가 승인 항목이며 ER-03는 **Open**입니다.
 - `PCJ-2612-05A-C`는 각각 SGD 24,950인 세 건으로 합계 **SGD 74,850**입니다.
-- 2026년 12월 13일 `Collateral-and-IT-Controls`의 담보 및 ERP 연표는 `FIN_POST_SG02`를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적합니다. ER-06은 **Partial**이며 6주 권한 철회 추적과 공유 프로필 로그를 요청합니다.
+- 2026년 12월 13일 `Collateral-and-IT-Controls` 4번째 게시물(최신, Diego Siciliani)의 `FIN_POST_SG02` ERP 접근 타임라인은 `FIN_POST_SG02`를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적합니다. 담보 계산은 3번째 게시물의 Alex Wilber에 있습니다. ER-06은 **Partial**이며 6주 권한 철회 추적과 공유 프로필 로그를 요청합니다.
 
 **자동 확인이 아닌 분류가 필요한 사항**
 

@@ -74,9 +74,9 @@ Optional A와 B는 남은 시간 또는 과제형 확장입니다. 핵심 60분 
 
 ### Stage 4 — Teams 채널 Catch-Up 및 인용 감사
 
-- **말하기:** 2026년 12월 12일 11:00 SGT에 게시된 `Audit-and-Exceptions`의 조정 대화와 2026년 12월 13일 09:30 SGT에 게시된 `Collateral-and-IT-Controls`의 담보/접근 연표를 엽니다. 전체 Team이 아니라 해당 답글을 요약합니다.
+- **말하기:** `Audit-and-Exceptions` 4번째 게시물(최신) Lee Gu(`"please reconcile all five exception groups..."`, `12 Dec 2026, 11:00 SGT`)와 `Collateral-and-IT-Controls` 4번째 게시물(최신) Diego Siciliani(`FIN_POST_SG02` ERP 접근 타임라인, `13 Dec 2026, 09:30 SGT`; 담보 계산은 Alex Wilber가 작성한 3번째 게시물)를 엽니다. 전체 Team이 아니라 해당 답글을 요약합니다.
 - **질문:** “무엇이 확인되었고, 무엇이 검증되지 않은 구두 주장이며, 무엇에 담당자가 없습니까?”
-- **유의 사항:** V0006 OldTech(`PCJ-2612-02`, SGD 450,000, ER-02 Partial)는 재활성화 신청과 구두 보증만 있고 완전한 GRN/조달 체인이 없으므로 구두 보증을 근거로 노출액을 줄이지 않습니다. V0007 Harbour Legal(`PCJ-2612-03A/B`, SGD 200,000, ER-05 Open & Unassigned, Due TBD)은 공식 인보이스 식별자 두 개, 서비스 기간 대응, 위임 범위 및 승인 기록이 없으므로 종결하지 않습니다. V0001 Pacific Freight(`PCJ-2612-05A-C`, SGD 74,850)는 PO/검수 증빙과 이중 서명 한도 회피 여부를 확인해야 하지만 데이터만으로 동기를 추론하지 않습니다. 공유 계정 `FIN_POST_SG02`는 12월 4, 7, 11일 야간 배치에서 사용된 것으로 확인되지만 명명된 운영자 귀속과 보정 범위는 미해결입니다. ER-04와 ER-05에는 담당자가 없습니다.
+- **유의 사항:** V0006 OldTech(`PCJ-2612-02`, SGD 450,000, ER-02 Partial)는 재활성화 신청과 구두 보증만 있고 완전한 GRN/조달 체인이 없으므로 구두 보증을 근거로 노출액을 줄이지 않습니다. V0007 Harbour Legal(`PCJ-2612-03A/B`, SGD 200,000, ER-05 Open & Unassigned, Due TBD)은 공식 인보이스 식별자 두 개, 서비스 기간 대응, 위임 범위 및 승인 기록이 없으므로 종결하지 않습니다. V0001 Pacific Freight(`PCJ-2612-05A-C`, SGD 74,850)는 PO/검수 증빙과 한도 회피 테스트가 필요하지만 데이터만으로 동기를 추론하지 않습니다. 공유 계정 `FIN_POST_SG02`는 12월 4, 7, 11일 야간 배치에서 사용된 것으로 확인되지만 명명된 운영자 귀속과 보정 범위는 미해결입니다. ER-04와 ER-05에는 담당자가 없습니다. Teams는 타임스탬프를 로컬 시간대로 변환하며 최근 게시물은 요일과 시간만 표시될 수 있습니다(전체 날짜는 마우스를 올려 확인). Outlook은 시딩 시각을 표시하므로 Teams는 작성자/시작 문구, Outlook은 정확한 제목으로 찾아야 합니다.
 
 ### Stage 5 — Teams Compose 재작성 및 에스컬레이션 게시
 

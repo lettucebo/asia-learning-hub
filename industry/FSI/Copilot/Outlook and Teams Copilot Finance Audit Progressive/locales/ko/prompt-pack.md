@@ -117,11 +117,11 @@
 
 - **위치:** Microsoft Teams
 - **출처 / 채널:** `Audit-and-Exceptions`
-- **출처 / 스레드:** 2026년 12월 12일 11:00 SGT에 게시된 조정 대화로, 답글은 11:45, 12:25 및 13:05에 게시됨
+- **출처 / 스레드:** 4번째 게시물(최신), Lee Gu가 작성. 시작 문구는 `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`, 2026년 12월 12일 11:00 SGT(Teams는 약 7일 이내 게시물을 로컬 시간대/요일로 표시). 답글: `Lidia Holloway`(11:45), `Adele Vance`(12:25), `Grady Archie`(13:05 SGT).
 - **상태:** **Catch-Up 읽기만 수행 — Teams 게시물 없음.**
 
 ```text
-이 2026년 12월 12일 Audit-and-Exceptions 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종료 상태를 추론하지 마세요.
+Lee Gu가 시작한 다섯 개 예외 그룹에 관한 이 Audit-and-Exceptions 조정 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종결을 추론하지 마세요.
 ```
 
 ## 11. Stage 4 — 감사 인용 확인
@@ -139,11 +139,11 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 
 - **위치:** Microsoft Teams
 - **출처 / 채널:** `Collateral-and-IT-Controls`
-- **출처 / 스레드:** 2026년 12월 13일 09:30 SGT에 게시된 담보 및 ERP 연표로, 답글은 10:15 및 10:55에 게시됨
+- **출처 / 스레드:** 4번째 게시물(최신), Diego Siciliani가 작성. `FIN_POST_SG02` ERP 접근 타임라인의 시작 문구는 `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`, 2026년 12월 13일 09:30 SGT. 담보 계산은 3번째 게시물의 Alex Wilber에 있습니다. 답글: `Joni Sherman`(10:15), `Patti Fernandez`(10:55 SGT).
 - **상태:** **Catch-Up 읽기만 수행 — Teams 게시물 없음.**
 
 ```text
-이 2026년 12월 13일 Collateral-and-IT-Controls 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
+Diego Siciliani가 시작한 이 Collateral-and-IT-Controls FIN_POST_SG02 ERP 접근 타임라인 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
 ```
 
 ## 13. Stage 4 — 검증된 사실 대 검증되지 않은 발언

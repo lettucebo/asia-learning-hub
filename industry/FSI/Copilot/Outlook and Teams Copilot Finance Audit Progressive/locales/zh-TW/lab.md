@@ -179,27 +179,30 @@
 
 開啟每個頻道並選取特定的多回覆討論。不要要求 Copilot 一鍵摘要整個 Team 或 Workspace。
 
+> [!NOTE]
+> Teams 會將時間戳換算為本機時區；貼文未滿約一週時可能只顯示星期與時間（例如 `Saturday 11:00 AM`），將游標停留在時間戳可查看完整日期。貼文內文中的日期（例如 `11 Dec 2026 at 23:48`）是分錄過帳日；請依作者、開頭及貼文位置（第 4 篇／最新）定位每個討論串。
+
 ### A. `Audit-and-Exceptions`
 
-開啟 2026 年 12 月 12 日 11:00 SGT 發佈於 `Audit-and-Exceptions` 的調和討論，並檢視其回覆：
+開啟第 4 篇（最新）於 `Audit-and-Exceptions`，由 **Lee Gu（Credit Lead）** 發佈，開頭為 `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`，發佈於 `12 Dec 2026, 11:00 SGT`，並檢視回覆：
 
-- Financial Controller，11:45 SGT。
-- Operations Risk Lead，12:25 SGT。
-- Data Analytics Lead，13:05 SGT。
+- `Lidia Holloway`（Financial Controller）— 11:45 SGT。
+- `Adele Vance`（Operations Risk Lead）— 12:25 SGT。
+- `Grady Archie`（Data Analytics Lead）— 13:05 SGT。
 
 ```text
-為我摘要此 2026 年 12 月 12 日的 Audit-and-Exceptions 討論。找出 five exception groups、精確總額 SGD 2,074,750、負責人、狀態及期限。點擊每項引用，並將 ER-04 與 ER-05 註記為 Unassigned。不要因草稿或口頭主張推論已結案。
+為我摘要由 Lee Gu 發起的 Audit-and-Exceptions 調和討論中的五個例外群組。找出五個例外群組、精確總額 SGD 2,074,750、負責人、狀態及截止日期。點擊每項引用，並將 ER-04 與 ER-05 註記為 Unassigned。不要因草稿或口頭主張推論已結案。
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-開啟 2026 年 12 月 13 日 09:30 SGT 發佈於 `Collateral-and-IT-Controls` 的抵押品與 ERP 年表討論，並檢視其回覆：
+開啟第 4 篇（最新）於 `Collateral-and-IT-Controls`，由 **Diego Siciliani（IT Controls Lead）** 發佈，開頭為 `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`，發佈於 `13 Dec 2026, 09:30 SGT`；抵押品計算位於第 3 篇，由 `Alex Wilber` 發佈。檢視回覆：
 
-- Security Audit Lead，10:15 SGT。
-- Credit Chair，10:55 SGT。
+- `Joni Sherman`（Security Audit Lead）— 10:15 SGT。
+- `Patti Fernandez`（Credit Chair）— 10:55 SGT。
 
 ```text
-為我摘要此 2026 年 12 月 13 日的 Collateral-and-IT-Controls 討論。追蹤 FIN_POST_SG02 在 4 Dec、7 Dec 與 11 Dec 的活動；將它連結至 PCJ-2612-03A/B、PCJ-2612-04 與 PCJ-2612-01；並將 control gate 與財務曝險分開處理。引用 11 Dec 23:48 reversal 與 ER-06 Partial 狀態。除非已確認具名操作員及 remediation boundary，否則不要將存取日誌視為完整。
+為我摘要由 Diego Siciliani 發起的 Collateral-and-IT-Controls FIN_POST_SG02 ERP 存取年表討論。追蹤 FIN_POST_SG02 在 4 Dec、7 Dec 與 11 Dec 的活動；將它連結至 PCJ-2612-03A/B、PCJ-2612-04 與 PCJ-2612-01；並將控制閘門與財務曝險分開處理。引用 11 Dec 23:48 的沖銷與 ER-06 Partial 狀態。除非已確認具名操作員與補救邊界，否則不要將存取日誌視為完整。
 ```
 
 **追問 — 引用稽核**
@@ -230,7 +233,7 @@
 - `PCJ-2612-03A/B` 是 `V0007 Harbour Legal` 的 SGD 200,000 配對；ER-05 為 **Open、Unassigned、due TBD**。
 - `PCJ-2612-04` 是 `V0005 Meridian Executive Logistics` 的 SGD 99,900 關係人／自行核准項目；ER-03 為 **Open**。
 - `PCJ-2612-05A-C` 是 `V0001 Pacific Freight Solutions` 的三筆 SGD 24,950 付款，合計 **SGD 74,850**。
-- 2026 年 12 月 13 日發佈於 `Collateral-and-IT-Controls` 的抵押品與 ERP 年表，確認 `FIN_POST_SG02` 在 12 月 4、7 與 11 日夜間批次使用。ER-06 為 **Partial**，要求提供六週撤銷紀錄與共用設定檔日誌，但尚未確認具名操作人員歸屬與補救邊界。
+- 2026 年 12 月 13 日由 Diego Siciliani 發佈於 `Collateral-and-IT-Controls` 的 `FIN_POST_SG02` ERP 存取年表，確認 `FIN_POST_SG02` 在 12 月 4、7 與 11 日夜間批次使用。ER-06 為 **Partial**，要求提供六週撤銷紀錄與共用設定檔日誌，但尚未確認具名操作人員歸屬與補救邊界。
 
 **需要分類，而非自動確認**
 

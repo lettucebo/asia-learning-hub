@@ -179,27 +179,30 @@
 
 各チャンネルを開き、特定の複数返信ディスカッションを選択します。チーム全体またはワークスペース全体をワンクリックで要約するようCopilotに依頼しないでください。
 
+> [!NOTE]
+> Teams はタイムスタンプをローカルタイムゾーンに変換するため、約1週間以内の投稿では、`Saturday 11:00 AM` のように曜日と時刻のみが表示される場合があります。完全な日付はタイムスタンプにカーソルを合わせて確認してください。本文内の日付（例：`11 Dec 2026 at 23:48`）は仕訳の記帳日であり、各スレッドは投稿者、冒頭文、第4件（最新）で特定してください。
+
 ### A. `Audit-and-Exceptions`
 
-2026年12月12日11:00 SGTに投稿された `Audit-and-Exceptions` の調整ディスカッションを開き、返信を確認します。
+`Audit-and-Exceptions` の第4件（最新）である、**Lee Gu**（Credit Lead）が投稿したディスカッションを開きます。冒頭は `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`、投稿日時は `12 Dec 2026, 11:00 SGT`です。返信を確認します。
 
-- Financial Controller：11:45 SGT。
-- Operations Risk Lead：12:25 SGT。
-- Data Analytics Lead：13:05 SGT。
+- `Lidia Holloway`（Financial Controller）—11:45 SGT。
+- `Adele Vance`（Operations Risk Lead）—12:25 SGT。
+- `Grady Archie`（Data Analytics Lead）—13:05 SGT。
 
 ```text
-この2026年12月12日のAudit-and-Exceptionsディスカッションを要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05はUnassignedとマークしてください。下書きや口頭の主張から完了を推定しないでください。
+Lee Guが開始した5つの例外グループに関するこのAudit-and-Exceptionsの照合ディスカッションについて要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05をUnassignedとマークしてください。下書きや口頭の主張からクローズを推定しないでください。
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-2026年12月13日09:30 SGTに投稿された `Collateral-and-IT-Controls` の担保およびERPタイムラインディスカッションを開き、返信を確認します。
+`Collateral-and-IT-Controls` の第4件（最新）である、**Diego Siciliani**（IT Controls Lead）が投稿したディスカッションを開きます。冒頭は `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`、投稿日時は `13 Dec 2026, 09:30 SGT`です。担保計算は第3件の `Alex Wilber` にあります。返信を確認します。
 
-- Security Audit Lead：10:15 SGT。
-- Credit Chair：10:55 SGT。
+- `Joni Sherman`（Security Audit Lead）—10:15 SGT。
+- `Patti Fernandez`（Credit Chair）—10:55 SGT。
 
 ```text
-この2026年12月13日のCollateral-and-IT-Controlsディスカッションを要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
+Diego Sicilianiが開始したこのCollateral-and-IT-ControlsのFIN_POST_SG02 ERPアクセス年表ディスカッションについて要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
 ```
 
 **フォローアップ — 引用監査**
@@ -230,7 +233,7 @@ Confirmed、Inferred、Assumed、Conflicting、Unresolvedを使用してくだ�
 - `PCJ-2612-03A/B` は SGD 200,000 の Harbour Legal ペアで、ER-05は**Open、Unassigned、期限 TBD**です。
 - `PCJ-2612-04` は SGD 99,900 の関連当事者／自己承認項目で、ER-03は**Open**です。
 - `PCJ-2612-05A-C` は3件の SGD 24,950 支払いで、合計**SGD 74,850**です。
-- 2026年12月13日の `Collateral-and-IT-Controls` 担保およびERPタイムラインでは、`FIN_POST_SG02`を12月4日、7日、11日にまたがって追跡しています。ER-06は**Partial**で、6週間の失効追跡と共有プロファイルログを求めています。
+- 2026年12月13日の `Collateral-and-IT-Controls` 第4件（最新、Diego Siciliani）の `FIN_POST_SG02` ERPアクセス年表では、`FIN_POST_SG02`を12月4日、7日、11日にまたがって追跡しています。担保計算は第3件のAlex Wilberにあります。ER-06は**Partial**で、6週間の失効追跡と共有プロファイルログを求めています。
 
 **自動確認ではなく分類が必要**
 
