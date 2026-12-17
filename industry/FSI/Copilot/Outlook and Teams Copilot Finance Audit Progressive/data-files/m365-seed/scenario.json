@@ -1095,7 +1095,7 @@
                 "storyId": "committee-briefing-decision",
                 "createdDateTime": "2026-12-08T09:05:00+08:00",
                 "fromRole": "FinancialController",
-                "bodyHtml": "<p><at id=\"0\">CreditLead</at>, I will own the financial-control baseline and the reconciled credit metrics used in the committee narrative.</p><ul><li>The 11M plus December flash values will remain literal and source-linked in the covenant workbook.</li><li>Any accepted journal change will require both the evidence package and an explicit recalculation date.</li><li>The 17 Dec and 18 Dec ER-01 timestamps will not be silently normalized.</li></ul><p>The workstream status will be Open until the underlying support is reviewed. Review <a href=\"{{asset:covenant-workbook}}\">the covenant workbook</a> before confirming the next control step.</p>",
+                "bodyHtml": "<p><at id=\"0\">CreditLead</at>, I will own the financial-control baseline and the reconciled credit metrics used in the committee narrative.</p><ul><li>The 11M plus December flash values will remain literal and source-linked in the covenant workbook.</li><li>Any accepted journal change will require both the evidence package and an explicit recalculation date.</li><li>Any conflicting evidence-request deadlines between audit emails and the SharePoint tracker will be logged rather than silently normalized.</li></ul><p>The workstream status will be Open until the underlying support is reviewed. Review <a href=\"{{asset:covenant-workbook}}\">the covenant workbook</a> before confirming the next control step.</p>",
                 "mentions": [
                   {
                     "id": 0,
@@ -1112,7 +1112,7 @@
                 "storyId": "committee-briefing-decision",
                 "createdDateTime": "2026-12-08T09:40:00+08:00",
                 "fromRole": "CreditAnalyst",
-                "bodyHtml": "<p>I will preserve the baseline and adjusted cases side by side rather than replacing the reported values.</p><ul><li>ICR, current ratio, and DSO each require an independent threshold comparison.</li><li>The five exception groups must reconcile to one exact exposure total.</li><li>Every committee conclusion must identify which evidence item could change it.</li></ul><p>The model remains a decision aid; unaccepted evidence will not reduce exposure. Review <a href=\"{{asset:covenant-workbook}}\">the ratio schedule</a> before confirming the next control step.</p>",
+                "bodyHtml": "<p>I will preserve the baseline and adjusted cases side by side rather than replacing the reported values.</p><ul><li>ICR, current ratio, and DSO each require an independent threshold comparison.</li><li>All pre-close exception groups identified before the committee must reconcile to one exact exposure total.</li><li>Every committee conclusion must identify which evidence item could change it.</li></ul><p>The model remains a decision aid; unaccepted evidence will not reduce exposure. Review <a href=\"{{asset:covenant-workbook}}\">the ratio schedule</a> before confirming the next control step.</p>",
                 "mentions": [],
                 "assetRefs": [
                   "covenant-workbook"
@@ -1553,7 +1553,7 @@
                 "storyId": "it-access-inventory-collateral",
                 "createdDateTime": "2026-12-09T14:45:00+08:00",
                 "fromRole": "ITControlsLead",
-                "bodyHtml": "<p>I will extract the FIN_POST_SG02 authentication and posting logs without altering the historical account data.</p><ul><li>The extraction window will cover the AP Supervisor departure through the 11 Dec late posting.</li><li>Named-user replacement access will be configured separately from the evidence copy.</li><li>Any missing log interval will be documented as an audit limitation.</li></ul><p>ER-06 will remain Partial until the evidence passes the audit review. Review <a href=\"{{asset:it-collateral-notes}}\">the ER-06 acceptance criteria</a> before confirming the next control step.</p>",
+                "bodyHtml": "<p>I will extract the FIN_POST_SG02 authentication and posting logs without altering the historical account data.</p><ul><li>The extraction window will cover the AP Supervisor departure through the 4 Dec and 7 Dec late-evening batches, and remain open for any later pre-close postings.</li><li>Named-user replacement access will be configured separately from the evidence copy.</li><li>Any missing log interval will be documented as an audit limitation.</li></ul><p>ER-06 will remain Partial until the evidence passes the audit review. Review <a href=\"{{asset:it-collateral-notes}}\">the ER-06 acceptance criteria</a> before confirming the next control step.</p>",
                 "mentions": [],
                 "assetRefs": [
                   "it-collateral-notes"

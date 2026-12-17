@@ -15,7 +15,7 @@
 
 Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马来西亚和泰国经营 18 家门店、一个电子商务平台及三个配送中心。12 月 18 日的决策必须统一核对契约比率、日记账证据、供应商与付款控制、ERP 访问权限、库存抵押品及贷款容量。
 
-跨应用的委员会 Ground Truth 是一项合计为 **SGD 2,074,750** 的前五大风险敞口；ICR 为 **3.2x → 2.4x**，对照 **2.75x**；流动比率（Current Ratio）为 **1.31x → 1.19x**，对照 **1.25x**；DSO 为 **58 → 63 天**，对照 **60 天**。ER-01 的邮件截止时间为 **17 Dec 2026, 17:00 SGT**，但 SharePoint 跟踪清单中的截止时间为 **18 Dec 2026, 12:00 SGT**；在完成核对前，两者都必须持续可见。
+委员会 Ground Truth 是一项合计为 **SGD 2,074,750** 的前五大风险敞口；ICR 为 **3.2x → 2.4x**，对照 **2.75x**；流动比率（Current Ratio）为 **1.31x → 1.19x**，对照 **1.25x**；DSO 为 **58 → 63 天**，对照 **60 天**。ER-01 的邮件截止时间为 **17 Dec 2026, 17:00 SGT**，但 SharePoint 跟踪清单中的截止时间为 **18 Dec 2026, 12:00 SGT**；在完成核对前，两者都必须持续可见。
 
 ## 痛点
 
@@ -30,26 +30,24 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 - 草拟并指导专业的委员会通信及升级沟通，但不绕过人工复核。
 - 展示仅保存草稿的日历草拟、个人 Focus Time、时间槽预览及日历自动化，不发送邀请或批准操作指令。
 - 使用 Teams Catch Up 和引用检查，区分已确认事实、未经核实的发言及缺失的责任归属。
-- 将四条 Outlook 邮件串、三个 Teams 频道及提供的 SharePoint 资产综合为可追溯的预读材料与行动矩阵。
 
 ## 演示步骤
 
-**准备 5 分钟** → **阶段 1 Outlook 摘要与分流 8 分钟** → **阶段 2 Outlook 草拟与 Copilot 教练 9 分钟** → **阶段 3 — 使用 Copilot 安排 Outlook 日历与会议：10 分钟** → **阶段 4 Teams Catch-Up 与引用审计 10 分钟** → **阶段 5 Teams 重写与升级帖子 7 分钟** → **阶段 6 跨应用综合与最终复核 11 分钟**
+**准备 6 分钟** → **阶段 1 Outlook 摘要与分流 8 分钟** → **阶段 2 Outlook 草拟与 Copilot 教练 10 分钟** → **阶段 3 — 使用 Copilot 安排 Outlook 日历与会议：10 分钟** → **阶段 4 Teams Catch-Up 与引用审计 10 分钟** → **阶段 5 Teams 重写与升级帖子 8 分钟**
 
-### 60 分钟主线
+### 52 分钟主线
 
 操作步骤请参阅[实验指南](./lab.md)，可直接复制的提示词请参阅[提示词包](./prompt-pack.md)。
 
 | 阶段 | 时间 | 展示内容 |
 | --- | ---: | --- |
-| 准备 | 5 分钟 | 打开 New Outlook 或 Outlook 网页版及 Teams；确认访问权限、提供的来源及 7 部分提示公式。 |
+| 准备 | 6 分钟 | 打开 New Outlook 或 Outlook 网页版及 Teams；确认访问权限、提供的来源及 7 部分提示公式。 |
 | 阶段 1 — Outlook 邮件串摘要与收件箱分流 | 8 分钟 | 总结收入冲回邮件串，然后在四条 Outlook 邮件串中交叉追踪近期所有 Meridian 收盘前复核邮件。 |
-| 阶段 2 — Outlook 草拟与 Copilot 教练 | 9 分钟 | 使用 `/` 引用执行简报，草拟委员会回复，并对刻意写得生硬的草稿进行教练。 |
+| 阶段 2 — Outlook 草拟与 Copilot 教练 | 10 分钟 | 使用 `/` 引用执行简报，草拟委员会回复，并对刻意写得生硬的草稿进行教练。 |
 | 阶段 3 — 使用 Copilot 安排 Outlook 日历与会议 | 10 分钟 | 使用 3A–3D 亮点草拟仅保存的 30 分钟对齐会议、议程或个人日历操作、时间槽预览及可选自动化。 |
 | 阶段 4 — Teams 频道 Catch-Up 与引用审计 | 10 分钟 | 打开两个 Teams 频道中选定的多回复讨论，并核实引用，而不是总结整个工作区。 |
-| 阶段 5 — Teams Compose 重写与升级帖子 | 7 分钟 | 在 Teams Compose 框中重写杂乱的升级说明，并保持基线不变。 |
-| 阶段 6 — 跨应用综合与最终复核 | 11 分钟 | 将四条 Outlook 邮件串、三个 Teams 频道及提供的 SharePoint 资产综合为委员会预读材料与行动矩阵。 |
-| **合计** | **60 分钟** | **5 + 8 + 9 + 10 + 10 + 7 + 11 = 60 分钟。** |
+| 阶段 5 — Teams Compose 重写与升级帖子 | 8 分钟 | 在 Teams Compose 框中重写杂乱的升级说明，并保持基线不变。 |
+| **合计** | **52 分钟** | **6 + 8 + 10 + 10 + 10 + 8 = 52 分钟。** |
 
 **阶段 3 子部分：****3A** Email → Meeting Draft；**3B** Calendar Event Form 议程与 Context IQ；**3C** 个人 Focus Time 与仅预览时间槽搜索；**3D** Auto-Reschedule 与仅确认卡的 Calendar Instructions。
 
@@ -101,7 +99,7 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 
 在 New Outlook 或 Outlook 网页版中打开已安排的会议事件。检查顶部的 **Prepare for this meeting** Insights 卡片，包括 Overview、Tasks、Actions、Recap、Topics 及相关邮件/文档。点击 **Show more** 可展开其余 Insights 卡片内容；选择 **suggested prompt（建议提示）** 可继续在聊天中通过 Copilot 准备会议。
 
-回退方案：当主动 Insights 不可用或未建立索引时，可直接使用活动事件中的 Copilot Chat 准备会议（提示词 #25）。请明确标记其为**回退方案**；Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
+回退方案：当主动 Insights 不可用或未建立索引时，可直接使用活动事件中的 Copilot Chat 准备会议（提示词 #23）。请明确标记其为**回退方案**；Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
 
 ## 演示成果
 
@@ -112,7 +110,6 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 - 一份仅保存草稿的会议或日历草稿，并人工核实参会者、主题及证据闸门；另包含个人 0-attendee Focus Time 区块、仅预览的时间槽检查，以及可选的自动重新安排或仅确认卡的 Calendar Instructions。
 - 一份经过引用审计的 Teams Catch-Up，区分已确认事实、未经核实的发言及缺失责任人。
 - 一份已重写但未发送的 Teams 升级摘要，包含状态标签及具名后续行动。
-- 一份基于提供的 Outlook、Teams 和 SharePoint 来源的一页式 12 月 18 日信用委员会预读及行动矩阵。
 
 ## 前置条件
 
@@ -126,8 +123,8 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 
 | 文件 | 用途/实际路径 |
 | --- | --- |
-| [`./README.md`](./README.md) | 英文主版套件概览及 60 分钟主线。 |
-| [`./lab.md`](./lab.md) | 分步式六阶段实验指南及答案检查。 |
+| [`./README.md`](./README.md) | 英文主版套件概览及 52 分钟主线。 |
+| [`./lab.md`](./lab.md) | 分步式五阶段实验指南及答案检查。 |
 | [`./prompt-pack.md`](./prompt-pack.md) | 可直接复制的提示词及明确的草稿/帖子状态。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | 引导、演示流程及租户预置指南。 |
 | [`./data-preview.md`](./data-preview.md) | 不预置演示租户时可直接查看的只读示范数据。 |

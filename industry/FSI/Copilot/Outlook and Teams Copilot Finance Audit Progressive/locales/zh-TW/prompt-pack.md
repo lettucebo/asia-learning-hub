@@ -160,11 +160,11 @@ Auto-accept Credit Committee invites from Patti Fernandez when I am free.
 
 - **位置：** Microsoft Teams
 - **來源／頻道：** `Audit-and-Exceptions`
-- **來源／討論串：** 2026 年 12 月 12 日 11:00 SGT 發佈的調和討論，回覆時間為 11:45、12:25 與 13:05
+- **來源／討論串：** 第 4 篇（最新），由 **Lee Gu（Credit Lead）** 發佈，開頭為 `"please reconcile all five exception groups..."`，`12 Dec 2026, 11:00 SGT`（Teams 可能依本機時區顯示約七日內的星期＋時間）；回覆由 Lidia Holloway（11:45）、Adele Vance（12:25）及 Grady Archie（13:05 SGT）發佈。
 - **狀態：** **僅閱讀 Catch-Up — 不要發佈 Teams 貼文。**
 
 ```text
-為我摘要此 2026 年 12 月 12 日的 Audit-and-Exceptions 討論。找出 five exception groups、精確總額 SGD 2,074,750、負責人、狀態及期限。點擊每項引用，並將 ER-04 與 ER-05 註記為 Unassigned。不要因草稿或口頭主張推論已結案。
+為我摘要由 Lee Gu 發起的 Audit-and-Exceptions 調和討論中的五個例外群組。找出五個例外群組、精確總額 SGD 2,074,750、負責人、狀態及截止日期。點擊每項引用，並將 ER-04 與 ER-05 註記為 Unassigned。不要因草稿或口頭主張推論已結案。
 ```
 
 ## 15. 階段 4 — 引用稽核
@@ -182,11 +182,11 @@ Auto-accept Credit Committee invites from Patti Fernandez when I am free.
 
 - **位置：** Microsoft Teams
 - **來源／頻道：** `Collateral-and-IT-Controls`
-- **來源／討論串：** 2026 年 12 月 13 日 09:30 SGT 發佈的抵押品與 ERP 年表，回覆時間為 10:15 與 10:55
+- **來源／討論串：** 第 4 篇（最新），由 **Diego Siciliani（IT Controls Lead）** 發佈，以 `"close the FIN_POST_SG02 chronology..."` 開啟 `FIN_POST_SG02` ERP 存取年表，`13 Dec 2026, 09:30 SGT`；抵押品計算位於第 3 篇，由 Alex Wilber 發佈。回覆由 Joni Sherman（10:15）、Patti Fernandez（10:55 SGT）發佈。
 - **狀態：** **僅閱讀 Catch-Up — 不要發佈 Teams 貼文。**
 
 ```text
-為我摘要此 2026 年 12 月 13 日的 Collateral-and-IT-Controls 討論。追蹤 FIN_POST_SG02 在 4 Dec、7 Dec 與 11 Dec 的活動；將它連結至 PCJ-2612-03A/B、PCJ-2612-04 與 PCJ-2612-01；並將 control gate 與財務曝險分開處理。引用 11 Dec 23:48 reversal 與 ER-06 Partial 狀態。除非已確認具名操作員及 remediation boundary，否則不要將存取日誌視為完整。
+為我摘要由 Diego Siciliani 發起的 Collateral-and-IT-Controls FIN_POST_SG02 ERP 存取年表討論。追蹤 FIN_POST_SG02 在 4 Dec、7 Dec 與 11 Dec 的活動；將它連結至 PCJ-2612-03A/B、PCJ-2612-04 與 PCJ-2612-01；並將控制閘門與財務曝險分開處理。引用 11 Dec 23:48 的沖銷與 ER-06 Partial 狀態。除非已確認具名操作員與補救邊界，否則不要將存取日誌視為完整。
 ```
 
 ## 17. 階段 4 — 已驗證事實與未驗證口頭內容
@@ -226,29 +226,7 @@ Auto-accept Credit Committee invites from Patti Fernandez when I am free.
 將重寫內容調整為 Concise，然後調整為 Professional。為授信、財務及稽核受眾製作高層次委員會摘要。保留精確的 ER 負責人、期限與狀態標籤；將 SGD 25.0M renewal 與 conditional SGD 18.0M 60-day bridge 及 held SGD 7.0M tranche 分開處理。
 ```
 
-## 20. 階段 6 — M365 Copilot 跨應用程式統整
-
-- **位置：** Teams — M365 Copilot cross-app chat
-- **來源／Outlook：** 四組討論串：營收沖銷複核、供應商／付款例外、抵押品與 ERP 存取，以及 18 Dec 委員會對齊
-- **來源／Teams：** `General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`
-- **來源／SharePoint：** 執行長簡報、IT／抵押品備註、債務保障比率工作簿、例外工作簿、抵押品工作簿、`Evidence Request Tracker`、`Credit Committee Decision Log`
-- **狀態：** **僅聊天結果 — 不執行會議、郵件或貼文動作。**
-
-```text
-扮演授信委員會秘書。跨越四條 Outlook 討論串、三個 Teams 頻道，以及所列的 SharePoint 簡報、工作簿與清單，找出每項跨頻道矛盾及每個未解決項目。製作一頁式 18 Dec Credit Committee Pre-Read & Action Matrix。每一列顯示 Status Label、精確來源引用、曝險或比率、負責人、期限、下一步行動及委員會影響。將完整的 SGD 25.0M renewal 與 conditional SGD 18.0M 60-day bridge 分開處理。不要將過橋融資呈現為已核准或已就緒。
-```
-
-## 21. 階段 6 — 預讀資料追問
-
-- **位置：** Teams — M365 Copilot cross-app chat
-- **來源／全部：** 四條 Outlook 討論串、三個 Teams 頻道及 SharePoint 佐證
-- **狀態：** **僅複核輸出 — 不執行寄送／發佈／排程動作。**
-
-```text
-依委員會決策相依性排列此頁：covenant、five exception groups、ER-01–06、ERP control gate、collateral capacity 與 held tranche。精確調和 PCJ 與 ER 總額。建立最終欄位“Release / Hold / Escalate”，並納入 17 Dec 2026, 17:00 SGT 與 18 Dec 2026, 12:00 SGT 的 ER-01 衝突。將每項引用連結至精確的郵件、Teams post/reply 或 SharePoint item。
-```
-
-## 22. 選修 A — 會議期間使用 Meeting Copilot
+## 20. 選修 A — 會議期間使用 Meeting Copilot
 
 - **位置：** 已啟用 Meeting Copilot 的即時 Teams meeting
 - **來源／會議：** 行事曆、逐字稿及會議聊天
@@ -258,7 +236,7 @@ Auto-accept Credit Committee invites from Patti Fernandez when I am free.
 列出目前討論過的決策、未完成的佐證閘門、負責人及期限。區分已確認事實與未驗證口頭內容，並將 ER-04 與 ER-05 註記為 Unassigned。引用會議佐證及 SharePoint ER tracker。
 ```
 
-## 23. 選修 A — 會議追問
+## 21. 選修 A — 會議追問
 
 - **位置：** 即時 Teams meeting
 - **來源／會議：** 會議聊天及支援用 SharePoint 來源
@@ -268,7 +246,7 @@ Auto-accept Credit Committee invites from Patti Fernandez when I am free.
 摘要委員會邊界：SGD 25.0M 尚未放行，有條件過橋融資為 60 天的 SGD 18.0M，且 SGD 7.0M 保持保留。確認 SGD 0.2M 缺口：SGD 18.0M 過橋上限減去 SGD 17.8M 調整後合格借款基礎，差距為 SGD 0.2M。列出下一步行動。
 ```
 
-## 24. 選修 A — 會後 Intelligent Recap / Outlook Calendar Recap
+## 22. 選修 A — 會後 Intelligent Recap / Outlook Calendar Recap
 
 - **位置：** 會後 Teams Intelligent Recap，接著於 Outlook Calendar 開啟同一場過去會議
 - **來源／會議：** 出席者、逐字稿、會議聊天及連結的 SharePoint 佐證
@@ -280,7 +258,7 @@ Auto-accept Credit Committee invites from Patti Fernandez when I am free.
 建立以佐證為核心的 recap，欄位包含 decision、owner、due date、status、source citation 與 committee impact。不要將 conditional bridge 或 unresolved ER gate 換成核准。保留 full renewal 與 bridge 的區別。
 ```
 
-## 25. 選修 C — Prepare for your meeting Copilot Chat fallback
+## 23. 選修 C — Prepare for your meeting Copilot Chat fallback
 
 - **位置：**在 New Outlook 或 Outlook on the web 中，直接於已排程會議事件開啟 Copilot Chat
 - **前置條件：**使用簡報者可存取且已完成前置檢查的即將到來 1:1 或內容豐富的示範會議。課前預檢 organizer 與 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。絕對不要寄送邀請給共用示範帳戶；未寄出的草稿不會觸發 Insights。課前驗證 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**。
@@ -289,6 +267,5 @@ Auto-accept Credit Committee invites from Patti Fernandez when I am free.
 ```text
 Prepare me for this scheduled meeting using the meeting details and available related emails, documents and meeting context. Give me an overview, open tasks and actions, relevant topics and any available recap context. Cite sources and clearly flag information that is missing or unindexed. Do not send an invitation or make a meeting change.
 ```
-
 
 Copilot 提出建議；團隊負責驗證。僅供訓練演練，並非授信、稽核或法律建議。

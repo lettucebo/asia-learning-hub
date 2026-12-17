@@ -12,25 +12,24 @@
 - 確認四條 Outlook 討論串共有 18封郵件，且營收沖銷討論串顯示預期的 `Summary by Copilot` 引用。
 - 課前先執行[提示語包](./prompt-pack.md)中的一個提示語，並保留一份成功的 Copilot 結果作為備援。
 - 演練 ER-01 期限衝突、五組例外及完整續約與過橋融資的用語。
-- 在 60 分鐘主線中保持所有寄送、發佈及會議邀請動作停用。多位參與者的郵件回覆及會議邀請（階段 2、3A、3B 及 3C 時段搜尋）僅可 Save draft / preview，絕不寄送給共用示範帳戶。
+- 在 52 分鐘主線中保持所有寄送、發佈及會議邀請動作停用。多位參與者的郵件回覆及會議邀請（階段 2、3A、3B 及 3C 時段搜尋）僅可 Save draft / preview，絕不寄送給共用示範帳戶。
 - 個人 0-attendee 行事曆區塊（3C Focus Time 與 3D Auto-Reschedule 測試）僅儲存於簡報者自己的主要行事曆，不寄送邀請；課後可視情況刪除測試區塊。
 - Calendar Instructions（3D）停在 Copilot confirmation card — 絕不按 Approve；Settings 唯讀檢視。授課前確認租用戶已推出此功能。
 - 選修 A 與選修 C：課前預檢私人、已排程 Teams 示範會議及即將到來的已排程會議，確認 organizer 與所有 attendees 僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。
 - 選修 C：課前驗證 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**，並準備一場已排程、已完成前置檢查、簡報者可存取的即將到來 1:1 或內容豐富的示範會議。
 
-## 建議的 60 分鐘流程
+## 建議的 52 分鐘流程
 
 | 時間 | 時長 | 階段 | 重點 |
 | --- | --- | --- | --- |
-| 0–5 min | 5 min | 準備 | 歡迎學員、說明 Meridian 關帳前情境、檢查 Outlook／Teams／SharePoint 存取權，以及 7-part prompt formula。 |
-| 5–13 min | 8 min | 階段 1 | 營收沖銷的 Summary by Copilot、18 封郵件分流及 Top 5／ER-01 Ground Truth。 |
-| 13–22 min | 9 min | 階段 2 | 以 `/` 參照執行長簡報草稿，以及針對生硬草稿使用 Coaching by Copilot。 |
-| 22–32 min | 10 min | 階段 3 | 3A 會議草稿，加上選定的 3B–3D 行事曆議程、Focus Time、時段及自動化重點。 |
-| 32–42 min | 10 min | 階段 4 | 在 `Audit-and-Exceptions` 與 `Collateral-and-IT-Controls` 中選定 Catch-Up 討論；執行引用稽核。 |
-| 42–49 min | 7 min | 階段 5 | 在 `General` 中重寫並調整零散備註；保留未寄出的基準。 |
-| 49–60 min | 11 min | 階段 6 | Teams M365 跨應用程式統整、18 Dec 預讀與行動矩陣及最終複核。 |
+| 0–6 分鐘 | 6 分鐘 | 準備 | 歡迎學員、說明 Meridian 關帳前情境、檢查 Outlook／Teams／SharePoint 存取權，以及 7-part prompt formula。 |
+| 6–14 分鐘 | 8 分鐘 | 階段 1 | 營收沖銷的 Summary by Copilot、18 封郵件分流及 Top 5／ER-01 Ground Truth。 |
+| 14–24 分鐘 | 10 分鐘 | 階段 2 | 以 `/` 參照執行長簡報草稿，以及針對生硬草稿使用 Coaching by Copilot。 |
+| 24–34 分鐘 | 10 分鐘 | 階段 3 | 3A 會議草稿，加上選定的 3B–3D 行事曆議程、Focus Time、時段及自動化重點。 |
+| 34–44 分鐘 | 10 分鐘 | 階段 4 | 在 `Audit-and-Exceptions` 與 `Collateral-and-IT-Controls` 中選定 Catch-Up 討論；執行引用稽核。 |
+| 44–52 分鐘 | 8 分鐘 | 階段 5 | 在 `General` 中重寫並調整零散備註；保留未寄出的基準。 |
 
-選修 A、B 與 C 是核心 60 分鐘路徑之外的預留時間／課後延伸；不要讓它們超出核心流程。
+選修 A、B 與 C 位於 52 分鐘核心流程外的預留時間／課後延伸；不要讓它們超出核心流程。
 
 ## Meridian 關帳前情境 — 1 分鐘腳本
 
@@ -82,9 +81,9 @@
 - **注意：**聲明會議負責人前，先調和 ER-01 衝突的截止時間。不要寄送共用帳戶邀請，也不要在 3C/3D 個人區塊中加入參與者。官方 Auto-Reschedule 範圍不包含 Tentative 衝突，只適用個人/1:1；支援案例為 Busy/OOF 衝突。
 ### 階段 4 — Teams 頻道 Catch-Up 與引用稽核
 
-- **說：**開啟 2026 年 12 月 12 日 11:00 SGT 發佈於 `Audit-and-Exceptions` 的調和討論，以及 2026 年 12 月 13 日 09:30 SGT 發佈於 `Collateral-and-IT-Controls` 的抵押品／存取年表。只 Catch Up 選定的回覆，不要摘要整個 Team。
+- **說：**開啟 `Audit-and-Exceptions` 第 4 篇（最新），由 Lee Gu 發佈（開頭為 `"please reconcile all five exception groups..."`，`12 Dec 2026, 11:00 SGT`），以及 `Collateral-and-IT-Controls` 第 4 篇（最新），由 Diego Siciliani 發佈（`FIN_POST_SG02` ERP 存取年表，`13 Dec 2026, 09:30 SGT`；抵押品計算位於第 3 篇，由 Alex Wilber 發佈）。只 Catch Up 選定的回覆，不要摘要整個 Team。
 - **問：**「哪些已確認、哪些仍是未驗證口頭主張、哪些沒有負責人？」
-- **注意：**V0006 OldTech（`PCJ-2612-02`，SGD 450,000，ER-02 Partial）僅有重新啟用申請與口頭保證，缺少完整 GRN／採購鏈佐證，不得據口頭保證調降曝險。V0007 Harbour Legal（`PCJ-2612-03A/B`，SGD 200,000，ER-05 Open & Unassigned，Due TBD）缺少兩張正式發票識別碼、服務期間對應、委任範圍與核准紀錄，不得結案。V0001 Pacific Freight（`PCJ-2612-05A-C`，SGD 74,850）須查核 PO／驗收及雙簽門檻規避情形，不得據資料推論動機。確認共用帳號 `FIN_POST_SG02` 已於 12 月 4、7、11 日夜間批次使用，但具名操作員歸屬與補救邊界仍未解決。ER-04 與 ER-05 沒有負責人。
+- **注意：**V0006 OldTech（`PCJ-2612-02`，SGD 450,000，ER-02 Partial）僅有重新啟用申請與口頭保證，缺少完整 GRN／採購鏈佐證，不得據口頭保證調降曝險。V0007 Harbour Legal（`PCJ-2612-03A/B`，SGD 200,000，ER-05 Open & Unassigned，Due TBD）缺少兩張正式發票識別碼、服務期間對應、委任範圍與核准紀錄，不得結案。V0001 Pacific Freight（`PCJ-2612-05A-C`，SGD 74,850）須查核 PO／驗收及雙簽門檻規避情形，不得據資料推論動機。確認共用帳號 `FIN_POST_SG02` 已於 12 月 4、7、11 日夜間批次使用，但具名操作員歸屬與補救邊界仍未解決。ER-04 與 ER-05 沒有負責人。提醒學員，Teams 會將時間戳換算為本機時區，近期貼文可能只顯示星期與時間（將游標停留在時間戳可查看完整日期），而 Outlook 顯示建立種子時間；Teams 請依作者／開頭定位，Outlook 請依精確主旨定位。
 
 ### 階段 5 — Teams Compose 重寫與升級貼文
 
@@ -92,13 +91,8 @@
 - **問：**「哪份重寫保留每個金額與狀態標籤，同時不把 Partial 或 Blocked 佐證閘門說成已就緒？」
 - **注意：**重寫必須包含精確的 ER 負責人／期限及有條件的 SGD 18.0M bridge。不得使用就緒承諾或完整續約公告。
 
-### 階段 6 — 跨應用程式統整與最終複核
-
-- **說：**使用 Teams M365 Copilot chat，跨越四條 Outlook 討論串、三個 Teams 頻道，以及 SharePoint 文件、工作簿與清單。產出一份 18 Dec 預讀與行動矩陣。
-- **問：**「哪項矛盾會改變委員會決策，哪個缺失負責人會讓閘門無法關閉？」
-- **注意：**保留 SGD 25.0M 與 SGD 18.0M 的區別、SGD 17.8M 基礎及 SGD 0.2M 缺口、精確的 PCJ 總額及 ER-01 的兩個時間戳記。每個未解決列都必須包含負責人、期限及下一步行動。
-
 ### 選修 A — 即時 Teams Meeting Copilot 與 Intelligent Recap
+
 
 - **說：**使用獨立的私人、已排程 Teams 示範會議，並啟用 Live Transcription，會議持續至少 5 分鐘以符合 Teams AI summary/Recap 門檻。課前預檢 organizer 與所有 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。不得使用階段 3 的未寄草稿、Teams 頻道會議或 ad-hoc call。執行 60 秒雙人腳本，使用即時 Meeting Copilot 找出決策、未完成閘門、負責人及下一步行動，並嚴格在會議後驗證 Recap。
 - **注意：**課前確認租用戶允許 Teams meeting transcription 與 Meeting Copilot。不要把 Recap 驗證當成即時會議動作。
@@ -111,7 +105,8 @@
 - **前置條件：**使用一場已排程、已完成前置檢查、簡報者可存取的即將到來 1:1 或內容豐富的示範會議。課前預檢 organizer 與 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。絕對不要寄送邀請給共用示範帳戶；未寄出的草稿不會觸發 Insights。課前驗證 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings。
 - **說：**在 New Outlook 或 Outlook on the web 中開啟已排程會議事件，並檢視頂端的 **Prepare for this meeting** Insights 卡片。
 - **注意：**涵蓋 Overview、Tasks、Actions、Recap、Topics 及相關郵件／文件；點擊 **Show more** 展開卡片其餘內容，或選取 **suggested prompt（建議提示語）**，在聊天中繼續準備。
-- **Fallback：**若主動式 Insights 無法使用或未建立索引，直接從會議事件使用 Copilot Chat 準備（Prompt #25）作為 fallback。清楚說明 Chat fallback 不代表主動式行事曆 Insights 卡片可正常運作。
+- **Fallback：**若主動式 Insights 無法使用或未建立索引，直接從會議事件使用 Copilot Chat 準備（Prompt #23）作為 fallback。清楚說明 Chat fallback 不代表主動式行事曆 Insights 卡片可正常運作。
+
 ## 現有租用戶備註
 
 提供的 `personas.json` 使用 `accountSource: Existing`。簡報者與學員身分已綁定租用戶；本套件不建立或取代這些帳戶。

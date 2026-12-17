@@ -6,9 +6,9 @@
 
 | 实验详情 | 值 |
 | --- | --- |
-| 时长 | 主线 **60 分钟** |
+| 时长 | 主线 **52 分钟** |
 | 主要应用 | New Outlook 或 Outlook 网页版；Microsoft Teams；同一 M365 租户中的 SharePoint |
-| 受众 | 引导跨应用信贷、财务与审计演示的 MTT |
+| 受众 | 引导 Outlook 与 Teams 信贷、财务与审计演示的 MTT |
 | 训练许可证 | 虚构演示数据；仅供培训使用 |
 
 > [!WARNING]
@@ -16,7 +16,7 @@
 
 ## 准备工作
 
-**5 分钟 · 工作区、Copilot 访问权限与 7-part prompt formula**
+**6 分钟 · 工作区、Copilot 访问权限与 7-part prompt formula**
 
 1. 确认主讲人和学员在 **New Outlook 或 Outlook 网页版**及 **Microsoft Teams** 中拥有 M365 Copilot 访问权限。
 2. 打开提供的 Meridian Credit & Audit Workspace。核实 SharePoint 文件、`Evidence Request Tracker`、`Credit Committee Decision Log` 和三份数据工作簿均可访问。
@@ -82,7 +82,7 @@
 
 ## 阶段 2 — Outlook 草拟与 Copilot 教练
 
-**9 分钟 · 18 Dec Credit Committee Alignment 邮件串**
+**10 分钟 · 18 Dec Credit Committee Alignment 邮件串**
 
 ### A. 使用 SharePoint 简报，通过 Copilot 草拟回复
 
@@ -238,34 +238,37 @@
 
 打开每个频道并选择特定的多回复讨论。不要要求 Copilot 对整个团队或工作区进行一键摘要。
 
+> [!NOTE]
+> Teams 会将时间戳转换为本地时区；帖子在约一周内时可能只显示星期和时间（例如 `Saturday 11:00 AM`），悬停在时间戳上可查看完整日期。帖子正文中的日期（例如 `11 Dec 2026 at 23:48`）是分录过账日；请按作者、开头和帖子位置（第 4 条／最新）定位每个讨论串。
+
 ### A. `Audit-and-Exceptions`
 
-打开 `Audit-and-Exceptions` 中于 12 Dec 2026, 11:00 SGT 发布的对账讨论，并复核其回复：
+打开第 4 条（最新）于 `Audit-and-Exceptions`，由 **Lee Gu（Credit Lead）** 发布，开头为 `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`，发布于 `12 Dec 2026, 11:00 SGT`，并复核回复：
 
-- Financial Controller 于 11:45 SGT。
-- Operations Risk Lead 于 12:25 SGT。
-- Data Analytics Lead 于 13:05 SGT。
+- `Lidia Holloway`（Financial Controller）— 11:45 SGT。
+- `Adele Vance`（Operations Risk Lead）— 12:25 SGT。
+- `Grady Archie`（Data Analytics Lead）— 13:05 SGT。
 
 ```text
-为我总结这条于 12 Dec 2026 发布的 Audit-and-Exceptions讨论。指出五个异常组、确切合计 SGD 2,074,750、责任人、状态及截止日期。点击每个引用，并将 ER-04 和 ER-05 标记为 Unassigned。不要根据草稿或口头声明推断事项已关闭。
+为我总结由 Lee Gu 发起的 Audit-and-Exceptions 对账讨论中的五个异常组。指出五个异常组、确切合计 SGD 2,074,750、责任人、状态和截止日期。点击每个引用，并将 ER-04 和 ER-05 标记为 Unassigned。不要根据草稿或口头声明推断事项已关闭。
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-打开 `Collateral-and-IT-Controls` 中于 13 Dec 2026, 09:30 SGT 发布的抵押品与 ERP 时序讨论，并复核其回复：
+打开第 4 条（最新）于 `Collateral-and-IT-Controls`，由 **Diego Siciliani（IT Controls Lead）** 发布，开头为 `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`，发布于 `13 Dec 2026, 09:30 SGT`；抵押品计算位于第 3 条，由 `Alex Wilber` 发布。复核回复：
 
-- Security Audit Lead 于 10:15 SGT。
-- Credit Chair 于 10:55 SGT。
+- `Joni Sherman`（Security Audit Lead）— 10:15 SGT。
+- `Patti Fernandez`（Credit Chair）— 10:55 SGT。
 
 ```text
-为我总结这条于 13 Dec 2026 发布的 Collateral-and-IT-Controls讨论。追踪 FIN_POST_SG02 在 4 Dec、7 Dec 和 11 Dec 的情况；将其与 PCJ-2612-03A/B、PCJ-2612-04 和 PCJ-2612-01 联系起来；并将控制闸门与财务风险敞口分开保留。引用 11 Dec 23:48 的冲回及 ER-06 Partial 状态。除非具名操作员及补救边界均已确认，否则不要将访问日志视为完整。
+为我总结由 Diego Siciliani 发起的 Collateral-and-IT-Controls FIN_POST_SG02 ERP 访问年表讨论。追踪 FIN_POST_SG02 在 4 Dec、7 Dec 和 11 Dec 的情况；将其与 PCJ-2612-03A/B、PCJ-2612-04 和 PCJ-2612-01 联系起来；并将控制闸门与财务风险敞口分开。引用 11 Dec 23:48 的冲回及 ER-06 Partial 状态。除非具名操作员及补救边界均已确认，否则不要将访问日志视为完整。
 ```
 
 **后续提示 — 引用审计**
 
 ```text
 仅列出：
-1. 有选定邮件串及链接来源直接支持的已确认事实；
+1. 有选定讨论串及链接来源直接支持的已确认事实；
 2. 尚不完整的证据缺口：V0006 OldTech Supplies（PCJ-2612-02，SGD 450,000，ER-02 Partial）仅有口头保证及重新启用申请，缺少完整验收单（GRN）和采购链佐证，因此不得据口头保证调低风险敞口；V0007 Harbour Legal（PCJ-2612-03A/B，SGD 200,000，ER-05 Open & Unassigned，Due TBD）仅有重复摘要描述，缺少两张正式发票识别码、服务期间对应、委任范围及审批记录，因此不得直接结案；V0001 Pacific Freight（PCJ-2612-05A-C，SGD 74,850）需核查 PO/验收及是否规避 SGD 25,000 双签门槛，但不得仅凭数据推断主观动机；
 3. 已确认的共享账号事实，以及 FIN_POST_SG02 尚未解决的具名操作员归属；
 4. 缺失责任人的项目，尤其是 ER-04 和 ER-05。
@@ -289,7 +292,7 @@
 - `PCJ-2612-03A/B` 是 SGD 200,000 的 Harbour Legal 配对项目；ER-05 为 **Open、Unassigned、due TBD**。
 - `PCJ-2612-04` 是 SGD 99,900 的关联方/自行批准项目；ER-03 为 **Open**。
 - `PCJ-2612-05A-C` 是三笔 SGD 24,950 的付款，总额为 **SGD 74,850**。
-- 13 Dec 2026 在 `Collateral-and-IT-Controls` 中的抵押品与 ERP 时序讨论追踪了 4、7 和 11 December 的 `FIN_POST_SG02`。ER-06 为 **Partial**，并要求提供六周撤销轨迹及共享档案日志。
+- 13 Dec 2026 在 `Collateral-and-IT-Controls` 中由 Diego Siciliani 发起的 `FIN_POST_SG02` ERP 访问年表追踪了 4、7 和 11 December 的 `FIN_POST_SG02`。ER-06 为 **Partial**，并要求提供六周撤销轨迹及共享档案日志。
 
 **需要分类，而非自动确认**
 
@@ -307,7 +310,7 @@
 
 ## 阶段 5 — Teams Compose 重写与升级帖子
 
-**7 分钟 · `General` 频道**
+**8 分钟 · `General` 频道**
 
 将以下刻意杂乱的说明粘贴到 Teams Compose 框：
 
@@ -355,74 +358,8 @@ Inventory 28.9，减去 2.3 未签收在途和 4.1 滞销 = 合格毛额 22.5，
 
 </details>
 
-## 阶段 6 — 跨应用综合与最终复核
-
-**11 分钟 · Teams 中的 M365 Copilot 跨应用聊天**
-
-在 Teams 中打开面向 M365 的 **Copilot**，并提出一条跨应用综合提示词。它必须涵盖：
-
-- 四条 Outlook 邮件串：收入冲回复核、供应商/付款异常、抵押品及 ERP 访问权限，以及 12 月 18 日委员会对齐。
-- 三个 Teams 频道：`General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`。
-- SharePoint：`Meridian_PreClose_Executive_Briefing.docx`、`Meridian_IT_Access_and_Collateral_Review_Notes.docx`、`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`、`Evidence Request Tracker` 和 `Credit Committee Decision Log`。
-
-**主提示词**
-
-```text
-请扮演信用委员会秘书。跨越四条 Outlook 邮件串、三个 Teams 频道以及所列 SharePoint 简报、工作簿和清单，指出每项跨频道矛盾及每个未解决项目。制作一页式 18 Dec Credit Committee Pre-Read & Action Matrix。每一行显示 Status Label、确切来源引用、风险敞口或比率、责任人、截止日期、下一步行动及委员会影响。将 SGD 25.0M 全额续贷与附条件的 SGD 18.0M 60 天过渡桥分开保留。不要将过渡桥表述为已批准或已就绪。
-```
-
-**后续提示**
-
-```text
-按照委员会决策依赖关系排序：契约、五个异常组、ER-01–06、ERP 控制闸门、抵押品容量及保留分期。精确核对 PCJ 与 ER 合计。建立名为“Release / Hold / Escalate”的最后一列，并包含 17 Dec 2026, 17:00 SGT 与 18 Dec 2026, 12:00 SGT 的 ER-01 冲突。将每个引用链接到确切邮件、Teams 帖子/回复或 SharePoint 项目。
-```
-
-**状态 / 安全性**
-
-- 结果是预读材料及行动矩阵，不是贷款批准。
-- `⇄ Conflicting` 必须同时列出冲突的时间戳或立场。
-- `… Unresolved` 必须包含责任人及截止日期；“TBD”不是责任人。
-- 最终结果应与以下答案关键对照复核。
-
-<details>
-<summary><strong>核对示例 — 阶段 6 Ground Truth</strong></summary>
-
-**委员会摘要**
-
-- **条件：**按 12 月 18 日的事实，SGD 25.0M 全额续贷尚未获批。
-- **首选受控立场：**考虑一笔 **60 天 SGD 18.0M 过渡桥**，在 ER-01 至 ER-06 关闭前保留 **SGD 7.0M** 暂不释放。
-- **抵押品：**调整后合格借款基数为 **SGD 17.8M**；过渡桥上限比该基数高 SGD 0.2M。
-- **前五大：**合计 **SGD 2,074,750**；不得净额抵消、取整或替换各个项目。
-
-| 委员会决策依赖项 | 状态 | Ground Truth | 下一步行动 |
-| --- | --- | --- | --- |
-| ICR | `⇄ Conflicting` / `✓ Confirmed` 指标 | 基线 3.2x → 调整后 2.4x；2.75x 软触发点 | Lidia Holloway + Pradeep Gupta 在锁定前核实 ER-01 并重新计算。 |
-| 流动比率（Current Ratio） | `⇄ Conflicting` / `✓ Confirmed` 指标 | 基线 1.31x → 调整后 1.19x；最低值 1.25x | Lidia Holloway 在委员会会议前核对营运资金。 |
-| DSO | `⇄ Conflicting` / `✓ Confirmed` 指标 | 58 → 63 天；最高值 60 天 | Lidia Holloway 核实应收款及逾期处理。 |
-| PCJ-2612-01 | `… Unresolved` | SGD 1,250,000；11 Dec 2026, 23:48；ER-01 Open | 获取冲回支持材料并核对截止时间冲突。 |
-| PCJ-2612-02 | `… Unresolved` | SGD 450,000；9 Dec 2026, 19:40；ER-02 Partial | Isaiah Langer 完成重新激活及 GRN 证据。 |
-| PCJ-2612-03A/B | `… Unresolved` | SGD 200,000；4 Dec 2026, 23:01/23:03；ER-05 Open，Unassigned | 指派责任人并获取发票及范围确认。 |
-| PCJ-2612-04 | `… Unresolved` | SGD 99,900；7 Dec 2026, 22:55；ER-03 Open | Lidia Holloway 获取董事会披露及利率基准。 |
-| PCJ-2612-05A-C | `… Unresolved` | SGD 74,850；10 Dec 2026, 21:10/21:12/21:14 | 控制责任人测试关联指令及双重批准流程。 |
-| ER-04 | `… Unresolved` / `Blocked` | SGD 6.4M 库存折扣；Unassigned；截止 18 Dec 2026, 09:00 SGT | 指派责任人并获取库龄及已签署的 MY/TH盘点表。 |
-| ERP / ER-06 | `… Unresolved` / `Partial` | 撤销延迟及 `FIN_POST_SG02`；Diego Siciliani；截止 17 Dec 2026, 12:00 SGT | 获取身份验证、过账及具名操作员证据；保留控制闸门。 |
-
-**ER 状态摘要**
-
-- ER-01：Open — Lidia Holloway — 跟踪清单为 18 Dec 2026, 12:00 SGT；邮件冲突时间为 17 Dec 2026, 17:00 SGT。
-- ER-02：Partial — Isaiah Langer — 17 Dec 2026, 15:00 SGT。
-- ER-03：Open — Lidia Holloway — 17 Dec 2026, 17:00 SGT。
-- ER-04：Blocked — Unassigned — 18 Dec 2026, 09:00 SGT。
-- ER-05：Open — Unassigned — 截止 TBD。
-- ER-06：Partial — Diego Siciliani — 17 Dec 2026, 12:00 SGT。
-
-**委员会成果**
-
-该页面应包含一项建议、附条件批准边界及对保留的 SGD 7.0M 分期的单独释放决策。不得声称过渡桥已就绪，也不得声称全额贷款已获批准。
-
-</details>
-
 ## 可选扩展 A — 实时 Teams Meeting Copilot 与 Intelligent Recap
+
 
 使用启用了 Live Transcription 的**另一场私人、已安排的 Teams 演示会议**。预检会议 Organizer 和所有 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。不得使用阶段 3 未发送的草稿、Teams 频道会议或临时通话。
 
@@ -485,4 +422,4 @@ Create an evidence-led recap with: decision, owner, due date, status, source cit
 
 **回退方案**
 
-当主动 Insights 不可用或未建立索引时，直接在事件上使用 **Copilot Chat prep** 作为**回退方案**。仅对该回退方案使用提示词 #25。Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
+当主动 Insights 不可用或未建立索引时，直接在事件上使用 **Copilot Chat prep** 作为**回退方案**。仅对该回退方案使用提示词 #23。Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。

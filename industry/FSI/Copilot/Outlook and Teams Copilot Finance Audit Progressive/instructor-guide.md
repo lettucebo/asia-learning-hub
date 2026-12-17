@@ -12,25 +12,24 @@
 - Confirm the four Outlook threads contain 18 emails and that the revenue-reversal thread displays the expected `Summary by Copilot` citations.
 - Run one prompt from the [Prompt pack](./prompt-pack.md) before the session and keep a successful Copilot result open as fallback.
 - Rehearse the ER-01 deadline conflict, the five exception groups and the full-renewal versus bridge wording.
-- Leave all send, post and meeting invite actions disabled in the main 60-minute path. Multi-attendee email replies and meeting invitations (Stages 2, 3A, 3B and 3C slot search) are Save draft / preview only — never send to shared demo accounts.
+- Leave all send, post and meeting invite actions disabled in the main 52-minute path. Multi-attendee email replies and meeting invitations (Stages 2, 3A, 3B and 3C slot search) are Save draft / preview only — never send to shared demo accounts.
 - Personal 0-attendee calendar blocks (3C Focus Time and 3D Auto-Reschedule test) are saved only on the Presenter's own primary calendar, with no invites sent; delete test blocks after class if desired.
 - Calendar Instructions (3D) stop at the Copilot confirmation card — never click Approve — and Settings is read-only. Confirm tenant rollout availability before class.
 - For Optional A and Optional C, preflight that both the private scheduled Teams demo meeting and the already-scheduled upcoming meeting use only authorized, non-shared demo identities for organizer and attendees; never reuse a meeting that includes shared demo accounts.
 - For Optional C, verify Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings and have an already scheduled, preflighted upcoming 1:1 or content-rich demo meeting available.
 
-## Suggested 60-minute run of show
+## Suggested 52-minute run of show
 
 | Time | Duration | Phase | Focus |
 | --- | --- | --- | --- |
-| 0–5 min | 5 min | Preparation | Welcome, Meridian pre-close story, Outlook/Teams/SharePoint access check and 7-part prompt formula. |
-| 5–13 min | 8 min | Stage 1 | Revenue-reversal Summary by Copilot, 18-email triage and Top 5/ER-01 ground truth. |
-| 13–22 min | 9 min | Stage 2 | `/`-referenced executive briefing draft and Coaching by Copilot for a blunt draft. |
-| 22–32 min | 10 min | Stage 3 | 3A meeting draft plus selected 3B–3D calendar agenda, Focus Time, slot and automation highlights. |
-| 32–42 min | 10 min | Stage 4 | Selected Catch-Up discussions in `Audit-and-Exceptions` and `Collateral-and-IT-Controls`; citation audit. |
-| 42–49 min | 7 min | Stage 5 | Rewrite and adjust messy notes in `General`; retain the unsent baseline. |
-| 49–60 min | 11 min | Stage 6 | Teams M365 cross-app synthesis, 18 Dec Pre-Read & Action Matrix and final review. |
+| 0–6 min | 6 min | Preparation | Welcome, Meridian pre-close story, Outlook/Teams/SharePoint access check and 7-part prompt formula. |
+| 6–14 min | 8 min | Stage 1 | Revenue-reversal Summary by Copilot, 18-email triage and Top 5/ER-01 ground truth. |
+| 14–24 min | 10 min | Stage 2 | `/`-referenced executive briefing draft and Coaching by Copilot for a blunt draft. |
+| 24–34 min | 10 min | Stage 3 | 3A meeting draft plus selected 3B–3D calendar agenda, Focus Time, slot and automation highlights. |
+| 34–44 min | 10 min | Stage 4 | Selected Catch-Up discussions in `Audit-and-Exceptions` and `Collateral-and-IT-Controls`; citation audit. |
+| 44–52 min | 8 min | Stage 5 | Rewrite and adjust messy notes in `General`; retain the unsent baseline. |
 
-Optional A, B and C are spare-time/take-home extensions outside the 60-minute core path. Do not let them overrun the core path.
+Optional A, B and C are spare-time/take-home extensions outside the 52-minute core path. Do not let them overrun the core path.
 
 ## The Meridian pre-close story — 1-minute script
 
@@ -83,21 +82,15 @@ Optional A, B and C are spare-time/take-home extensions outside the 60-minute co
 
 ### Stage 4 — Teams Channel Catch-Up & Citation Audit
 
-- **Say:** Open the reconciliation discussion in `Audit-and-Exceptions` posted 12 Dec 2026 at 11:00 SGT and the collateral/access chronology in `Collateral-and-IT-Controls` posted 13 Dec 2026 at 09:30 SGT. Catch up on those replies, not the entire Team.
+- **Say:** Open `Audit-and-Exceptions` Post 4 by Lee Gu (`"please reconcile all five exception groups..."`, `12 Dec 2026, 11:00 SGT`) and `Collateral-and-IT-Controls` Post 4 by Diego Siciliani (`FIN_POST_SG02` ERP access chronology, `13 Dec 2026, 09:30 SGT`; collateral calculation is in Post 3 by Alex Wilber). Catch up on those replies, not the entire Team.
 - **Ask:** “What is confirmed, what is still an unverified oral claim, and what has no owner?”
-- **Watch for:** V0006 OldTech (`PCJ-2612-02`, SGD 450,000, ER-02 Partial) has a reactivation request and verbal assurance but no complete GRN/procurement chain; no exposure reduction is authorized from verbal assurance. V0007 Harbour Legal (`PCJ-2612-03A/B`, SGD 200,000, ER-05 Open & Unassigned, due TBD) lacks two formal invoice IDs, service-period mapping, engagement scope and approval records; do not close it. V0001 Pacific Freight (`PCJ-2612-05A-C`, SGD 74,850) requires PO/receipt and threshold-evasion testing without inferred motive. Confirm shared `FIN_POST_SG02` use in the 4 Dec, 7 Dec and 11 Dec night batches, but keep named operator and remediation boundary unresolved. ER-04 and ER-05 have no owner.
+- **Watch for:** V0006 OldTech (`PCJ-2612-02`, SGD 450,000, ER-02 Partial) has a reactivation request and verbal assurance but no complete GRN/procurement chain; no exposure reduction is authorized from verbal assurance. V0007 Harbour Legal (`PCJ-2612-03A/B`, SGD 200,000, ER-05 Open & Unassigned, due TBD) lacks two formal invoice IDs, service-period mapping, engagement scope and approval records; do not close it. V0001 Pacific Freight (`PCJ-2612-05A-C`, SGD 74,850) requires PO/receipt and threshold-evasion testing without inferred motive. Confirm shared `FIN_POST_SG02` use in the 4 Dec, 7 Dec and 11 Dec night batches, but keep named operator and remediation boundary unresolved. ER-04 and ER-05 have no owner. Remind learners that Teams converts timestamps to local time zone and may show only weekday + time for recent posts (hover for full date), while Outlook shows the seeding time — guide by author/opening line (Teams) and exact subject (Outlook).
 
 ### Stage 5 — Teams Compose Rewrite & Escalation Post
 
 - **Say:** Paste the messy notes only into the `General` channel compose box. Use Copilot Rewrite and Adjust → Concise/Professional, but do not replace the baseline by posting.
 - **Ask:** “Which rewrite keeps every amount and status label but avoids turning a Partial or Blocked evidence gate into readiness?”
 - **Watch for:** The rewrite must include exact ER owners/due dates and the conditional SGD 18.0M bridge. It must not use a readiness promise or a full-renewal announcement.
-
-### Stage 6 — Cross-App Synthesis & Final Review
-
-- **Say:** Use Teams M365 Copilot chat across four Outlook threads, three Teams channels and the SharePoint documents, workbooks and Lists. Produce one 18 Dec Pre-Read & Action Matrix.
-- **Ask:** “Which contradiction changes a committee decision, and which missing owner prevents a gate from closing?”
-- **Watch for:** Preserve the SGD 25.0M versus SGD 18.0M distinction, the SGD 17.8M base and SGD 0.2M gap, exact PCJ totals and both ER-01 timestamps. Require owner, due date and next action on every unresolved row.
 
 ### Optional A — Live Teams Meeting Copilot & Recap
 
@@ -112,7 +105,7 @@ Optional A, B and C are spare-time/take-home extensions outside the 60-minute co
 - **Prerequisites:** Use an already scheduled, preflighted upcoming 1:1 or content-rich demo meeting that the Presenter can access. Preflight the organizer and attendees as authorized, non-shared demo identities only; never reuse a meeting that includes shared demo accounts. Never send invitations to shared demo accounts; unsent drafts do not trigger Insights. Verify Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings before class.
 - **Say:** Open the scheduled meeting event in New Outlook or Outlook on the web and inspect the top **Prepare for this meeting** Insights card.
 - **Watch for:** Cover Overview, Tasks, Actions, Recap, Topics and related emails/docs. **Show more** expands the rest of the card; a **suggested prompt** continues preparing with Copilot in chat.
-- **Fallback:** If proactive Insights are unavailable or unindexed, direct Copilot Chat prep from the event (Prompt #25) is a fallback. Clearly state that the Chat fallback is not evidence that the proactive Calendar Insights card works.
+- **Fallback:** If proactive Insights are unavailable or unindexed, direct Copilot Chat prep from the event (Prompt #23) is a fallback. Clearly state that the Chat fallback is not evidence that the proactive Calendar Insights card works.
 
 ## Existing Tenant Note
 

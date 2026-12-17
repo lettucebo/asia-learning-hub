@@ -6,9 +6,9 @@
 
 | Lab detail | Value |
 | --- | --- |
-| Duration | **60 minutes** for the main path |
+| Duration | **52 minutes** for the main path |
 | Main applications | New Outlook or Outlook on the web; Microsoft Teams; SharePoint in the same M365 tenant |
-| Audience | MTTs facilitating a cross-app credit, finance and audit demo |
+| Audience | MTTs facilitating an Outlook & Teams credit, finance and audit demo |
 | Training licence | Fictional demo data; training use only |
 
 > [!WARNING]
@@ -16,7 +16,7 @@
 
 ## Preparation
 
-**5 min · Workspace, Copilot access & 7-part prompt formula**
+**6 min · Workspace, Copilot access & 7-part prompt formula**
 
 1. Confirm the presenter and learners have M365 Copilot access in **New Outlook or Outlook on the web** and **Microsoft Teams**.
 2. Open the provided Meridian Credit & Audit Workspace. Verify the SharePoint files, `Evidence Request Tracker`, `Credit Committee Decision Log` and the three data workbooks are accessible.
@@ -82,7 +82,7 @@ Across all recent Meridian Retail Pre-Close Review emails covering revenue rever
 
 ## Stage 2 — Outlook Draft & Coaching by Copilot
 
-**9 min · 18 Dec Credit Committee Alignment email thread**
+**10 min · 18 Dec Credit Committee Alignment email thread**
 
 ### A. Draft with Copilot using the SharePoint briefing
 
@@ -238,27 +238,30 @@ Deleting a rule later does not undo actions already triggered. Confirm tenant ro
 
 Open each channel and select a specific multi-reply discussion. Do not ask Copilot to give a one-click summary of the entire Team or Workspace.
 
+> [!NOTE]
+> Teams converts timestamps to your local time zone and may show only weekday and time (such as `Saturday 11:00 AM`) for posts within about a week — hover over the timestamp for the full date. Dates inside message text (such as `11 Dec 2026 at 23:48`) are journal posting dates; locate each thread by author, opening line, and post position (Post 4 / latest).
+
 ### A. `Audit-and-Exceptions`
 
-Open the reconciliation discussion in `Audit-and-Exceptions` posted 12 Dec 2026 at 11:00 SGT and review its replies:
+Open Post 4 (latest) in `Audit-and-Exceptions` by **Lee Gu (Credit Lead)**, opening with `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`, posted at `12 Dec 2026, 11:00 SGT`, and review the replies:
 
-- Financial Controller at 11:45 SGT.
-- Operations Risk Lead at 12:25 SGT.
-- Data Analytics Lead at 13:05 SGT.
+- `Lidia Holloway` (Financial Controller) — 11:45 SGT.
+- `Adele Vance` (Operations Risk Lead) — 12:25 SGT.
+- `Grady Archie` (Data Analytics Lead) — 13:05 SGT.
 
 ```text
-Catch me up on this 12 Dec 2026 Audit-and-Exceptions discussion. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
+Catch me up on this Audit-and-Exceptions reconciliation discussion started by Lee Gu on the five exception groups. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-Open the collateral and ERP chronology discussion in `Collateral-and-IT-Controls` posted 13 Dec 2026 at 09:30 SGT and review its replies:
+Open Post 4 (latest) in `Collateral-and-IT-Controls` by **Diego Siciliani (IT Controls Lead)**, opening with `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`, posted at `13 Dec 2026, 09:30 SGT`; note that the collateral haircut calculation is in Post 3 by `Alex Wilber`. Review the replies:
 
-- Security Audit Lead at 10:15 SGT.
-- Credit Chair at 10:55 SGT.
+- `Joni Sherman` (Security Audit Lead) — 10:15 SGT.
+- `Patti Fernandez` (Credit Chair) — 10:55 SGT.
 
 ```text
-Catch me up on this 13 Dec 2026 Collateral-and-IT-Controls discussion. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and the ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
+Catch me up on this Collateral-and-IT-Controls FIN_POST_SG02 ERP access chronology discussion started by Diego Siciliani. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and the ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
 ```
 
 **Follow-up — citation audit**
@@ -283,13 +286,13 @@ Use Confirmed, Inferred, Assumed, Conflicting or Unresolved. Cite every row.
 
 **Confirmed in the provided discussions**
 
-- The 12 Dec 2026 reconciliation discussion in `Audit-and-Exceptions` reconciles `PCJ-2612-01` to `PCJ-2612-05C` at exactly **SGD 2,074,750**.
+- The 12 Dec 2026 reconciliation discussion in `Audit-and-Exceptions` by Lee Gu reconciles `PCJ-2612-01` to `PCJ-2612-05C` at exactly **SGD 2,074,750**.
 - `PCJ-2612-01` posted 11 Dec 2026 at 23:48 for **SGD 1,250,000**.
 - `PCJ-2612-02` is the SGD 450,000 OldTech dormant-vendor item; ER-02 is **Partial**.
 - `PCJ-2612-03A/B` are the SGD 200,000 Harbour Legal pair; ER-05 is **Open, Unassigned, due TBD**.
 - `PCJ-2612-04` is the SGD 99,900 related-party/self-approved item; ER-03 is **Open**.
 - `PCJ-2612-05A-C` are three SGD 24,950 payments totaling **SGD 74,850**.
-- The 13 Dec 2026 collateral and ERP chronology in `Collateral-and-IT-Controls` traces `FIN_POST_SG02` across 4, 7 and 11 December. ER-06 is **Partial** and asks for the six-week revocation trail and shared-profile logs.
+- The 13 Dec 2026 `FIN_POST_SG02` ERP access chronology in `Collateral-and-IT-Controls` (by Diego Siciliani) traces `FIN_POST_SG02` across 4, 7 and 11 December. ER-06 is **Partial** and asks for the six-week revocation trail and shared-profile logs.
 
 **Needs classification, not automatic confirmation**
 
@@ -307,7 +310,7 @@ Use Confirmed, Inferred, Assumed, Conflicting or Unresolved. Cite every row.
 
 ## Stage 5 — Teams Compose Rewrite & Escalation Post
 
-**7 min · `General` channel**
+**8 min · `General` channel**
 
 Paste this deliberately messy set of notes into the Teams compose box:
 
@@ -352,73 +355,6 @@ A concise professional rewrite should include:
 | ER-05 | `… Unresolved` / `Open`; Unassigned; due TBD. |
 | ER-06 | `… Unresolved` / `Partial`; Diego Siciliani; 17 Dec 2026, 12:00 SGT. |
 | Facility | `✓ Confirmed` baseline: full SGD 25.0M not cleared; conditional SGD 18.0M 60-day bridge recommended; SGD 7.0M held. |
-
-</details>
-
-## Stage 6 — Cross-App Synthesis & Final Review
-
-**11 min · Teams Copilot in M365 cross-app chat**
-
-In Teams, open **Copilot** for M365 and ask one cross-app synthesis prompt. It must cover:
-
-- Four Outlook threads: the revenue-reversal review, vendor/disbursement exceptions, collateral and ERP access, and the 18 Dec committee alignment.
-- Three Teams channels: `General`, `Audit-and-Exceptions`, `Collateral-and-IT-Controls`.
-- SharePoint: `Meridian_PreClose_Executive_Briefing.docx`, `Meridian_IT_Access_and_Collateral_Review_Notes.docx`, `Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`, `Evidence Request Tracker` and `Credit Committee Decision Log`.
-
-**Main prompt**
-
-```text
-Act as a credit committee secretary. Across four Outlook threads, three Teams channels and the listed SharePoint briefing, workbooks and Lists, identify every cross-channel contradiction and every unresolved item. Produce a one-page 18 Dec Credit Committee Pre-Read & Action Matrix. For each row show Status Label, exact source citation, exposure or ratio, owner, due date, next action and committee impact. Keep the full SGD 25.0M renewal separate from a conditional SGD 18.0M 60-day bridge. Do not present the bridge as approved or ready.
-```
-
-**Follow-up**
-
-```text
-Order the page by committee decision dependency: covenant, five exception groups, ER-01–06, ERP control gate, collateral capacity and held tranche. Reconcile the PCJ and ER totals exactly. Make a final column for “Release / Hold / Escalate” and include the 17 Dec 2026, 17:00 SGT versus 18 Dec 2026, 12:00 SGT ER-01 conflict. Link each citation back to an exact email, Teams post/reply or SharePoint item.
-```
-
-**Status / safety**
-
-- The result is a pre-read and action matrix, not a facility approval.
-- `⇄ Conflicting` must include both conflicting timestamps or positions.
-- `… Unresolved` must include owner and due date; “TBD” is not an owner.
-- The final output should be reviewed against the answer key below.
-
-<details>
-<summary><strong>Check example — Stage 6 ground truth</strong></summary>
-
-**Committee headline**
-
-- **Condition:** no full SGD 25.0M renewal clearance on the 18 December facts.
-- **Preferred controlled posture:** consider a **60-day SGD 18.0M bridge** with **SGD 7.0M held** pending ER-01 through ER-06 closure.
-- **Collateral:** adjusted eligible borrowing base is **SGD 17.8M**; the bridge cap is SGD 0.2M above it.
-- **Top 5:** aggregate **SGD 2,074,750**; do not net, round or substitute the individual groups.
-
-| Committee dependency | Status | Ground truth | Next action |
-| --- | --- | --- | --- |
-| ICR | `⇄ Conflicting` / `✓ Confirmed` metrics | 3.2x baseline → 2.4x adjusted; 2.75x soft trigger | Lidia Holloway + Pradeep Gupta validate ER-01 and recalculate before lock. |
-| Current Ratio | `⇄ Conflicting` / `✓ Confirmed` metrics | 1.31x baseline → 1.19x adjusted; 1.25x minimum | Lidia Holloway reconcile working capital before the committee. |
-| DSO | `⇄ Conflicting` / `✓ Confirmed` metrics | 58 → 63 days; 60-day maximum | Lidia Holloway validate receivables and overdue treatment. |
-| PCJ-2612-01 | `… Unresolved` | SGD 1,250,000; 11 Dec 2026, 23:48; ER-01 Open | Obtain reversal support and reconcile the deadline conflict. |
-| PCJ-2612-02 | `… Unresolved` | SGD 450,000; 9 Dec 2026, 19:40; ER-02 Partial | Isaiah Langer complete reactivation and GRN evidence. |
-| PCJ-2612-03A/B | `… Unresolved` | SGD 200,000; 4 Dec 2026, 23:01/23:03; ER-05 Open, Unassigned | Assign owner and obtain invoices plus scope confirmation. |
-| PCJ-2612-04 | `… Unresolved` | SGD 99,900; 7 Dec 2026, 22:55; ER-03 Open | Lidia Holloway obtain board disclosure and rate benchmark. |
-| PCJ-2612-05A-C | `… Unresolved` | SGD 74,850; 10 Dec 2026, 21:10/21:12/21:14 | Control owner test linked instructions and dual-approval route. |
-| ER-04 | `… Unresolved` / `Blocked` | SGD 6.4M inventory haircuts; Unassigned; due 18 Dec 2026, 09:00 SGT | Assign owner and obtain ageing plus signed MY/TH count sheets. |
-| ERP / ER-06 | `… Unresolved` / `Partial` | delayed revocation and `FIN_POST_SG02`; Diego Siciliani; due 17 Dec 2026, 12:00 SGT | Obtain authentication, posting and named-operator evidence; preserve the control gate. |
-
-**ER status summary**
-
-- ER-01: Open — Lidia Holloway — 18 Dec 2026, 12:00 SGT in the tracker; email conflict at 17 Dec 2026, 17:00 SGT.
-- ER-02: Partial — Isaiah Langer — 17 Dec 2026, 15:00 SGT.
-- ER-03: Open — Lidia Holloway — 17 Dec 2026, 17:00 SGT.
-- ER-04: Blocked — Unassigned — 18 Dec 2026, 09:00 SGT.
-- ER-05: Open — Unassigned — due TBD.
-- ER-06: Partial — Diego Siciliani — 17 Dec 2026, 12:00 SGT.
-
-**Committee output**
-
-The page should include a recommendation, a conditional approval boundary and a separate release decision for the held SGD 7.0M tranche. It should not say that the bridge is ready or that the full facility is approved.
 
 </details>
 
@@ -482,4 +418,4 @@ After the meeting ends and recap artifacts are ready:
 
 **Fallback**
 
-Direct **Copilot Chat prep** on the event is a **fallback** when proactive Insights are unavailable or unindexed. Use Prompt #25 only for this fallback. The Chat fallback is not evidence that the proactive Calendar Insights card works.
+Direct **Copilot Chat prep** on the event is a **fallback** when proactive Insights are unavailable or unindexed. Use Prompt #23 only for this fallback. The Chat fallback is not evidence that the proactive Calendar Insights card works.

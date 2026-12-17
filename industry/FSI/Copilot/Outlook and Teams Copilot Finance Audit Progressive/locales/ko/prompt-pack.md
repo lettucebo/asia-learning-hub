@@ -160,11 +160,11 @@ confirmation card에서 멈추고 규칙을 승인하지 마세요. 나중에 �
 
 - **위치:** Microsoft Teams
 - **출처 / 채널:** `Audit-and-Exceptions`
-- **출처 / 스레드:** 2026년 12월 12일 11:00 SGT에 게시된 조정 대화로, 답글은 11:45, 12:25 및 13:05에 게시됨
+- **출처 / 스레드:** 4번째 게시물(최신), Lee Gu가 작성. 시작 문구는 `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`, 2026년 12월 12일 11:00 SGT(Teams는 약 7일 이내 게시물을 로컬 시간대/요일로 표시). 답글: `Lidia Holloway`(11:45), `Adele Vance`(12:25), `Grady Archie`(13:05 SGT).
 - **상태:** **Catch-Up 읽기만 수행 — Teams 게시물 없음.**
 
 ```text
-이 2026년 12월 12일 Audit-and-Exceptions 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종료 상태를 추론하지 마세요.
+Lee Gu가 시작한 다섯 개 예외 그룹에 관한 이 Audit-and-Exceptions 조정 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종결을 추론하지 마세요.
 ```
 
 ## 15. Stage 4 — Audit citation check
@@ -182,11 +182,11 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 
 - **위치:** Microsoft Teams
 - **출처 / 채널:** `Collateral-and-IT-Controls`
-- **출처 / 스레드:** 2026년 12월 13일 09:30 SGT에 게시된 담보 및 ERP 연표로, 답글은 10:15 및 10:55에 게시됨
+- **출처 / 스레드:** 4번째 게시물(최신), Diego Siciliani가 작성. `FIN_POST_SG02` ERP 접근 타임라인의 시작 문구는 `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`, 2026년 12월 13일 09:30 SGT. 담보 계산은 3번째 게시물의 Alex Wilber에 있습니다. 답글: `Joni Sherman`(10:15), `Patti Fernandez`(10:55 SGT).
 - **상태:** **Catch-Up 읽기만 수행 — Teams 게시물 없음.**
 
 ```text
-이 2026년 12월 13일 Collateral-and-IT-Controls 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
+Diego Siciliani가 시작한 이 Collateral-and-IT-Controls FIN_POST_SG02 ERP 접근 타임라인 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
 ```
 
 ## 17. Stage 4 — Verified facts versus unverified speech
@@ -226,29 +226,7 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 재작성안을 Concise로 조정한 다음 Professional로 조정하세요. 신용, 재무 및 감사 대상자를 위한 개괄 위원회 요약을 작성하세요. 정확한 ER 담당자, 마감일 및 상태 레이블을 유지하고 SGD 25.0M 갱신과 조건부 SGD 18.0M 60일 브리지 및 보유 SGD 7.0M tranche를 구분하세요.
 ```
 
-## 20. Stage 6 — M365 Copilot cross-app synthesis
-
-- **위치:** Teams — M365 Copilot 간앱 채팅
-- **출처 / Outlook:** 매출 취소 검토, 공급업체/지급 예외, 담보 및 ERP 접근, 2026년 12월 18일 위원회 조율의 네 스레드 그룹
-- **출처 / Teams:** `General`, `Audit-and-Exceptions`, `Collateral-and-IT-Controls`
-- **출처 / SharePoint:** 임원 브리핑, IT/담보 메모, 약정 통합 문서, 예외 통합 문서, 담보 통합 문서, Evidence Request Tracker, Credit Committee Decision Log
-- **상태:** **채팅 결과만 수행 — 미팅, 이메일 또는 게시 조치 없음.**
-
-```text
-신용위원회 서기로서 행동하세요. 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 나열된 SharePoint 브리핑, 통합 문서와 목록 전체에서 모든 간채널 모순과 미해결 항목을 식별하세요. 1페이지 분량의 18 Dec Credit Committee Pre-Read & Action Matrix를 작성하세요. 각 행에 상태 레이블, 정확한 출처 인용, 노출액 또는 비율, 담당자, 마감일, 다음 조치 및 위원회 영향을 표시하세요. 전면 SGD 25.0M 갱신과 조건부 SGD 18.0M 60일 브리지를 구분하세요. 브리지가 승인되거나 준비되었다고 표현하지 마세요.
-```
-
-## 21. Stage 6 — Pre-Read follow-up
-
-- **위치:** Teams — M365 Copilot 간앱 채팅
-- **출처 / 전체:** 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 SharePoint 증빙
-- **상태:** **출력 검토만 수행 — 발송/게시/예약 조치 없음.**
-
-```text
-위원회 의사결정 종속성 순서대로 페이지를 구성하세요. 약정, 다섯 개 예외 그룹, ER-01~06, ERP 통제 게이트, 담보 한도 및 보유 tranche 순입니다. PCJ와 ER 합계를 정확히 조정하세요. 마지막 열을 “Release / Hold / Escalate”로 만들고 17 Dec 2026, 17:00 SGT 대 18 Dec 2026, 12:00 SGT의 ER-01 충돌을 포함하세요. 각 인용을 정확한 이메일, Teams 게시물/답글 또는 SharePoint 항목으로 연결하세요.
-```
-
-## 22. Optional A — Meeting Copilot during the meeting
+## 20. Optional A — Meeting Copilot during the meeting
 
 - **위치:** Meeting Copilot이 활성화된 라이브 Teams 미팅
 - **출처 / 미팅:** 캘린더, 트랜스크립트 및 미팅 채팅
@@ -258,7 +236,7 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 지금까지 논의된 결정, 미해결 증빙 게이트, 담당자 및 마감일을 나열하세요. 확인된 사실과 검증되지 않은 발언을 구분하고 ER-04와 ER-05를 Unassigned로 표시하세요. 미팅 증빙과 SharePoint ER 트래커를 인용하세요.
 ```
 
-## 23. Optional A — Meeting follow-up
+## 21. Optional A — Meeting follow-up
 
 - **위치:** 라이브 Teams 미팅
 - **출처 / 미팅:** 미팅 채팅 및 지원 SharePoint 출처
@@ -268,11 +246,13 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 위원회 경계를 요약하세요. SGD 25.0M은 승인되지 않았고 조건부 브리지는 60일간 SGD 18.0M이며 SGD 7.0M은 계속 보유합니다. SGD 17.8M 조정 차입 기반 대비 SGD 0.2M 차이를 확인하고 다음 조치를 나열하세요.
 ```
 
-## 24. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
+## 22. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
 
 - **위치:** Post-meeting Teams Intelligent Recap, 이후 Outlook Calendar의 같은 과거 이벤트
 - **출처 / 미팅:** 참석자, 트랜스크립트, 미팅 채팅 및 연결된 SharePoint 증빙
-- **사전 점검:** Live Transcription을 사용하는 별도의 비공개 예약 Teams 데모 미팅을 사용하고 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검합니다. 공유 데모 계정이 포함된 미팅은 사용하지 않습니다. Teams AI 요약/Recap 임계값을 충족하려면 미팅을 최소 5분 이상 진행하고, 녹화 또는 공유 파일 링크를 표시할 경우 수업 전에 Recording(녹화)을 활성화하고 공유 파일을 Presenter가 액세스할 수 있는지 확인합니다.
+- **사전 점검:** Live Transcription을 사용하는 별도의 비공개 예약 Teams 데모 미팅을 사용하고 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검합니다. 공유 데모 계정이 포함된 미팅은 사용하지 않습니다. Teams AI 요약/Recap 임계값을 충족하려면 미팅을 최소 5분 이상 진행합니다.
+- **녹화 사전 점검:** 녹화 링크를 표시할 경우 해당 미팅에서 녹화를 시작하거나 자동 녹화를 활성화하고, 결과 녹화가 Presenter로 열리고 재생되는지 확인합니다. 그렇지 않으면 데모에서 녹화를 생략합니다.
+- **공유 파일 사전 점검:** 공유 파일 링크를 표시할 경우 해당 공유 파일이 Presenter가 별도로 액세스할 수 있는지 확인합니다.
 - **상태:** **Post-meeting recap review only — no meeting or facility approval.**
 - **Outlook check:** New Outlook 또는 Outlook on the web에서 같은 과거 이벤트를 열고 Meeting Recap에서 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 확인합니다. 공식 제외 대상은 non-Teams meetings, ad-hoc calls, Teams channel meetings 및 M365 Group calendars입니다.
 
@@ -280,7 +260,7 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 다음 항목을 포함한 증빙 중심 요약을 작성하세요. 결정, 담당자, 마감일, 상태, 출처 인용 및 위원회 영향. 조건부 브리지 또는 미해결 ER 게이트를 승인으로 바꾸지 마세요. 전면 갱신과 브리지의 차이를 유지하세요.
 ```
 
-## 25. Optional C — Prepare for your meeting Copilot Chat fallback
+## 23. Optional C — Prepare for your meeting Copilot Chat fallback
 
 - **Where:** 이미 예약된 미팅 이벤트에서 New Outlook 또는 Outlook on the web의 Copilot Chat을 직접 엽니다.
 - **Prerequisites:** Presenter가 액세스할 수 있는 사전 점검된 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅을 사용합니다. 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 공유 데모 계정에는 초대를 보내지 않으며 미발송 초안은 Insights를 트리거하지 않습니다. 수업 전에 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings를 확인합니다.

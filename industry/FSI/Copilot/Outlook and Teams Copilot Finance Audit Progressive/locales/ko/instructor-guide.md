@@ -12,25 +12,24 @@
 - 네 개의 Outlook 스레드에 18개 이메일이 있고 매출 취소 스레드에 예상된 `Summary by Copilot` 인용이 표시되는지 확인합니다.
 - 세션 전에 [프롬프트 팩](./prompt-pack.md)에서 프롬프트 하나를 실행하고 성공한 Copilot 결과를 예비 화면으로 열어 둡니다.
 - ER-01 마감일 충돌, 다섯 개 예외 그룹 및 전면 갱신 대 브리지 문구를 리허설합니다.
-- 핵심 60분 경로에서는 모든 Send, Post 및 meeting invite 작업을 비활성화된 상태로 둡니다. 다중 참석자 이메일 회신과 미팅 초대(Stage 2, 3A, 3B 및 3C 슬롯 검색)는 공유 데모 계정에 초안 저장 / 미리보기만 사용하고 절대 발송하지 않습니다.
+- 핵심 52분 경로에서는 모든 Send, Post 및 meeting invite 작업을 비활성화된 상태로 둡니다. 다중 참석자 이메일 회신과 미팅 초대(Stage 2, 3A, 3B 및 3C 슬롯 검색)는 공유 데모 계정에 초안 저장 / 미리보기만 사용하고 절대 발송하지 않습니다.
 - 개인 0-attendee 캘린더 블록(3C Focus Time 및 3D Auto-Reschedule 테스트)은 발표자 본인의 주 캘린더에만 저장합니다. 초대를 보내지 않으며 수업 후 원하면 테스트 블록을 삭제합니다.
 - Calendar Instructions(3D)는 Copilot confirmation card에서 멈추고 **Approve를 절대 클릭하지 않습니다**. Settings는 읽기 전용으로 확인합니다. 수업 전에 테넌트 롤아웃 가용성을 확인합니다.
 - Optional A와 Optional C 모두 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다.
 - Optional C에서는 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**를 확인하고 Presenter가 액세스할 수 있는 이미 예약된 사전 점검 완료 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅을 준비합니다.
 
-## 권장 60분 진행표
+## 권장 52분 진행표
 
 | 시각 | 소요 시간 | 단계 | 초점 |
 | --- | --- | --- | --- |
-| 0–5분 | 5분 | 준비 | 환영 인사, Meridian 마감 전 스토리, Outlook/Teams/SharePoint 접근 확인 및 7개 요소 프롬프트 공식. |
-| 5–13분 | 8분 | Stage 1 | 매출 취소 Summary by Copilot, 18개 이메일 분류 및 상위 5개/ER-01 기준 데이터. |
-| 13–22분 | 9분 | Stage 2 | `/`로 참조한 임원 브리핑 초안과 직설적인 초안에 대한 Coaching by Copilot. |
-| 22–32분 | 10분 | Stage 3 | 3A 미팅 초안과 선택한 3B–3D 캘린더 의제, Focus Time, 슬롯 및 자동화 하이라이트. |
-| 32–42분 | 10분 | Stage 4 | `Audit-and-Exceptions` 및 `Collateral-and-IT-Controls`의 선별된 Catch-Up 대화와 인용 감사. |
-| 42–49분 | 7분 | Stage 5 | `General`에서 지저분한 메모 재작성 및 조정; 미발송 기준 상태 유지. |
-| 49–60분 | 11분 | Stage 6 | Teams M365 간앱 종합, 2026년 12월 18일 사전검토 자료 및 조치 매트릭스와 최종 검토. |
+| 0–6분 | 6분 | 준비 | 환영 인사, Meridian 마감 전 스토리, Outlook/Teams/SharePoint 접근 확인 및 7개 요소 프롬프트 공식. |
+| 6–14분 | 8분 | Stage 1 | 매출 취소 Summary by Copilot, 18개 이메일 분류 및 상위 5개/ER-01 기준 데이터. |
+| 14–24분 | 10분 | Stage 2 | `/`로 참조한 임원 브리핑 초안과 직설적인 초안에 대한 Coaching by Copilot. |
+| 24–34분 | 10분 | Stage 3 | 3A 미팅 초안과 선택한 3B–3D 캘린더 의제, Focus Time, 슬롯 및 자동화 하이라이트. |
+| 34–44분 | 10분 | Stage 4 | `Audit-and-Exceptions` 및 `Collateral-and-IT-Controls`의 선별된 Catch-Up 대화와 인용 감사. |
+| 44–52분 | 8분 | Stage 5 | `General`에서 지저분한 메모 재작성 및 조정; 미발송 기준 상태 유지. |
 
-Optional A, B 및 C는 60분 핵심 경로 밖의 여유 시간/과제형 확장입니다. 핵심 경로를 초과하게 하지 마세요.
+Optional A, B 및 C는 52분 핵심 경로 밖의 여유 시간/과제형 확장입니다. 핵심 경로를 초과하게 하지 마세요.
 
 ## Meridian 마감 전 스토리 — 1분 스크립트
 
@@ -83,21 +82,15 @@ Optional A, B 및 C는 60분 핵심 경로 밖의 여유 시간/과제형 확장
 
 ### Stage 4 — Teams 채널 Catch-Up 및 인용 감사
 
-- **말하기:** 2026년 12월 12일 11:00 SGT에 게시된 `Audit-and-Exceptions`의 조정 대화와 2026년 12월 13일 09:30 SGT에 게시된 `Collateral-and-IT-Controls`의 담보/접근 연표를 엽니다. 전체 Team이 아니라 해당 답글을 요약합니다.
+- **말하기:** `Audit-and-Exceptions` 4번째 게시물(최신) Lee Gu(`"please reconcile all five exception groups..."`, `12 Dec 2026, 11:00 SGT`)와 `Collateral-and-IT-Controls` 4번째 게시물(최신) Diego Siciliani(`FIN_POST_SG02` ERP 접근 타임라인, `13 Dec 2026, 09:30 SGT`; 담보 계산은 Alex Wilber가 작성한 3번째 게시물)를 엽니다. 전체 Team이 아니라 해당 답글을 요약합니다.
 - **질문:** “무엇이 확인되었고, 무엇이 검증되지 않은 구두 주장이며, 무엇에 담당자가 없습니까?”
-- **유의 사항:** V0006 OldTech(`PCJ-2612-02`, SGD 450,000, ER-02 Partial)는 재활성화 신청과 구두 보증만 있고 완전한 GRN/조달 체인이 없으므로 구두 보증을 근거로 노출액을 줄이지 않습니다. V0007 Harbour Legal(`PCJ-2612-03A/B`, SGD 200,000, ER-05 Open & Unassigned, Due TBD)은 공식 인보이스 식별자 두 개, 서비스 기간 대응, 위임 범위 및 승인 기록이 없으므로 종결하지 않습니다. V0001 Pacific Freight(`PCJ-2612-05A-C`, SGD 74,850)는 PO/검수 증빙과 이중 서명 한도 회피 여부를 확인해야 하지만 데이터만으로 동기를 추론하지 않습니다. 공유 계정 `FIN_POST_SG02`는 12월 4, 7, 11일 야간 배치에서 사용된 것으로 확인되지만 명명된 운영자 귀속과 보정 범위는 미해결입니다. ER-04와 ER-05에는 담당자가 없습니다.
+- **유의 사항:** V0006 OldTech(`PCJ-2612-02`, SGD 450,000, ER-02 Partial)는 재활성화 신청과 구두 보증만 있고 완전한 GRN/조달 체인이 없으므로 구두 보증을 근거로 노출액을 줄이지 않습니다. V0007 Harbour Legal(`PCJ-2612-03A/B`, SGD 200,000, ER-05 Open & Unassigned, Due TBD)은 공식 인보이스 식별자 두 개, 서비스 기간 대응, 위임 범위 및 승인 기록이 없으므로 종결하지 않습니다. V0001 Pacific Freight(`PCJ-2612-05A-C`, SGD 74,850)는 PO/검수 증빙과 한도 회피 테스트가 필요하지만 데이터만으로 동기를 추론하지 않습니다. 공유 계정 `FIN_POST_SG02`는 12월 4, 7, 11일 야간 배치에서 사용된 것으로 확인되지만 명명된 운영자 귀속과 보정 범위는 미해결입니다. ER-04와 ER-05에는 담당자가 없습니다. Teams는 타임스탬프를 로컬 시간대로 변환하며 최근 게시물은 요일과 시간만 표시될 수 있습니다(전체 날짜는 마우스를 올려 확인). Outlook은 시딩 시각을 표시하므로 Teams는 작성자/시작 문구, Outlook은 정확한 제목으로 찾아야 합니다.
 
 ### Stage 5 — Teams Compose 재작성 및 에스컬레이션 게시
 
 - **말하기:** 지저분한 메모만 `General` 채널 compose box에 붙여 넣습니다. Copilot Rewrite와 Adjust → Concise/Professional을 사용하되 게시하여 기준을 바꾸지 마세요.
 - **질문:** “어떤 재작성안은 모든 금액과 상태 레이블을 유지하면서 Partial 또는 Blocked 증빙 게이트를 준비 완료로 바꾸지 않습니까?”
 - **유의 사항:** 재작성안에는 정확한 ER 담당자/마감일과 조건부 SGD 18.0M 브리지가 포함되어야 합니다. 준비 완료 약속이나 전면 갱신 발표를 사용하지 않아야 합니다.
-
-### Stage 6 — 간앱 종합 및 최종 검토
-
-- **말하기:** Teams M365 Copilot 채팅을 사용하여 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 SharePoint 문서, 통합 문서와 목록을 종합합니다. 2026년 12월 18일 사전검토 자료 및 조치 매트릭스 하나를 작성합니다.
-- **질문:** “어떤 모순이 위원회 의사결정을 변경하며, 어떤 담당자 누락이 게이트 종료를 막습니까?”
-- **유의 사항:** SGD 25.0M 대 SGD 18.0M 차이, SGD 17.8M 기준과 SGD 0.2M 차이, 정확한 PCJ 합계 및 두 ER-01 타임스탬프를 유지합니다. 모든 미해결 행에 담당자, 마감일 및 다음 조치를 요구합니다.
 
 ### Optional A — Live Teams Meeting Copilot 및 Recap
 
@@ -112,7 +105,7 @@ Optional A, B 및 C는 60분 핵심 경로 밖의 여유 시간/과제형 확장
 - **사전 요구 사항:** Presenter가 액세스할 수 있는 이미 예약되어 사전 점검된 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅을 사용합니다. 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 공유 데모 계정에는 초대를 보내지 않습니다. 미발송 초안은 Insights를 트리거하지 않습니다. 수업 전에 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings를 확인합니다.
 - **말하기:** New Outlook 또는 Outlook on the web에서 예약된 미팅 이벤트를 열고 상단의 **Prepare for this meeting** Insights 카드를 확인합니다.
 - **유의 사항:** Overview, Tasks, Actions, Recap, Topics 및 관련 이메일/문서를 확인합니다. 카드 나머지 내용을 펼치려면 **Show more**를 사용하고, Copilot과 채팅에서 계속 준비하려면 **suggested prompt(추천 프롬프트)**를 선택합니다.
-- **Fallback:** 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 Copilot Chat으로 준비하는 방법(Prompt #25)은 fallback입니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아니라고 명확히 설명합니다.
+- **Fallback:** 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 Copilot Chat으로 준비하는 방법(Prompt #23)은 fallback입니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아니라고 명확히 설명합니다.
 
 ## 기존 테넌트 참고 사항
 

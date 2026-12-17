@@ -8,17 +8,17 @@
 > This package uses fictional training data for Meridian Retail Group Pte. Ltd. Copilot proposes; the team verifies. It is not credit, audit or legal advice.
 
 > [!NOTE]
-> `scenario.json` is the authoritative source of truth for this package (`instructor-guide.md`). This read-only preview of `data-files/m365-seed/` lets presenters and learners inspect the dataset without seeding an M365 tenant. All seeded demo content is in English (`en-US`) and preserved verbatim below for `lab.md` citations and Ground Truth checks. The 3 Excel workbooks (`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`) are generated at tenant seeding by `M365DataGenerator` from `scenario.json`, not stored on disk; only the 2 Word documents exist under `data-files/m365-seed/assets/`. Source: commit `c37560d`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`.
+> `scenario.json` is the authoritative source of truth for this package (`instructor-guide.md`). This read-only preview of `data-files/m365-seed/` lets presenters and learners inspect the dataset without seeding an M365 tenant. All seeded demo content is in English (`en-US`) and preserved verbatim below for `lab.md` citations and Ground Truth checks. The 3 Excel workbooks (`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`) are generated at tenant seeding by `M365DataGenerator` from `scenario.json`, not stored on disk; only the 2 Word documents exist under `data-files/m365-seed/assets/`. Source: `data-files/m365-seed/scenario.json`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`. Historical replies `general-reply-01a`, `general-reply-01b`, and `collateral-reply-02a` were refined for timeline consistency; tenants seeded earlier may still show the previous wording of these replies, which does not affect Stage 4 or Ground Truth.
 
-## 1. Demo Data Map & Stage 1–6 Mapping
+## 1. Demo Data Map & Stage 1–5 Mapping
 
 | Workload | Exact dataset count | Lab Stage mapping | Jump |
 | --- | --- | --- | --- |
-| Personas & Roles | 11 Personas + Presenter | Preparation and Stages 1–6 | [Personas & roles](#sec-personas) |
-| Outlook | 4 threads, 18 emails | Stages 1–3 and 6 | [Outlook](#sec-outlook) |
-| Microsoft Teams | 3 channels, 12 posts, 26 replies | Stages 4–6 | [Microsoft Teams](#sec-teams) |
-| SharePoint Lists & Workbooks | 2 lists (6 ER rows + 5 decision rows), 3 workbooks (6 sheets, 33 data rows) | Lists: Stages 3 and 6 (Evidence Request Tracker in 3 & 6; Decision Log in 6); Workbooks: Stages 1–2 follow-ups and 6 | [SharePoint workspace](#sec-sharepoint) |
-| SharePoint Word Documents | 2 Word documents (`.docx`) | Stages 2 and 6 | [Word briefings](#sec-documents) |
+| Personas & Roles | 11 Personas + Presenter | Preparation and Stages 1–5 | [Personas & roles](#sec-personas) |
+| Outlook | 4 threads, 18 emails | Stages 1–3 | [Outlook](#sec-outlook) |
+| Microsoft Teams | 3 channels, 12 posts, 26 replies | Stages 4–5 | [Microsoft Teams](#sec-teams) |
+| SharePoint Lists & Workbooks | 2 lists (6 ER rows + 5 decision rows), 3 workbooks (6 sheets, 33 data rows) | Lists: Stage 3, Stage 4 & Optional A (Evidence Request Tracker; Decision Log as Preparation/reference); Workbooks: Stages 1–2 follow-ups & Stage 4 | [SharePoint workspace](#sec-sharepoint) |
+| SharePoint Word Documents | 2 Word documents (`.docx`) | Stage 2 (Executive Briefing; IT/Collateral Notes as reference) | [Word briefings](#sec-documents) |
 
 | Storyline | Exact key facts |
 | --- | --- |
@@ -57,10 +57,10 @@ Presenter acts as **Engagement Coordinator** (not mapped to the 11 personas). Pe
 
 | Thread # | Subject (verbatim) | Emails | Initiating role | Referenced asset filename(s) | Lab Stage |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1 and 6 |
-| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1 and 6 |
-| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stages 1 and 6 |
-| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1–3 and 6 |
+| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stage 1 |
+| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1–3 |
 
 
 <!-- data:begin outlook -->
@@ -666,10 +666,13 @@ Relationship Lead, Commercial Coverage
 
 | Channel | Posts | Replies | Date range | Stage 4/5 focus |
 | --- | ---: | ---: | --- | --- |
-| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stages 5 and 6 — rewrite/escalation in Stage 5 plus cross-app synthesis in Stage 6, using `General`. |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stages 4 and 6 — reconciliation Catch-Up in `Audit-and-Exceptions` at `2026-12-12 11:00 SGT`, cited in Stage 6 cross-app synthesis. |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stages 4 and 6 — collateral/access chronology in `Collateral-and-IT-Controls` at `2026-12-13 09:30 SGT`, cited in Stage 6 cross-app synthesis. |
+| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5 — rewrite/escalation in `General`. |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4A targets Post 4 (latest) by Lee Gu, opening with `"please reconcile all five exception groups..."`, at `2026-12-12 11:00 SGT`. |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4B targets `FIN_POST_SG02` ERP access chronology, Post 4 (latest) by Diego Siciliani, opening with `"close the FIN_POST_SG02 chronology..."`, at `2026-12-13 09:30 SGT`; collateral calculation is in Post 3 by Alex Wilber. |
 
+
+> [!NOTE]
+> Teams preserves exact historical `createdDateTime` values, converts them to your local time zone, and for recent posts (typically within a week) may show only weekday and time (for example, `Saturday 11:00 AM`; hover for the full date). Dates inside post text (such as `11 Dec 2026 at 23:48`) are journal posting dates, not Teams post timestamps. Outlook emails are sent live during seeding and show the seeding timestamp — locate them by exact subject.
 
 <!-- data:begin teams -->
 
@@ -706,7 +709,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 >
 > - The 11M plus December flash values will remain literal and source-linked in the covenant workbook.
 > - Any accepted journal change will require both the evidence package and an explicit recalculation date.
-> - The 17 Dec and 18 Dec ER-01 timestamps will not be silently normalized.
+> - Any conflicting evidence-request deadlines between audit emails and the SharePoint tracker will be logged rather than silently normalized.
 >
 > The workstream status will be Open until the underlying support is reviewed. Review [the covenant workbook](#asset-covenant-workbook) before confirming the next control step.
 
@@ -719,7 +722,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 > I will preserve the baseline and adjusted cases side by side rather than replacing the reported values.
 >
 > - ICR, current ratio, and DSO each require an independent threshold comparison.
-> - The five exception groups must reconcile to one exact exposure total.
+> - All pre-close exception groups identified before the committee must reconcile to one exact exposure total.
 > - Every committee conclusion must identify which evidence item could change it.
 >
 > The model remains a decision aid; unaccepted evidence will not reduce exposure. Review [the ratio schedule](#asset-covenant-workbook) before confirming the next control step.
@@ -1169,7 +1172,7 @@ Shared posting remediation must preserve historical attribution for the pre-clos
 >
 > I will extract the FIN_POST_SG02 authentication and posting logs without altering the historical account data.
 >
-> - The extraction window will cover the AP Supervisor departure through the 11 Dec late posting.
+> - The extraction window will cover the AP Supervisor departure through the 4 Dec and 7 Dec late-evening batches, and remain open for any later pre-close postings.
 > - Named-user replacement access will be configured separately from the evidence copy.
 > - Any missing log interval will be documented as an audit limitation.
 >

@@ -12,26 +12,25 @@
 - 4つのOutlookスレッドに18件のメールがあり、売上高反転スレッドに想定通りの `Summary by Copilot` 引用が表示されることを確認します。
 - セッション前に[プロンプトパック](./prompt-pack.md)からプロンプトを1つ実行し、正常なCopilot結果をフォールバック用に開いたままにします。
 - ER-01の期限不一致、5つの例外グループ、完全更新とブリッジ融資の表現をリハーサルします。
-- メインの60分手順では、すべての送信、投稿、会議招待アクションを無効のままにします。
+- メインの52分手順では、すべての送信、投稿、会議招待アクションを無効のままにします。
 - 複数参加者のメール返信と会議招待（Stage 2、3A、3B、3Cスロット検索）は、**Save draft／プレビューのみ**で、共有デモアカウントには送信しません。
 - 個人の0-attendeeカレンダーブロック（3C Focus Timeと3D Auto-Rescheduleテスト）は、発表者自身のプライマリカレンダーにのみ保存し、招待は送信しません。必要に応じて授業後にテストブロックを削除します。
 - Calendar Instructions（3D）はCopilot確認カードで停止し、**Approveをクリックしません**。Settingsは読み取り専用で確認し、授業前にテナントのロールアウト状況を確認します。
 - 任意Aと任意Cでは、プライベートなスケジュール済みTeamsデモ会議と、すでにスケジュール済みの今後の会議のいずれも、主催者と参加者に承認済みの非共有デモIDのみを使用するよう事前確認します。共有デモアカウントを含む会議は再利用しません。
 - 任意Cでは、Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settingsを確認し、予定済みで事前確認済みの今後の1対1または内容の多いデモ会議を用意します。
 
-## 推奨する60分の進行表
+## 推奨する52分の進行表
 
 | 時間 | 所要時間 | フェーズ | 重点 |
 | --- | --- | --- | --- |
-| 0～5分 | 5分 | 準備 | 歓迎、Meridian決算前ストーリー、Outlook／Teams／SharePointアクセス確認、7要素のプロンプト構成。 |
-| 5～13分 | 8分 | Stage 1 | 売上高反転のSummary by Copilot、18通のメールトリアージ、Top 5／ER-01正解データ。 |
-| 13～22分 | 9分 | Stage 2 | `/`参照エグゼクティブブリーフィング下書きと、強い表現の草稿に対するCoaching by Copilot。 |
-| 22～32分 | 10分 | Stage 3 | 3A meeting draftと、選択した3B～3Dカレンダーアジェンダ、Focus Time、スロット、自動化ハイライト。 |
-| 32～42分 | 10分 | Stage 4 | `Audit-and-Exceptions`と`Collateral-and-IT-Controls`で選択したCatch-Upディスカッション、引用監査。 |
-| 42～49分 | 7分 | Stage 5 | `General`で雑然としたメモを書き換えて調整し、未送信の基準を維持する。 |
-| 49～60分 | 11分 | Stage 6 | Teams M365クロスアプリ統合、12月18日事前資料・アクションマトリックス、最終レビュー。 |
+| 0～6分 | 6分 | 準備 | 歓迎、Meridian決算前ストーリー、Outlook／Teams／SharePointアクセス確認、7要素のプロンプト構成。 |
+| 6～14分 | 8分 | Stage 1 | 売上高反転のSummary by Copilot、18通のメールトリアージ、Top 5／ER-01正解データ。 |
+| 14～24分 | 10分 | Stage 2 | `/`参照エグゼクティブブリーフィング下書きと、強い表現の草稿に対するCoaching by Copilot。 |
+| 24～34分 | 10分 | Stage 3 | 3A meeting draftと、選択した3B～3Dカレンダーアジェンダ、Focus Time、スロット、自動化ハイライト。 |
+| 34～44分 | 10分 | Stage 4 | `Audit-and-Exceptions`と`Collateral-and-IT-Controls`で選択したCatch-Upディスカッション、引用監査。 |
+| 44～52分 | 8分 | Stage 5 | `General`で雑然としたメモを書き換えて調整し、未送信の基準を維持する。 |
 
-任意 A、B、C は余剰時間または持ち帰り課題として60分コア手順の外で使用します。コア手順を超過させないでください。
+任意 A、B、C は余剰時間または持ち帰り課題として52分コア手順の外で使用します。コア手順を超過させないでください。
 
 ## Meridian の決算前ストーリー — 1分の台本
 
@@ -85,21 +84,15 @@
 
 ### Stage 4 — Teams チャンネルCatch-Up・引用監査
 
-- **説明：** 12 Dec 2026, 11:00 SGTに投稿された `Audit-and-Exceptions` の調整ディスカッションと、13 Dec 2026, 09:30 SGTに投稿された `Collateral-and-IT-Controls` の担保／アクセスタイムラインを開きます。チーム全体ではなく、これらの返信を要約します。
+- **説明：** `Audit-and-Exceptions` の第4件（最新）Lee Gu（`"please reconcile all five exception groups..."`、`12 Dec 2026, 11:00 SGT`）と、`Collateral-and-IT-Controls` の第4件（最新）Diego Siciliani（`FIN_POST_SG02` ERP アクセス時系列、`13 Dec 2026, 09:30 SGT`。担保計算はAlex Wilberによる第3件）を開きます。チーム全体ではなく、これらの返信を要約します。
 - **質問：** 「何が確認済みで、どれが未検証の口頭主張で、どれに担当者がいませんか。」
-- **注意：** V0006 OldTech（`PCJ-2612-02`、SGD 450,000、ER-02 Partial）は再有効化申請と口頭保証しかなく、完全なGRN／調達チェーンがないため、口頭保証でエクスポージャーを減額しません。V0007 Harbour Legal（`PCJ-2612-03A/B`、SGD 200,000、ER-05 Open & Unassigned、Due TBD）は正式請求書識別子2件、サービス期間対応、委任範囲、承認記録が不足しているため、クローズしません。V0001 Pacific Freight（`PCJ-2612-05A-C`、SGD 74,850）はPO／受領証跡と二重承認閾値回避の確認が必要ですが、データだけで動機を推定しません。共有アカウント `FIN_POST_SG02` は12月4日、7日、11日の夜間バッチで使用されたことを確認しますが、名義オペレーター帰属と是正範囲は未解決です。ER-04とER-05には担当者がありません。
+- **注意：** V0006 OldTech（`PCJ-2612-02`、SGD 450,000、ER-02 Partial）は再有効化申請と口頭保証しかなく、完全なGRN／調達チェーンがないため、口頭保証でエクスポージャーを減額しません。V0007 Harbour Legal（`PCJ-2612-03A/B`、SGD 200,000、ER-05 Open & Unassigned、Due TBD）は正式請求書識別子2件、サービス期間対応、委任範囲、承認記録が不足しているため、クローズしません。V0001 Pacific Freight（`PCJ-2612-05A-C`、SGD 74,850）はPO／受領証跡と閾値回避テストが必要ですが、データだけで動機を推定しません。共有アカウント `FIN_POST_SG02` は12月4日、7日、11日の夜間バッチで使用されたことを確認しますが、名義オペレーター帰属と是正範囲は未解決です。ER-04とER-05には担当者がありません。Teams はタイムスタンプをローカルタイムゾーンに変換し、最近の投稿では曜日と時刻のみが表示される場合があります（完全な日付はカーソルを合わせて確認）。Outlook はシード時刻を表示するため、Teams は投稿者／冒頭文、Outlook は正確な件名で特定してください。
 
 ### Stage 5 — Teams 作成ボックスによる書き換え・エスカレーション投稿
 
 - **説明：** 雑然としたメモを `General` チャンネルの作成ボックスに貼り付けます。Copilot Rewrite と Adjust → Concise／Professional を使用しますが、投稿して基準を置換しません。
 - **質問：** 「どの書き換えがすべての金額とステータスラベルを保持しつつ、PartialまたはBlockedの証跡ゲートを準備完了に変換しないでしょうか。」
 - **注意：** 書き換えには正確なER担当者、期限、条件付きSGD 18.0Mブリッジ融資を含めます。準備完了の約束や完全更新の発表にはしません。
-
-### Stage 6 — クロスアプリ統合・最終レビュー
-
-- **説明：** Teams M365 Copilotチャットを使用し、4つのOutlookスレッド、3つのTeamsチャンネル、SharePoint文書、ブック、リスト全体を統合します。1つの12月18日事前資料・アクションマトリックスを作成します。
-- **質問：** 「委員会判断を変える不一致はどれで、ゲートを完了させる妨げとなる担当者不在はどれですか。」
-- **注意：** SGD 25.0MとSGD 18.0Mの区別、SGD 17.8MベースとSGD 0.2M差、正確なPCJ合計、両方のER-01タイムスタンプを保持します。未解決の各行に担当者、期限、次のアクションを要求します。
 
 ### 任意 A — Live Teams Meeting Copilot & Recap
 
@@ -114,7 +107,7 @@
 - **前提：** 発表者がアクセスできる、すでに予定済みで事前確認済みの今後の1対1または内容の多いデモ会議を使用します。主催者と参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。共有デモアカウントへの招待送信は行わず、未送信の下書きではInsightsはトリガーされません。授業前に、Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settingsを確認します。
 - **説明：** New OutlookまたはOutlook on the webで予定済みの会議イベントを開き、上部の**Prepare for this meeting** Insightsカードを確認します。
 - **注意：** Overview、Tasks、Actions、Recap、Topics、関連するメール／文書を確認します。カードの残りを展開するには**Show more**を使用し、Copilot Chatで準備を続けるには**suggested prompt（提案プロンプト）**を選択します。
-- **フォールバック：** proactive Insightsが利用できない、またはインデックス未取得の場合、イベントから直接Copilot Chatで準備します（Prompt #25）。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではないことを明確にします。
+- **フォールバック：** proactive Insightsが利用できない、またはインデックス未取得の場合、イベントから直接Copilot Chatで準備します（Prompt #23）。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではないことを明確にします。
 
 ## 既存テナントに関する注記
 
