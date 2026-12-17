@@ -8,7 +8,7 @@
 | --- | --- |
 | 時長 | 主線 **60 分鐘** |
 | 主要應用程式 | New Outlook 或 Outlook on the web；Microsoft Teams；同一 M365 租用戶中的 SharePoint |
-| 對象 | 引導跨應用程式授信、財務與稽核示範的 MTT |
+| 對象 | 引導 Outlook 與 Teams 授信、財務與稽核示範的 MTT |
 | 訓練授權 | 虛構示範資料；僅供訓練使用 |
 
 > [!WARNING]
@@ -293,73 +293,6 @@ ER-01 deadline 衝突：email 17 Dec 17:00 vs list 18 Dec noon。ER-02 Partial�
 | ER-05 | `… Unresolved` / `Open`；Unassigned；due TBD。 |
 | ER-06 | `… Unresolved` / `Partial`；Diego Siciliani；17 Dec 2026, 12:00 SGT。 |
 | 授信額度 | `✓ Confirmed` 基準：完整 SGD 25.0M 未放行；建議有條件的 SGD 18.0M 60-day bridge；保留 SGD 7.0M。 |
-
-</details>
-
-## 階段 6 — 跨應用程式統整與最終複核
-
-**12 分鐘 · Teams Copilot M365 跨應用程式聊天**
-
-在 Teams 中開啟 **Copilot for M365**，並詢問一個跨應用程式統整提示語。提示語必須涵蓋：
-
-- 四條 Outlook 討論串：營收沖銷複核、供應商／付款例外、抵押品與 ERP 存取，以及 18 Dec 委員會對齊。
-- 三個 Teams 頻道：`General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`。
-- SharePoint：`Meridian_PreClose_Executive_Briefing.docx`、`Meridian_IT_Access_and_Collateral_Review_Notes.docx`、`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`、`Evidence Request Tracker` 與 `Credit Committee Decision Log`。
-
-**主要提示語**
-
-```text
-扮演授信委員會秘書。跨越四條 Outlook 討論串、三個 Teams 頻道，以及所列的 SharePoint 簡報、工作簿與清單，找出每項跨頻道矛盾及每個未解決項目。製作一頁式 18 Dec Credit Committee Pre-Read & Action Matrix。每一列顯示 Status Label、精確來源引用、曝險或比率、負責人、期限、下一步行動及委員會影響。將完整 SGD 25.0M renewal 與 conditional SGD 18.0M 60-day bridge 分開處理。不要將過橋融資呈現為已核准或已就緒。
-```
-
-**追問**
-
-```text
-依委員會決策相依性排列此頁：covenant、five exception groups、ER-01–06、ERP control gate、collateral capacity 與 held tranche。精確調和 PCJ 與 ER 總額。建立最終欄位為 “Release / Hold / Escalate”，並納入 17 Dec 2026, 17:00 SGT 與 18 Dec 2026, 12:00 SGT 的 ER-01 衝突。將每項引用連結回精確的郵件、Teams post/reply 或 SharePoint item。
-```
-
-**狀態／安全性**
-
-- 此結果是預讀資料與行動矩陣，不是授信額度核准。
-- `⇄ Conflicting` 必須納入兩個衝突的時間戳記或立場。
-- `… Unresolved` 必須包含負責人與期限；「TBD」不是負責人。
-- 最終輸出應依照下列答案鍵複核。
-
-<details>
-<summary><strong>檢查範例 — 階段 6 Ground Truth</strong></summary>
-
-**委員會摘要**
-
-- **條件：**依 18 December 的事實，完整 SGD 25.0M 續約不予放行。
-- **首選的受控立場：**考慮 **60 天的 SGD 18.0M bridge**，待 ER-01 至 ER-06 結案後保留 **SGD 7.0M**。
-- **抵押品：**調整後合格借款基礎為 **SGD 17.8M**；bridge cap 比此金額高出 SGD 0.2M。
-- **前 5 大：**合計 **SGD 2,074,750**；不要淨額化、取整或用個別分組替代合計。
-
-| 委員會相依項目 | 狀態 | Ground Truth | 下一步行動 |
-| --- | --- | --- | --- |
-| ICR | `⇄ Conflicting` / `✓ Confirmed` 指標 | 3.2x 基準 → 2.4x 調整後；2.75x 軟性觸發門檻 | Lidia Holloway + Pradeep Gupta 在鎖定前驗證 ER-01 並重新計算。 |
-| Current Ratio | `⇄ Conflicting` / `✓ Confirmed` 指標 | 1.31x 基準 → 1.19x 調整後；1.25x 最低值 | Lidia Holloway 在委員會前調和營運資金。 |
-| DSO | `⇄ Conflicting` / `✓ Confirmed` 指標 | 58 → 63 days；60-day 最大值 | Lidia Holloway 驗證應收帳款與逾期處理。 |
-| PCJ-2612-01 | `… Unresolved` | SGD 1,250,000；2026 年 12 月 11 日 23:48；ER-01 Open |取得沖銷佐證並調和期限衝突。 |
-| PCJ-2612-02 | `… Unresolved` | SGD 450,000；2026 年 12 月 9 日 19:40；ER-02 Partial | Isaiah Langer 完成重新啟用及 GRN 佐證。 |
-| PCJ-2612-03A/B | `… Unresolved` | SGD 200,000；2026 年 12 月 4 日 23:01/23:03；ER-05 Open，Unassigned | 指派負責人並取得發票及範圍確認。 |
-| PCJ-2612-04 | `… Unresolved` | SGD 99,900；2026 年 12 月 7 日 22:55；ER-03 Open | Lidia Holloway取得董事會揭露及利率基準。 |
-| PCJ-2612-05A-C | `… Unresolved` | SGD 74,850；2026 年 12 月 10 日 21:10/21:12/21:14 | 控制負責人測試連結指示與雙重核准路徑。 |
-| ER-04 | `… Unresolved` / `Blocked` | SGD 6.4M inventory haircuts；Unassigned；期限 18 Dec 2026, 09:00 SGT | 指派負責人並取得帳齡及已簽署的 MY/TH 點算表。 |
-| ERP / ER-06 | `… Unresolved` / `Partial` | delayed revocation 與 `FIN_POST_SG02`；Diego Siciliani；期限 17 Dec 2026, 12:00 SGT |取得驗證、過帳及具名操作員佐證；保留控制閘門。 |
-
-**ER 狀態摘要**
-
-- ER-01：Open — Lidia Holloway — 追蹤清單記錄為 18 Dec 2026, 12:00 SGT；郵件衝突時間為 17 Dec 2026, 17:00 SGT。
-- ER-02：Partial — Isaiah Langer — 17 Dec 2026, 15:00 SGT。
-- ER-03：Open — Lidia Holloway — 17 Dec 2026, 17:00 SGT。
-- ER-04：Blocked — Unassigned — 18 Dec 2026, 09:00 SGT。
-- ER-05：Open — Unassigned — due TBD。
-- ER-06：Partial — Diego Siciliani — 17 Dec 2026, 12:00 SGT。
-
-**委員會輸出**
-
-此頁應包含建議、有條件核准邊界，以及保留的 SGD 7.0M tranche 的獨立釋出決策。不得聲稱過橋融資已就緒，或完整授信額度已核准。
 
 </details>
 

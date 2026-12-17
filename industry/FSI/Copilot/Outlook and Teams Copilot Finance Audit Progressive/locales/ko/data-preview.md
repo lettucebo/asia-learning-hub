@@ -10,15 +10,15 @@
 > [!NOTE]
 > `scenario.json`은 이 패키지의 권위 있는 기준 자료입니다(`instructor-guide.md`). `data-files/m365-seed/`의 이 읽기 전용 미리보기에서는 Presenter와 학습자가 M365 테넌트를 시딩하지 않고도 데이터 세트를 검토할 수 있습니다. 시딩되는 모든 데모 콘텐츠는 영어(`en-US`)로 제공되며, `lab.md` 인용 및 Ground Truth 확인을 위해 아래에 원문 그대로 보존됩니다. 3개의 Excel 통합 문서(`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`)는 테넌트 시딩 시 `M365DataGenerator`가 `scenario.json`에서 생성하며 디스크에 저장되지 않습니다. 2개의 Word 문서만 `data-files/m365-seed/assets/` 아래에 실체 파일로 존재합니다. 출처: commit `c37560d`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`.
 
-## 1. 데모 데이터 맵 및 Stage 1–6 매핑
+## 1. 데모 데이터 맵 및 Stage 1–5 매핑
 
 | 워크로드 | 정확한 데이터 개수 | 실습 Stage 매핑 | 이동 |
 | --- | --- | --- | --- |
-| 페르소나 및 역할 | 11개 페르소나 + Presenter | 준비 및 Stage 1–6 | [페르소나 및 역할](#sec-personas) |
-| Outlook | 스레드 4개, 이메일 18통 | Stage 1–3 및 6 | [Outlook](#sec-outlook) |
-| Microsoft Teams | 채널 3개, 게시물 12개, 답글 26개 | Stage 4–6 | [Microsoft Teams](#sec-teams) |
-| SharePoint 목록 및 통합 문서 | 목록 2개(ER 행 6개 + 결정 행 5개), 통합 문서 3개(시트 6개, 데이터 행 33개) | 목록: Stage 3·6(Evidence Request Tracker는 Stage 3·6, Credit Committee Decision Log는 Stage 6); 통합 문서: Stage 1–2 후속 질의 및 Stage 6 | [SharePoint Workspace](#sec-sharepoint) |
-| SharePoint Word 문서 | Word 문서 2개(`.docx`) | Stage 2 및 6 | [Word 브리핑](#sec-documents) |
+| 페르소나 및 역할 | 11개 페르소나 + Presenter | 준비 및 Stage 1–5 | [페르소나 및 역할](#sec-personas) |
+| Outlook | 스레드 4개, 이메일 18통 | Stage 1–3 | [Outlook](#sec-outlook) |
+| Microsoft Teams | 채널 3개, 게시물 12개, 답글 26개 | Stage 4–5 | [Microsoft Teams](#sec-teams) |
+| SharePoint 목록 및 통합 문서 | 목록 2개(ER 행 6개 + 결정 행 5개), 통합 문서 3개(시트 6개, 데이터 행 33개) | 목록: Stage 3·Stage 4·Optional A(Evidence Request Tracker; Credit Committee Decision Log는 준비/참고용); 통합 문서: Stage 1–2 후속 질의 및 Stage 4 | [SharePoint Workspace](#sec-sharepoint) |
+| SharePoint Word 문서 | Word 문서 2개(`.docx`) | Stage 2(임원 브리핑; IT 접근 권한 및 담보 참고 노트는 참고용) | [Word 브리핑](#sec-documents) |
 
 | 주요 시나리오 | 정확한 핵심 사실 |
 | --- | --- |
@@ -57,10 +57,10 @@ Presenter는 **Engagement Coordinator** 역할을 맡으며(11개 페르소나�
 
 | 스레드 번호 | 주제(원문 그대로) | 이메일 | 시작 역할 | 참조 자산 파일명 | 실습 Stage |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1·6 |
-| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1·6 |
-| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stage 1·6 |
-| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1–3·6 |
+| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stage 1 |
+| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1–3 |
 
 
 <!-- data:begin outlook -->
@@ -666,9 +666,9 @@ Relationship Lead, Commercial Coverage
 
 | 채널 | 게시물 | 답글 | 날짜 범위 | Stage 4/5 중점 |
 | --- | ---: | ---: | --- | --- |
-| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5·6 — `General`에서 다시 작성 및 에스컬레이션 게시 연습 |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4·6 — `2026-12-12 11:00 SGT`에 `Audit-and-Exceptions`에서 조정 Catch-Up 진행 |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4·6 — `2026-12-13 09:30 SGT`에 `Collateral-and-IT-Controls`에서 담보/접근 권한 타임라인 검토 |
+| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5 — `General`에서 다시 작성 및 에스컬레이션 게시 연습 |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4 — `2026-12-12 11:00 SGT`에 `Audit-and-Exceptions`에서 조정 Catch-Up 진행 |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4 — `2026-12-13 09:30 SGT`에 `Collateral-and-IT-Controls`에서 담보/접근 권한 타임라인 검토 |
 
 
 <!-- data:begin teams -->

@@ -8,7 +8,7 @@
 | --- | --- |
 | 时长 | 主线 **60 分钟** |
 | 主要应用 | New Outlook 或 Outlook 网页版；Microsoft Teams；同一 M365 租户中的 SharePoint |
-| 受众 | 引导跨应用信贷、财务与审计演示的 MTT |
+| 受众 | 引导 Outlook 与 Teams 信贷、财务与审计演示的 MTT |
 | 训练许可证 | 虚构演示数据；仅供培训使用 |
 
 > [!WARNING]
@@ -293,73 +293,6 @@ Inventory 28.9，减去 2.3 未签收在途和 4.1 滞销 = 合格毛额 22.5，
 | ER-05 | `… Unresolved` / `Open`；Unassigned；截止时间 TBD。 |
 | ER-06 | `… Unresolved` / `Partial`；Diego Siciliani；17 Dec 2026, 12:00 SGT。 |
 | 贷款 | `✓ Confirmed` 基线：SGD 25.0M 全额续贷未获批；建议附条件的 SGD 18.0M 60 天过渡桥；保留 SGD 7.0M 暂不释放。 |
-
-</details>
-
-## 阶段 6 — 跨应用综合与最终复核
-
-**12 分钟 · Teams 中的 M365 Copilot 跨应用聊天**
-
-在 Teams 中打开面向 M365 的 **Copilot**，并提出一条跨应用综合提示词。它必须涵盖：
-
-- 四条 Outlook 邮件串：收入冲回复核、供应商/付款异常、抵押品及 ERP 访问权限，以及 12 月 18 日委员会对齐。
-- 三个 Teams 频道：`General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`。
-- SharePoint：`Meridian_PreClose_Executive_Briefing.docx`、`Meridian_IT_Access_and_Collateral_Review_Notes.docx`、`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`、`Evidence Request Tracker` 和 `Credit Committee Decision Log`。
-
-**主提示词**
-
-```text
-请扮演信用委员会秘书。跨越四条 Outlook 邮件串、三个 Teams 频道以及所列 SharePoint 简报、工作簿和清单，指出每项跨频道矛盾及每个未解决项目。制作一页式 18 Dec Credit Committee Pre-Read & Action Matrix。每一行显示 Status Label、确切来源引用、风险敞口或比率、责任人、截止日期、下一步行动及委员会影响。将 SGD 25.0M 全额续贷与附条件的 SGD 18.0M 60 天过渡桥分开保留。不要将过渡桥表述为已批准或已就绪。
-```
-
-**后续提示**
-
-```text
-按照委员会决策依赖关系排序：契约、五个异常组、ER-01–06、ERP 控制闸门、抵押品容量及保留分期。精确核对 PCJ 与 ER 合计。建立名为“Release / Hold / Escalate”的最后一列，并包含 17 Dec 2026, 17:00 SGT 与 18 Dec 2026, 12:00 SGT 的 ER-01 冲突。将每个引用链接到确切邮件、Teams 帖子/回复或 SharePoint 项目。
-```
-
-**状态 / 安全性**
-
-- 结果是预读材料及行动矩阵，不是贷款批准。
-- `⇄ Conflicting` 必须同时列出冲突的时间戳或立场。
-- `… Unresolved` 必须包含责任人及截止日期；“TBD”不是责任人。
-- 最终结果应与以下答案关键对照复核。
-
-<details>
-<summary><strong>核对示例 — 阶段 6 Ground Truth</strong></summary>
-
-**委员会摘要**
-
-- **条件：**按 12 月 18 日的事实，SGD 25.0M 全额续贷尚未获批。
-- **首选受控立场：**考虑一笔 **60 天 SGD 18.0M 过渡桥**，在 ER-01 至 ER-06 关闭前保留 **SGD 7.0M** 暂不释放。
-- **抵押品：**调整后合格借款基数为 **SGD 17.8M**；过渡桥上限比该基数高 SGD 0.2M。
-- **前五大：**合计 **SGD 2,074,750**；不得净额抵消、取整或替换各个项目。
-
-| 委员会决策依赖项 | 状态 | Ground Truth | 下一步行动 |
-| --- | --- | --- | --- |
-| ICR | `⇄ Conflicting` / `✓ Confirmed` 指标 | 基线 3.2x → 调整后 2.4x；2.75x 软触发点 | Lidia Holloway + Pradeep Gupta 在锁定前核实 ER-01 并重新计算。 |
-| 流动比率（Current Ratio） | `⇄ Conflicting` / `✓ Confirmed` 指标 | 基线 1.31x → 调整后 1.19x；最低值 1.25x | Lidia Holloway 在委员会会议前核对营运资金。 |
-| DSO | `⇄ Conflicting` / `✓ Confirmed` 指标 | 58 → 63 天；最高值 60 天 | Lidia Holloway 核实应收款及逾期处理。 |
-| PCJ-2612-01 | `… Unresolved` | SGD 1,250,000；11 Dec 2026, 23:48；ER-01 Open | 获取冲回支持材料并核对截止时间冲突。 |
-| PCJ-2612-02 | `… Unresolved` | SGD 450,000；9 Dec 2026, 19:40；ER-02 Partial | Isaiah Langer 完成重新激活及 GRN 证据。 |
-| PCJ-2612-03A/B | `… Unresolved` | SGD 200,000；4 Dec 2026, 23:01/23:03；ER-05 Open，Unassigned | 指派责任人并获取发票及范围确认。 |
-| PCJ-2612-04 | `… Unresolved` | SGD 99,900；7 Dec 2026, 22:55；ER-03 Open | Lidia Holloway 获取董事会披露及利率基准。 |
-| PCJ-2612-05A-C | `… Unresolved` | SGD 74,850；10 Dec 2026, 21:10/21:12/21:14 | 控制责任人测试关联指令及双重批准流程。 |
-| ER-04 | `… Unresolved` / `Blocked` | SGD 6.4M 库存折扣；Unassigned；截止 18 Dec 2026, 09:00 SGT | 指派责任人并获取库龄及已签署的 MY/TH盘点表。 |
-| ERP / ER-06 | `… Unresolved` / `Partial` | 撤销延迟及 `FIN_POST_SG02`；Diego Siciliani；截止 17 Dec 2026, 12:00 SGT | 获取身份验证、过账及具名操作员证据；保留控制闸门。 |
-
-**ER 状态摘要**
-
-- ER-01：Open — Lidia Holloway — 跟踪清单为 18 Dec 2026, 12:00 SGT；邮件冲突时间为 17 Dec 2026, 17:00 SGT。
-- ER-02：Partial — Isaiah Langer — 17 Dec 2026, 15:00 SGT。
-- ER-03：Open — Lidia Holloway — 17 Dec 2026, 17:00 SGT。
-- ER-04：Blocked — Unassigned — 18 Dec 2026, 09:00 SGT。
-- ER-05：Open — Unassigned — 截止 TBD。
-- ER-06：Partial — Diego Siciliani — 17 Dec 2026, 12:00 SGT。
-
-**委员会成果**
-
-该页面应包含一项建议、附条件批准边界及对保留的 SGD 7.0M 分期的单独释放决策。不得声称过渡桥已就绪，也不得声称全额贷款已获批准。
 
 </details>
 

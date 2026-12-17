@@ -24,7 +24,6 @@
 | 24–30분 | 6분 | Stage 3 | Schedule with Copilot; 30분 초안 저장 및 ER-01~06 수동 검증. |
 | 30–40분 | 10분 | Stage 4 | `Audit-and-Exceptions` 및 `Collateral-and-IT-Controls`의 선별된 Catch-Up 대화와 인용 감사. |
 | 40–48분 | 8분 | Stage 5 | `General`에서 지저분한 메모 재작성 및 조정; 미발송 기준 상태 유지. |
-| 48–60분 | 12분 | Stage 6 | Teams M365 간앱 종합, 2026년 12월 18일 사전검토 자료 및 조치 매트릭스와 최종 검토. |
 
 Optional A와 B는 남은 시간 또는 과제형 확장입니다. 핵심 60분 경로를 초과하게 하지 마세요.
 
@@ -84,12 +83,6 @@ Optional A와 B는 남은 시간 또는 과제형 확장입니다. 핵심 60분 
 - **말하기:** 지저분한 메모만 `General` 채널 compose box에 붙여 넣습니다. Copilot Rewrite와 Adjust → Concise/Professional을 사용하되 게시하여 기준을 바꾸지 마세요.
 - **질문:** “어떤 재작성안은 모든 금액과 상태 레이블을 유지하면서 Partial 또는 Blocked 증빙 게이트를 준비 완료로 바꾸지 않습니까?”
 - **유의 사항:** 재작성안에는 정확한 ER 담당자/마감일과 조건부 SGD 18.0M 브리지가 포함되어야 합니다. 준비 완료 약속이나 전면 갱신 발표를 사용하지 않아야 합니다.
-
-### Stage 6 — 간앱 종합 및 최종 검토
-
-- **말하기:** Teams M365 Copilot 채팅을 사용하여 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 SharePoint 문서, 통합 문서와 목록을 종합합니다. 2026년 12월 18일 사전검토 자료 및 조치 매트릭스 하나를 작성합니다.
-- **질문:** “어떤 모순이 위원회 의사결정을 변경하며, 어떤 담당자 누락이 게이트 종료를 막습니까?”
-- **유의 사항:** SGD 25.0M 대 SGD 18.0M 차이, SGD 17.8M 기준과 SGD 0.2M 차이, 정확한 PCJ 합계 및 두 ER-01 타임스탬프를 유지합니다. 모든 미해결 행에 담당자, 마감일 및 다음 조치를 요구합니다.
 
 ### Optional A — Live Teams Meeting Copilot 및 Recap
 

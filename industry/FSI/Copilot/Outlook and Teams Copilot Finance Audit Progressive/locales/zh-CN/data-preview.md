@@ -10,15 +10,15 @@
 > [!NOTE]
 > `scenario.json` 是本套件的唯一权威事实来源（`instructor-guide.md`）。此只读预览可让讲师和学员无需预置 M365 租户即可浏览 `data-files/m365-seed/` 中的数据集。所有已预置的演示内容均以英文（`en-US`）保存，并逐字保留在下方，以支持 `lab.md` 引用和 Ground Truth 核对。3 个 Excel 工作簿（`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`）由 `M365DataGenerator` 在租户预置时根据 `scenario.json` 生成，不存储在磁盘上；只有 2 个 Word 文档位于 `data-files/m365-seed/assets/` 下。来源：commit `c37560d`；`Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`；`Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`。
 
-## 1. 演示数据地图与阶段 1–6 对照
+## 1. 演示数据地图与阶段 1–5 对照
 
 | 工作负载 | 精确数据集规模 | 实验阶段对照 | 跳转 |
 | --- | --- | --- | --- |
-| 人员与角色 | 11 位人员 + Presenter | 准备阶段和阶段 1–6 | [人员与角色](#sec-personas) |
-| Outlook | 4 个邮件串，18 封邮件 | 阶段 1–3 与 6 | [Outlook](#sec-outlook) |
-| Microsoft Teams | 3 个频道，12 条帖子，26 条回复 | 阶段 4–6 | [Microsoft Teams](#sec-teams) |
-| SharePoint 清单与工作簿 | 2 个清单（6 行 ER 数据 + 5 行决策数据），3 个工作簿（6 个工作表，33 行数据） | 清单：阶段 3 与 6（Evidence Request Tracker 用于阶段 3 与 6；Credit Committee Decision Log 用于阶段 6）；工作簿：阶段 1–2 追问与阶段 6 | [SharePoint 工作区](#sec-sharepoint) |
-| SharePoint Word 文档 | 2 个 Word 文档（`.docx`） | 阶段 2 和 6 | [Word 简报](#sec-documents) |
+| 人员与角色 | 11 位人员 + Presenter | 准备阶段和阶段 1–5 | [人员与角色](#sec-personas) |
+| Outlook | 4 个邮件串，18 封邮件 | 阶段 1–3 | [Outlook](#sec-outlook) |
+| Microsoft Teams | 3 个频道，12 条帖子，26 条回复 | 阶段 4–5 | [Microsoft Teams](#sec-teams) |
+| SharePoint 清单与工作簿 | 2 个清单（6 行 ER 数据 + 5 行决策数据），3 个工作簿（6 个工作表，33 行数据） | 清单：阶段 3、阶段 4 与可选 A（Evidence Request Tracker；Credit Committee Decision Log 供准备与参考）；工作簿：阶段 1–2 追问与阶段 4 | [SharePoint 工作区](#sec-sharepoint) |
+| SharePoint Word 文档 | 2 个 Word 文档（`.docx`） | 阶段 2（执行简报；IT 访问权限与抵押品说明供参考） | [Word 简报](#sec-documents) |
 
 | 故事线 | 精确关键事实 |
 | --- | --- |
@@ -57,10 +57,10 @@ Presenter 担任 **Engagement Coordinator**（未映射到 11 位 Personas 中�
 
 | 邮件串编号 | 主题（逐字原文） | 邮件数 | 发起角色 | 引用的资产文件名 | 实验阶段 |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 阶段 1 与 6 |
-| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 阶段 1 与 6 |
-| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | 阶段 1 与 6 |
-| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 阶段 1–3 与 6 |
+| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 阶段 1 |
+| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 阶段 1 |
+| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | 阶段 1 |
+| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 阶段 1–3 |
 
 
 <!-- data:begin outlook -->
@@ -666,9 +666,9 @@ Relationship Lead, Commercial Coverage
 
 | 频道 | 帖子数 | 回复数 | 日期范围 | 阶段 4/5 重点 |
 | --- | ---: | ---: | --- | --- |
-| General | 4 | 9 | 2026-12-08 – 2026-12-15 | 阶段 5 与 6 — 在 `General` 中进行改写和升级帖子练习。 |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | 阶段 4 与 6 — 在 `Audit-and-Exceptions` 中进行对账 Catch-Up，时间为 `2026-12-12 11:00 SGT`。 |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | 阶段 4 与 6 — 在 `Collateral-and-IT-Controls` 中进行抵押品和访问权限时间线梳理，时间为 `2026-12-13 09:30 SGT`。 |
+| General | 4 | 9 | 2026-12-08 – 2026-12-15 | 阶段 5 — 在 `General` 中进行改写和升级帖子练习。 |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | 阶段 4 — 在 `Audit-and-Exceptions` 中进行对账 Catch-Up，时间为 `2026-12-12 11:00 SGT`。 |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | 阶段 4 — 在 `Collateral-and-IT-Controls` 中进行抵押品和访问权限时间线梳理，时间为 `2026-12-13 09:30 SGT`。 |
 
 
 <!-- data:begin teams -->

@@ -183,29 +183,7 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 재작성안을 Concise로 조정한 다음 Professional로 조정하세요. 신용, 재무 및 감사 대상자를 위한 개괄 위원회 요약을 작성하세요. 정확한 ER 담당자, 마감일 및 상태 레이블을 유지하고 SGD 25.0M 갱신과 조건부 SGD 18.0M 60일 브리지 및 보유 SGD 7.0M tranche를 구분하세요.
 ```
 
-## 16. Stage 6 — M365 Copilot 간앱 종합
-
-- **위치:** Teams — M365 Copilot 간앱 채팅
-- **출처 / Outlook:** 매출 취소 검토, 공급업체/지급 예외, 담보 및 ERP 접근, 2026년 12월 18일 위원회 조율의 네 스레드 그룹
-- **출처 / Teams:** `General`, `Audit-and-Exceptions`, `Collateral-and-IT-Controls`
-- **출처 / SharePoint:** 임원 브리핑, IT/담보 메모, 약정 통합 문서, 예외 통합 문서, 담보 통합 문서, Evidence Request Tracker, Credit Committee Decision Log
-- **상태:** **채팅 결과만 수행 — 미팅, 이메일 또는 게시 조치 없음.**
-
-```text
-신용위원회 서기로서 행동하세요. 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 나열된 SharePoint 브리핑, 통합 문서와 목록 전체에서 모든 간채널 모순과 미해결 항목을 식별하세요. 1페이지 분량의 18 Dec Credit Committee Pre-Read & Action Matrix를 작성하세요. 각 행에 상태 레이블, 정확한 출처 인용, 노출액 또는 비율, 담당자, 마감일, 다음 조치 및 위원회 영향을 표시하세요. 전면 SGD 25.0M 갱신과 조건부 SGD 18.0M 60일 브리지를 구분하세요. 브리지가 승인되거나 준비되었다고 표현하지 마세요.
-```
-
-## 17. Stage 6 — 사전검토 후속 질문
-
-- **위치:** Teams — M365 Copilot 간앱 채팅
-- **출처 / 전체:** 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 SharePoint 증빙
-- **상태:** **출력 검토만 수행 — 발송/게시/예약 조치 없음.**
-
-```text
-위원회 의사결정 종속성 순서대로 페이지를 구성하세요. 약정, 다섯 개 예외 그룹, ER-01~06, ERP 통제 게이트, 담보 한도 및 보유 tranche 순입니다. PCJ와 ER 합계를 정확히 조정하세요. 마지막 열을 “Release / Hold / Escalate”로 만들고 17 Dec 2026, 17:00 SGT 대 18 Dec 2026, 12:00 SGT의 ER-01 충돌을 포함하세요. 각 인용을 정확한 이메일, Teams 게시물/답글 또는 SharePoint 항목으로 연결하세요.
-```
-
-## 18. Optional A — 미팅 중 Meeting Copilot
+## 16. Optional A — 미팅 중 Meeting Copilot
 
 - **위치:** Meeting Copilot이 활성화된 라이브 Teams 미팅
 - **출처 / 미팅:** 캘린더, 트랜스크립트 및 미팅 채팅
@@ -215,7 +193,7 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 지금까지 논의된 결정, 미해결 증빙 게이트, 담당자 및 마감일을 나열하세요. 확인된 사실과 검증되지 않은 발언을 구분하고 ER-04와 ER-05를 Unassigned로 표시하세요. 미팅 증빙과 SharePoint ER 트래커를 인용하세요.
 ```
 
-## 19. Optional A — 미팅 후속 질문
+## 17. Optional A — 미팅 후속 질문
 
 - **위치:** 라이브 Teams 미팅
 - **출처 / 미팅:** 미팅 채팅 및 지원 SharePoint 출처
@@ -225,7 +203,7 @@ PCJ-2612-01부터 PCJ-2612-05C의 확인된 분개 사실과 미해결 증빙을
 위원회 경계를 요약하세요. SGD 25.0M은 승인되지 않았고 조건부 브리지는 60일간 SGD 18.0M이며 SGD 7.0M은 계속 보유합니다. SGD 17.8M 조정 차입 기반 대비 SGD 0.2M 차이를 확인하고 다음 조치를 나열하세요.
 ```
 
-## 20. Optional A — Intelligent Recap
+## 18. Optional A — Intelligent Recap
 
 - **위치:** Teams Intelligent Recap
 - **출처 / 미팅:** 참석자, 트랜스크립트, 미팅 채팅 및 연결된 SharePoint 증빙

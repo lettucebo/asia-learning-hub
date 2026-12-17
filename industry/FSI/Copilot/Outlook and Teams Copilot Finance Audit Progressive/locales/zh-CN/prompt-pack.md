@@ -185,29 +185,7 @@
 先调整为 Concise，再调整为 Professional。为信贷、财务和审计受众制作一份高层委员会摘要。保留确切的 ER 责任人、截止日期和状态标签；将 SGD 25.0M 全额续贷与附条件的 SGD 18.0M 60 天过渡桥及保留的 SGD 7.0M 分期分开。
 ```
 
-## 16. 阶段 6 — M365 Copilot 跨应用综合
-
-- **位置：**Teams — M365 Copilot 跨应用聊天
-- **来源 / Outlook：**四组邮件串：收入冲回复核、供应商/付款异常、抵押品及 ERP 访问权限，以及 18 Dec 委员会对齐
-- **来源 / Teams：**`General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`
-- **来源 / SharePoint：**执行简报、IT/抵押品说明、契约工作簿、异常工作簿、抵押品工作簿、Evidence Request Tracker、Credit Committee Decision Log
-- **状态：****仅聊天结果 — 不执行会议、邮件或帖子操作。**
-
-```text
-请扮演信用委员会秘书。跨越四条 Outlook 邮件串、三个 Teams 频道以及所列 SharePoint 简报、工作簿和清单，指出每项跨频道矛盾及每个未解决项目。制作一页式 18 Dec Credit Committee Pre-Read & Action Matrix。每一行显示 Status Label、确切来源引用、风险敞口或比率、责任人、截止日期、下一步行动及委员会影响。将 SGD 25.0M 全额续贷与附条件的 SGD 18.0M 60 天过渡桥分开保留。不要将过渡桥表述为已批准或已就绪。
-```
-
-## 17. 阶段 6 — Pre-Read 后续提示
-
-- **位置：**Teams — M365 Copilot 跨应用聊天
-- **来源 / 全部：**四条 Outlook 邮件串、三个 Teams 频道及 SharePoint 证据
-- **状态：****仅复核输出 — 不发送/发布/安排会议。**
-
-```text
-按照委员会决策依赖关系排序：契约、五个异常组、ER-01–06、ERP 控制闸门、抵押品容量及保留分期。精确核对 PCJ 与 ER 合计。建立名为“Release / Hold / Escalate”的最后一列，并包含 17 Dec 2026, 17:00 SGT 与 18 Dec 2026, 12:00 SGT 的 ER-01 冲突。将每个引用链接到确切邮件、Teams 帖子/回复或 SharePoint 项目。
-```
-
-## 18. 可选 A — 会议中的 Meeting Copilot
+## 16. 可选 A — 会议中的 Meeting Copilot
 
 - **位置：**已启用 Meeting Copilot 的实时 Teams 会议
 - **来源 / 会议：**日历、转录及会议聊天
@@ -217,7 +195,7 @@
 列出迄今讨论过的决策、未关闭证据闸门、责任人及截止日期。区分已确认事实与未经核实的发言，并将 ER-04 和 ER-05 标记为 Unassigned。引用会议证据及 SharePoint ER 跟踪清单。
 ```
 
-## 19. 可选 A — 会议后续提示
+## 17. 可选 A — 会议后续提示
 
 - **位置：**实时 Teams 会议
 - **来源 / 会议：**会议聊天及支持性的 SharePoint 来源
@@ -227,7 +205,7 @@
 总结委员会边界：SGD 25.0M 尚未获清；附条件过渡桥为 60 天 SGD 18.0M；SGD 7.0M 仍保留不释放。确认其与 SGD 17.8M 调整后借款基数之间的 SGD 0.2M 差额，并列出下一步行动。
 ```
 
-## 20. 可选 A — Intelligent Recap
+## 18. 可选 A — Intelligent Recap
 
 - **位置：**Teams Intelligent Recap
 - **来源 / 会议：**出席情况、转录、会议聊天及链接的 SharePoint 证据

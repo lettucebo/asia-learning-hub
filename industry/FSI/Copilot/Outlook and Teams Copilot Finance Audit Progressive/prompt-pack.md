@@ -185,29 +185,7 @@ Rewrite this only inside the Teams compose box. Preserve all exact amounts, 18 D
 Adjust the rewrite to Concise and then Professional. Make a high-level committee summary for a credit, finance and audit audience. Preserve the exact ER owners, due dates and status labels; keep the SGD 25.0M renewal separate from the conditional SGD 18.0M 60-day bridge and held SGD 7.0M tranche.
 ```
 
-## 16. Stage 6 — M365 Copilot cross-app synthesis
-
-- **Where:** Teams — M365 Copilot cross-app chat
-- **Source / Outlook:** Four thread groups: revenue-reversal review, vendor/disbursement exceptions, collateral and ERP access, and 18 Dec committee alignment
-- **Source / Teams:** `General`, `Audit-and-Exceptions`, `Collateral-and-IT-Controls`
-- **Source / SharePoint:** Executive briefing, IT/collateral notes, covenant workbook, exception workbook, collateral workbook, Evidence Request Tracker, Credit Committee Decision Log
-- **State:** **Chat result only — no meeting, email or post action.**
-
-```text
-Act as a credit committee secretary. Across the four Outlook threads, three Teams channels and the listed SharePoint briefing, workbooks and Lists, identify every cross-channel contradiction and every unresolved item. Produce a one-page 18 Dec Credit Committee Pre-Read & Action Matrix. For each row show Status Label, exact source citation, exposure or ratio, owner, due date, next action and committee impact. Keep the full SGD 25.0M renewal separate from a conditional SGD 18.0M 60-day bridge. Do not present the bridge as approved or ready.
-```
-
-## 17. Stage 6 — Pre-Read follow-up
-
-- **Where:** Teams — M365 Copilot cross-app chat
-- **Source / All:** Four Outlook threads, three Teams channels and SharePoint evidence
-- **State:** **Review output only — no send/post/schedule action.**
-
-```text
-Order the page by committee decision dependency: covenant, five exception groups, ER-01–06, ERP control gate, collateral capacity and held tranche. Reconcile the PCJ and ER totals exactly. Make a final column for “Release / Hold / Escalate” and include the 17 Dec 2026, 17:00 SGT versus 18 Dec 2026, 12:00 SGT ER-01 conflict. Link each citation to an exact email, Teams post/reply or SharePoint item.
-```
-
-## 18. Optional A — Meeting Copilot during the meeting
+## 16. Optional A — Meeting Copilot during the meeting
 
 - **Where:** Live Teams meeting with Meeting Copilot enabled
 - **Source / Meeting:** calendar, transcript and meeting chat
@@ -217,7 +195,7 @@ Order the page by committee decision dependency: covenant, five exception groups
 List the decisions, open evidence gates, owners and due dates discussed so far. Separate confirmed facts from unverified speech and mark ER-04 and ER-05 as Unassigned. Cite meeting evidence and the SharePoint ER tracker.
 ```
 
-## 19. Optional A — Meeting follow-up
+## 17. Optional A — Meeting follow-up
 
 - **Where:** Live Teams meeting
 - **Source / Meeting:** meeting chat and supporting SharePoint sources
@@ -227,7 +205,7 @@ List the decisions, open evidence gates, owners and due dates discussed so far. 
 Summarise the committee boundary: SGD 25.0M is not cleared, the conditional bridge is SGD 18.0M for 60 days, and SGD 7.0M remains held. Confirm the SGD 0.2M gap to the SGD 17.8M adjusted borrowing base and list next actions.
 ```
 
-## 20. Optional A — Intelligent Recap
+## 18. Optional A — Intelligent Recap
 
 - **Where:** Teams Intelligent Recap
 - **Source / Meeting:** attendance, transcript, meeting chat and linked SharePoint evidence

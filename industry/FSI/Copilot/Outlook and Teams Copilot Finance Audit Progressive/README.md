@@ -15,7 +15,7 @@ The standalone package is an independent sister kit to `Excel Copilot Finance Au
 
 Meridian Retail Group Pte. Ltd. is fictional and regional: 18 stores across Singapore, Malaysia and Thailand, one e-commerce platform and three distribution centres. The 18 December decision must reconcile covenant ratios, journal evidence, vendor and disbursement controls, ERP access, inventory collateral and facility capacity.
 
-The committee cross-app ground truth is a Top 5 exposure of **SGD 2,074,750**; ICR **3.2x → 2.4x** against **2.75x**, Current Ratio **1.31x → 1.19x** against **1.25x**, and DSO **58 → 63 days** against **60 days**. ER-01 has an email deadline of **17 Dec 2026, 17:00 SGT** but a SharePoint tracker deadline of **18 Dec 2026, 12:00 SGT**; both remain visible until reconciled.
+The committee ground truth is a Top 5 exposure of **SGD 2,074,750**; ICR **3.2x → 2.4x** against **2.75x**, Current Ratio **1.31x → 1.19x** against **1.25x**, and DSO **58 → 63 days** against **60 days**. ER-01 has an email deadline of **17 Dec 2026, 17:00 SGT** but a SharePoint tracker deadline of **18 Dec 2026, 12:00 SGT**; both remain visible until reconciled.
 
 ## Pain points
 
@@ -29,11 +29,10 @@ The committee cross-app ground truth is a Top 5 exposure of **SGD 2,074,750**; I
 - Summarises and triages Outlook threads while preserving source references and unresolved deadlines.
 - Drafts and coaches professional committee and escalation communications without bypassing human review.
 - Uses Teams Catch Up and citation checks to separate confirmed facts from unverified speech and missing ownership.
-- Synthesises four Outlook threads, three Teams channels and provided SharePoint assets into a traceable pre-read and action matrix.
 
 ## Demo steps
 
-**Preparation 6 min** → **Stage 1 Outlook Summary & Triage 8 min** → **Stage 2 Outlook Draft & Coaching 10 min** → **Stage 3 Schedule with Copilot 6 min** → **Stage 4 Teams Catch-Up & Citations 10 min** → **Stage 5 Teams Rewrite & Escalation 8 min** → **Stage 6 Cross-App Synthesis & Review 12 min**
+**Preparation 6 min** → **Stage 1 Outlook Summary & Triage 8 min** → **Stage 2 Outlook Draft & Coaching 10 min** → **Stage 3 Schedule with Copilot 6 min** → **Stage 4 Teams Catch-Up & Citations 10 min** → **Stage 5 Teams Rewrite & Escalation 8 min**
 
 ### 60-minute main path
 
@@ -47,7 +46,6 @@ Use the [Lab guide](./lab.md) for operations and the [Prompt pack](./prompt-pack
 | Stage 3 — Schedule with Copilot | 6 min | Save a 30-minute pre-alignment meeting draft from the credit committee thread; verify participants and evidence gates manually. |
 | Stage 4 — Teams Channel Catch-Up & Citation Audit | 10 min | Open selected multi-reply discussions in two Teams channels and verify citations rather than summarising the whole workspace. |
 | Stage 5 — Teams Compose Rewrite & Escalation Post | 8 min | Rewrite messy escalation notes in the Teams compose box and keep the baseline unchanged. |
-| Stage 6 — Cross-App Synthesis & Final Review | 12 min | Synthesize four Outlook threads, three Teams channels and provided SharePoint assets into a committee pre-read and action matrix. |
 | **Total** | **60 min** | **6 + 8 + 10 + 6 + 10 + 8 + 12 = 60 minutes.** |
 
 ## Optional Extensions
@@ -99,7 +97,6 @@ By the end, the presenter/team produces:
 - A saved-only meeting draft with attendees, subject and evidence gates manually checked.
 - A citation-audited Teams catch-up that separates confirmed facts, unverified speech and missing owners.
 - A rewritten, unsent Teams escalation summary with status labels and named next actions.
-- A one-page 18 Dec Credit Committee Pre-Read & Action Matrix grounded in the provided Outlook, Teams and SharePoint sources.
 
 ## Prerequisites
 
@@ -114,7 +111,7 @@ By the end, the presenter/team produces:
 | File | Purpose / real path |
 | --- | --- |
 | [`./README.md`](./README.md) | English-primary package overview and 60-minute main path. |
-| [`./lab.md`](./lab.md) | Step-by-step six-stage lab with answer checks. |
+| [`./lab.md`](./lab.md) | Step-by-step five-stage lab with answer checks. |
 | [`./prompt-pack.md`](./prompt-pack.md) | Ready-to-copy prompts and explicit draft/post states. |
 | [`./instructor-guide.md`](./instructor-guide.md) | Facilitation, run of show and tenant-seeding guidance. |
 | [`./data-preview.md`](./data-preview.md) | Read-only preview of all seeded Outlook, Teams, SharePoint list, workbook and DOCX demo data (no tenant seeding required). |
