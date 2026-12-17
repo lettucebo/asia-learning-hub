@@ -6,9 +6,9 @@
 
 | 실습 정보 | 값 |
 | --- | --- |
-| 소요 시간 | 핵심 경로 **60분** |
+| 소요 시간 | 핵심 경로 **52분** |
 | 주요 애플리케이션 | New Outlook 또는 Outlook on the web; Microsoft Teams; 동일 M365 테넌트의 SharePoint |
-| 대상 | 간앱 신용, 재무 및 감사 데모를 진행하는 MTT |
+| 대상 | Outlook 및 Teams 신용, 재무 및 감사 데모를 진행하는 MTT |
 | 교육 라이선스 | 가상 데모 데이터로, 교육용으로만 사용 |
 
 > [!WARNING]
@@ -16,7 +16,7 @@
 
 ## 준비
 
-**5분 · 워크스페이스, Copilot 액세스 및 7-part prompt formula**
+**6분 · 워크스페이스, Copilot 액세스 및 7-part prompt formula**
 
 1. 발표자와 학습자가 **New Outlook 또는 Outlook on the web**와 **Microsoft Teams**에서 M365 Copilot에 접근할 수 있는지 확인합니다.
 2. 제공된 `Meridian Credit & Audit Workspace`를 엽니다. SharePoint 파일, `Evidence Request Tracker`, `Credit Committee Decision Log` 및 세 개의 데이터 통합 문서가 접근 가능한지 확인합니다.
@@ -84,7 +84,7 @@
 
 ## Stage 2 — Copilot을 이용한 Outlook 초안 작성 및 코칭
 
-**9분 · 2026년 12월 18일 신용위원회 조율 이메일 스레드**
+**10분 · 2026년 12월 18일 신용위원회 조율 이메일 스레드**
 
 ### A. SharePoint 브리핑을 사용하는 Copilot 초안 작성
 
@@ -104,13 +104,13 @@
 
 ### B. Copilot 코칭
 
-다음 거친 초안을 **Coaching by Copilot**에 의도적으로 붙여 넣습니다.
+**To/Cc**를 비운 뒤 다음 거친 초안을 새 **Outlook 회신 초안**에 의도적으로 붙여 넣고 텍스트를 선택합니다.
 
 ```text
 재무팀은 아무것도 입증하지 못했고 계속 시간을 낭비하고 있습니다. Meridian의 변명은 용납할 수 없습니다. 미완료 증빙 뒤에 숨지 말고 지금 전체 25.0M을 추진해야 합니다. 위원회가 반대하면 관계를 방해하는 것입니다.
 ```
 
-Copilot에게 다음과 같이 요청합니다.
+인라인 Copilot 메뉴에서 **Get coaching**(또는 도구 모음 Copilot 아이콘 → **Coaching by Copilot**)을 클릭해 Tone, Reader Sentiment 및 Clarity 제안을 확인한 뒤 Copilot에게 다음과 같이 요청합니다.
 
 ```text
 이 초안의 Tone, Reader Sentiment 및 Clarity를 코칭하세요. 비난조 표현을 식별하고 위원회 사실을 유지하며 승인을 약속하지 않는 중립적이고 전문적인 재작성안을 제안하세요. 원본 이메일을 발송하거나 변경하지 마세요.
@@ -241,27 +241,30 @@ Calendar Instructions는 단독으로 실행할 수 있습니다.
 
 각 채널을 열고 특정 답글이 여러 달린 대화를 선택합니다. Copilot에 전체 Team 또는 Workspace를 원클릭으로 요약하도록 요청하지 않습니다.
 
+> [!NOTE]
+> Teams는 타임스탬프를 로컬 시간대로 변환하며 약 1주일 이내 게시물은 `Saturday 11:00 AM`처럼 요일과 시간만 표시될 수 있습니다. 전체 날짜는 타임스탬프에 마우스를 올려 확인하세요. 본문 날짜(예: `11 Dec 2026 at 23:48`)는 분개 게시일이므로 작성자, 시작 문구, 게시물 위치(Post 4 / 최신)로 각 스레드를 찾으세요.
+
 ### A. `Audit-and-Exceptions`
 
-2026년 12월 12일 11:00 SGT에 게시된 `Audit-and-Exceptions`의 조정 대화를 열고 다음 답글을 검토합니다.
+`Audit-and-Exceptions`의 4번째 게시물(최신)로서 **Lee Gu**(Credit Lead)가 작성한 대화를 엽니다. 시작 문구는 `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`, 게시 시각은 `12 Dec 2026, 11:00 SGT`입니다. 다음 답글을 검토합니다.
 
-- Financial Controller의 11:45 SGT 답글.
-- Operations Risk Lead의 12:25 SGT 답글.
-- Data Analytics Lead의 13:05 SGT 답글.
+- `Lidia Holloway` (Financial Controller) — 11:45 SGT.
+- `Adele Vance` (Operations Risk Lead) — 12:25 SGT.
+- `Grady Archie` (Data Analytics Lead) — 13:05 SGT.
 
 ```text
-이 2026년 12월 12일 Audit-and-Exceptions 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종료 상태를 추론하지 마세요.
+Lee Gu가 시작한 다섯 개 예외 그룹에 관한 이 Audit-and-Exceptions 조정 대화 내용을 요약하세요. 다섯 개 예외 그룹, 정확한 합계 SGD 2,074,750, 담당자, 상태 및 마감일을 식별하세요. 모든 인용을 클릭하고 ER-04와 ER-05를 Unassigned로 표시하세요. 초안이나 구두 주장에서 종결을 추론하지 마세요.
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-2026년 12월 13일 09:30 SGT에 게시된 `Collateral-and-IT-Controls`의 담보 및 ERP 연표 대화를 열고 다음 답글을 검토합니다.
+`Collateral-and-IT-Controls`의 4번째 게시물(최신)로서 **Diego Siciliani**(IT Controls Lead)가 작성한 대화를 엽니다. 시작 문구는 `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`, 게시 시각은 `13 Dec 2026, 09:30 SGT`입니다. 담보 계산은 3번째 게시물의 `Alex Wilber`에 있습니다. 다음 답글을 검토합니다.
 
-- Security Audit Lead의 10:15 SGT 답글.
-- Credit Chair의 10:55 SGT 답글.
+- `Joni Sherman` (Security Audit Lead) — 10:15 SGT.
+- `Patti Fernandez` (Credit Chair) — 10:55 SGT.
 
 ```text
-이 2026년 12월 13일 Collateral-and-IT-Controls 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
+Diego Siciliani가 시작한 이 Collateral-and-IT-Controls FIN_POST_SG02 ERP 접근 타임라인 대화 내용을 요약하세요. FIN_POST_SG02를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적하고 PCJ-2612-03A/B, PCJ-2612-04 및 PCJ-2612-01과 연결하며 통제 게이트를 재무 노출과 별도로 유지하세요. 11 Dec 23:48 취소와 ER-06 Partial 상태를 인용하세요. 이름 있는 운영자와 개선 경계가 확인되지 않았다면 접근 로그를 완료된 것으로 처리하지 마세요.
 ```
 
 **후속 질문 — 인용 감사**
@@ -292,7 +295,7 @@ Confirmed, Inferred, Assumed, Conflicting 또는 Unresolved를 사용하세요. 
 - `PCJ-2612-03A/B`는 SGD 200,000 Harbour Legal 쌍이며 ER-05는 **Open, Unassigned, due TBD**입니다.
 - `PCJ-2612-04`는 SGD 99,900 특수관계자/자가 승인 항목이며 ER-03는 **Open**입니다.
 - `PCJ-2612-05A-C`는 각각 SGD 24,950인 세 건으로 합계 **SGD 74,850**입니다.
-- 2026년 12월 13일 `Collateral-and-IT-Controls`의 담보 및 ERP 연표는 `FIN_POST_SG02`를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적합니다. ER-06은 **Partial**이며 6주 권한 철회 추적과 공유 프로필 로그를 요청합니다.
+- 2026년 12월 13일 `Collateral-and-IT-Controls` 4번째 게시물(최신, Diego Siciliani)의 `FIN_POST_SG02` ERP 접근 타임라인은 `FIN_POST_SG02`를 4 Dec, 7 Dec 및 11 Dec에 걸쳐 추적합니다. 담보 계산은 3번째 게시물의 Alex Wilber에 있습니다. ER-06은 **Partial**이며 6주 권한 철회 추적과 공유 프로필 로그를 요청합니다.
 
 **자동 확인이 아닌 분류가 필요한 사항**
 
@@ -310,7 +313,7 @@ Confirmed, Inferred, Assumed, Conflicting 또는 Unresolved를 사용하세요. 
 
 ## Stage 5 — Teams Compose 재작성 및 에스컬레이션 게시
 
-**7분 · `General` 채널**
+**8분 · `General` 채널**
 
 다음 의도적으로 지저분한 메모 세트를 Teams compose box에 붙여 넣습니다.
 
@@ -355,73 +358,6 @@ Inventory 28.9에서 unsigned in transit 2.3과 slow moving 4.1을 차감하면 
 | ER-05 | `… 미해결` / `Open`; Unassigned; 마감일 TBD. |
 | ER-06 | `… 미해결` / `Partial`; Diego Siciliani; 17 Dec 2026, 12:00 SGT. |
 | 시설 | `✓ 확인됨` 기준선: 전면 SGD 25.0M은 승인되지 않았습니다. 조건부 SGD 18.0M 60일 브리지를 권고하며 SGD 7.0M을 보유합니다. |
-
-</details>
-
-## Stage 6 — 간앱 종합 및 최종 검토
-
-**11분 · Teams의 M365 간앱 채팅에서 Copilot**
-
-Teams에서 M365용 **Copilot**을 열고 하나의 간앱 종합 프롬프트를 실행합니다. 다음을 모두 포함해야 합니다.
-
-- 네 개의 Outlook 스레드: 매출 취소 검토, 공급업체/지급 예외, 담보 및 ERP 접근, 2026년 12월 18일 위원회 조율.
-- 세 개의 Teams 채널: `General`, `Audit-and-Exceptions`, `Collateral-and-IT-Controls`.
-- SharePoint: `Meridian_PreClose_Executive_Briefing.docx`, `Meridian_IT_Access_and_Collateral_Review_Notes.docx`, `Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`, `Evidence Request Tracker`, `Credit Committee Decision Log`.
-
-**주요 프롬프트**
-
-```text
-신용위원회 서기로서 행동하세요. 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 나열된 SharePoint 브리핑, 통합 문서와 목록 전체에서 모든 간채널 모순과 미해결 항목을 식별하세요. 1페이지 분량의 18 Dec Credit Committee Pre-Read & Action Matrix를 작성하세요. 각 행에 상태 레이블, 정확한 출처 인용, 노출액 또는 비율, 담당자, 마감일, 다음 조치 및 위원회 영향을 표시하세요. 전면 SGD 25.0M 갱신과 조건부 SGD 18.0M 60일 브리지를 구분하세요. 브리지가 승인되거나 준비되었다고 표현하지 마세요.
-```
-
-**후속 질문**
-
-```text
-위원회 의사결정 종속성 순서대로 페이지를 구성하세요. 약정, 다섯 개 예외 그룹, ER-01~06, ERP 통제 게이트, 담보 한도 및 보유 tranche 순입니다. PCJ와 ER 합계를 정확히 조정하세요. 마지막 열을 “Release / Hold / Escalate”로 만들고 17 Dec 2026, 17:00 SGT 대 18 Dec 2026, 12:00 SGT의 ER-01 충돌을 포함하세요. 각 인용을 정확한 이메일, Teams 게시물/답글 또는 SharePoint 항목으로 연결하세요.
-```
-
-**상태 / 안전**
-
-- 결과는 시설 승인서가 아니라 사전검토 자료 및 조치 매트릭스입니다.
-- `⇄ 상충됨`에는 충돌하는 두 타임스탬프 또는 입장 모두 포함해야 합니다.
-- `… 미해결`에는 담당자와 마감일을 포함해야 하며 “TBD”는 담당자가 아닙니다.
-- 최종 출력은 아래 정답과 대조하여 검토해야 합니다.
-
-<details>
-<summary><strong>확인 예시 — Stage 6 기준 데이터</strong></summary>
-
-**위원회 핵심**
-
-- **조건:** 2026년 12월 18일 사실만으로는 전면 SGD 25.0M 갱신이 승인되지 않았습니다.
-- **권장 통제 자세:** ER-01부터 ER-06 종료를 기다려 **60일 SGD 18.0M 브리지**를 검토하고 **SGD 7.0M을 보유**합니다.
-- **담보:** 조정 적격 차입 기반은 **SGD 17.8M**이며 브리지 한도는 이를 SGD 0.2M 초과합니다.
-- **상위 5개:** 합계 **SGD 2,074,750**입니다. 개별 그룹을 상계, 반올림 또는 대체하지 않습니다.
-
-| 위원회 종속 항목 | 상태 | 기준 데이터 | 다음 조치 |
-| --- | --- | --- | --- |
-| ICR | `⇄ 상충됨` / `✓ 확인됨` 지표 | 기준 3.2x → 조정 2.4x; 소프트 트리거 2.75x | Lidia Holloway와 Pradeep Gupta가 ER-01을 검증하고 lock 전에 재계산합니다. |
-| Current Ratio | `⇄ 상충됨` / `✓ 확인됨` 지표 | 기준 1.31x → 조정 1.19x; 최소 기준 1.25x | Lidia Holloway가 위원회 전에 운전자본을 조정합니다. |
-| DSO | `⇄ 상충됨` / `✓ 확인됨` 지표 | 58 → 63일; 최대 60일 | Lidia Holloway가 매출채권과 연체 처리를 검증합니다. |
-| PCJ-2612-01 | `… 미해결` | SGD 1,250,000; 2026년 12월 11일 23:48; ER-01 Open | 취소 지원 자료를 확보하고 마감일 충돌을 조정합니다. |
-| PCJ-2612-02 | `… 미해결` | SGD 450,000; 2026년 12월 9일 19:40; ER-02 Partial | Isaiah Langer가 재활성화 및 GRN 증빙을 완료합니다. |
-| PCJ-2612-03A/B | `… 미해결` | SGD 200,000; 2026년 12월 4일 23:01/23:03; ER-05 Open, Unassigned | 담당자를 지정하고 인보이스와 범위 확인 자료를 확보합니다. |
-| PCJ-2612-04 | `… 미해결` | SGD 99,900; 2026년 12월 7일 22:55; ER-03 Open | Lidia Holloway가 이사회 공개 자료와 금리 벤치마크를 확보합니다. |
-| PCJ-2612-05A-C | `… 미해결` | SGD 74,850; 2026년 12월 10일 21:10/21:12/21:14 | 통제 담당자가 연계 지침과 이중 승인 경로를 테스트합니다. |
-| ER-04 | `… 미해결` / `Blocked` | SGD 6.4M 재고 haircut; Unassigned; 마감 2026년 12월 18일 09:00 SGT | 담당자를 지정하고 aging 및 서명된 MY/TH 재고 실사표를 확보합니다. |
-| ERP / ER-06 | `… 미해결` / `Partial` | 지연된 권한 철회 및 `FIN_POST_SG02`; Diego Siciliani; 마감 2026년 12월 17일 12:00 SGT | 인증, 게시 및 이름 있는 운영자 증빙을 확보하고 통제 게이트를 유지합니다. |
-
-**ER 상태 요약**
-
-- ER-01: Open — Lidia Holloway — 트래커 마감 2026년 12월 18일 12:00 SGT; 이메일 충돌은 2026년 12월 17일 17:00 SGT.
-- ER-02: Partial — Isaiah Langer — 2026년 12월 17일 15:00 SGT.
-- ER-03: Open — Lidia Holloway — 2026년 12월 17일 17:00 SGT.
-- ER-04: Blocked — Unassigned — 2026년 12월 18일 09:00 SGT.
-- ER-05: Open — Unassigned — 마감 TBD.
-- ER-06: Partial — Diego Siciliani — 2026년 12월 17일 12:00 SGT.
-
-**위원회 산출물**
-
-페이지에는 권고, 조건부 승인 경계 및 보유 SGD 7.0M tranche에 대한 별도 해제 의사결정이 포함되어야 합니다. 브리지가 준비되었다거나 전면 시설이 승인되었다고 말하지 않습니다.
 
 </details>
 
@@ -486,4 +422,4 @@ Teams AI 요약/Recap 임계값을 충족하려면 미팅을 **최소 5분 이�
 
 **Fallback**
 
-사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 **Copilot Chat prep**을 사용하는 방법은 **fallback**입니다. 이 fallback에만 Prompt #25를 사용합니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아닙니다.
+사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 **Copilot Chat prep**을 사용하는 방법은 **fallback**입니다. 이 fallback에만 Prompt #23을 사용합니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아닙니다.

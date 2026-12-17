@@ -15,7 +15,7 @@
 
 Meridian Retail Group Pte. Ltd.는 싱가포르, 말레이시아, 태국에 18개 매장, 하나의 이커머스 플랫폼, 세 개의 유통 센터를 운영하는 가상의 지역 소매업체입니다. 12월 18일 의사결정은 약정 비율, 분개 증빙, 공급업체 및 지급 통제, ERP 접근, 재고 담보 및 시설 한도를 함께 조정해야 합니다.
 
-위원회 간 앱 기준 데이터는 상위 5개 노출액 **SGD 2,074,750**이며, ICR은 **3.2x → 2.4x**로 소프트 트리거 기준 **2.75x**를 초과 위반하고, Current Ratio는 **1.31x → 1.19x**로 기준 **1.25x**를 하회하며, DSO는 **58 → 63일**로 최대 기준 **60일**을 초과합니다. ER-01은 이메일 마감일이 **17 Dec 2026, 17:00 SGT**이지만 SharePoint 트래커 마감일은 **18 Dec 2026, 12:00 SGT**이며, 조정될 때까지 두 일정이 모두 유지됩니다.
+위원회 기준 데이터는 상위 5개 노출액 **SGD 2,074,750**이며, ICR은 **3.2x → 2.4x**로 소프트 트리거 기준 **2.75x**를 초과 위반하고, Current Ratio는 **1.31x → 1.19x**로 기준 **1.25x**를 하회하며, DSO는 **58 → 63일**로 최대 기준 **60일**을 초과합니다. ER-01은 이메일 마감일이 **17 Dec 2026, 17:00 SGT**이지만 SharePoint 트래커 마감일은 **18 Dec 2026, 12:00 SGT**이며, 조정될 때까지 두 일정이 모두 유지됩니다.
 
 ## 주요 문제점
 
@@ -30,26 +30,24 @@ Meridian Retail Group Pte. Ltd.는 싱가포르, 말레이시아, 태국에 18�
 - 인적 검토를 우회하지 않고 전문적인 위원회 및 에스컬레이션 커뮤니케이션을 초안 작성하고 코칭합니다.
 - 초대장을 보내거나 지침을 승인하지 않고 저장 전용 캘린더 초안 작성, 개인 Focus Time, 슬롯 미리보기 및 캘린더 자동화를 시연합니다.
 - Teams Catch Up과 인용 검사를 사용하여 확인된 사실과 검증되지 않은 발언 및 누락된 소유를 구분합니다.
-- 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 제공된 SharePoint 자산을 추적 가능한 사전검토 자료와 조치 매트릭스로 종합합니다.
 
 ## 데모 진행
 
-**준비 5분** → **Stage 1 Outlook 요약 및 분류 8분** → **Stage 2 Outlook 초안 작성 및 코칭 9분** → **Stage 3 — Outlook Calendar & Schedule with Copilot 10분** → **Stage 4 Teams Catch-Up 및 인용 감사 10분** → **Stage 5 Teams 문구 재작성 및 에스컬레이션 7분** → **Stage 6 간앱 종합 및 최종 검토 11분**
+**준비 6분** → **Stage 1 Outlook 요약 및 분류 8분** → **Stage 2 Outlook 초안 작성 및 코칭 10분** → **Stage 3 — Outlook Calendar & Schedule with Copilot 10분** → **Stage 4 Teams Catch-Up 및 인용 감사 10분** → **Stage 5 Teams 문구 재작성 및 에스컬레이션 8분**
 
-### 60분 핵심 경로
+### 52분 핵심 경로
 
 운영 절차는 [실습 가이드](./lab.md)를 참고하고, 바로 복사해 사용할 수 있는 프롬프트는 [프롬프트 팩](./prompt-pack.md)을 참고하세요.
 
 | 단계 | 시간 | 시연 내용 |
 | --- | ---: | --- |
-| 준비 | 5분 | New Outlook 또는 Outlook on the web와 Teams를 열고 접근 권한, 제공된 출처 및 7개 요소 프롬프트 공식를 확인합니다. |
+| 준비 | 6분 | New Outlook 또는 Outlook on the web와 Teams를 열고 접근 권한, 제공된 출처 및 7개 요소 프롬프트 공식를 확인합니다. |
 | Stage 1 — Outlook 스레드 요약 및 받은 편지함 분류 | 8분 | 매출 취소 이메일 스레드를 요약한 뒤, 네 개의 Outlook 스레드에 걸쳐 최근 Meridian 마감 전 검토 이메일을 교차 추적합니다. |
-| Stage 2 — Copilot을 이용한 Outlook 초안 작성 및 코칭 | 9분 | `/`를 사용하여 임원 브리핑을 참조하고, 위원회 회신 초안을 작성하며 의도적으로 직설적인 초안을 코칭합니다. |
+| Stage 2 — Copilot을 이용한 Outlook 초안 작성 및 코칭 | 10분 | `/`를 사용하여 임원 브리핑을 참조하고, 위원회 회신 초안을 작성하며 의도적으로 직설적인 초안을 코칭합니다. |
 | Stage 3 — Outlook Calendar & Schedule with Copilot | 10분 | 3A–3D 주요 흐름을 사용하여 저장 전용 30분 조율 미팅 또는 의제 초안, 개인 일정 작업, 슬롯 미리보기 및 선택적 자동화를 진행합니다. |
 | Stage 4 — Teams 채널 Catch-Up 및 인용 감사 | 10분 | 두 Teams 채널에서 답글이 여러 달린 선별된 대화를 열고 전체 작업공간을 요약하는 대신 인용을 확인합니다. |
-| Stage 5 — Teams Compose 재작성 및 에스컬레이션 게시 | 7분 | Teams compose box에서 지저분한 에스컬레이션 메모를 재작성하고 기준 상태를 변경하지 않습니다. |
-| Stage 6 — 간앱 종합 및 최종 검토 | 11분 | 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 제공된 SharePoint 자산을 위원회 사전검토 자료와 조치 매트릭스로 종합합니다. |
-| **합계** | **60분** | **5 + 8 + 9 + 10 + 10 + 7 + 11 = 60분.** |
+| Stage 5 — Teams Compose 재작성 및 에스컬레이션 게시 | 8분 | Teams compose box에서 지저분한 에스컬레이션 메모를 재작성하고 기준 상태를 변경하지 않습니다. |
+| **합계** | **52분** | **6 + 8 + 10 + 10 + 10 + 8 = 52분.** |
 
 **Stage 3 하위 단계:** **3A** Email → Meeting Draft; **3B** Calendar Event Form 의제와 Context IQ; **3C** 개인 Focus Time 및 미리보기 전용 슬롯 검색; **3D** Auto-Reschedule 및 확인 카드에서만 가능한 Calendar Instructions.
 
@@ -100,7 +98,7 @@ Teams AI 요약/Recap 임계값을 충족하려면 미팅을 **최소 5분 이�
 
 New Outlook 또는 Outlook on the web에서 예약된 미팅 이벤트를 엽니다. 상단의 **Prepare for this meeting** Insights 카드에서 Overview, Tasks, Actions, Recap, Topics 및 관련 이메일/문서를 확인합니다. 카드 나머지 내용을 펼치려면 **Show more**를 클릭하고, Copilot과 채팅에서 계속 준비하려면 **suggested prompt(추천 프롬프트)**를 선택합니다.
 
-Fallback: 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 Copilot Chat으로 준비하는 방법은 명확한 **fallback**입니다(Prompt #25). 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아닙니다.
+Fallback: 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 Copilot Chat으로 준비하는 방법은 명확한 **fallback**입니다(Prompt #23). 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아닙니다.
 
 ## 데모 결과
 
@@ -111,7 +109,6 @@ Fallback: 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 �
 - 참석자, 제목 및 증빙 게이트가 수동으로 확인된 저장 전용 미팅 또는 캘린더 초안과 개인 0-attendee Focus Time 블록, 미리보기 전용 슬롯 확인 및 선택적 자동 일정 변경/확인 카드 전용 Calendar Instructions.
 - 확인된 사실, 검증되지 않은 발언 및 누락된 담당자를 구분하는 인용 감사 완료 Teams Catch-Up.
 - 상태 레이블과 명명된 다음 조치가 포함된 재작성된 미발송 Teams 에스컬레이션 요약.
-- 제공된 Outlook, Teams 및 SharePoint 출처에 근거한 1페이지 2026년 12월 18일 신용위원회 사전검토 자료 및 조치 매트릭스.
 
 ## 사전 준비
 
@@ -125,8 +122,8 @@ Fallback: 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 �
 
 | 파일 | 목적 / 실제 경로 |
 | --- | --- |
-| [`../../README.md`](../../README.md) | 영어 원본 패키지 개요 및 60분 핵심 경로. |
-| [`./lab.md`](./lab.md) | 정답 확인을 포함한 단계별 6단계 실습. |
+| [`../../README.md`](../../README.md) | 영어 원본 패키지 개요 및 52분 핵심 경로. |
+| [`./lab.md`](./lab.md) | 정답 확인을 포함한 단계별 5단계 실습. |
 | [`./prompt-pack.md`](./prompt-pack.md) | 바로 사용할 수 있는 프롬프트와 명시적인 초안/게시 상태. |
 | [`./instructor-guide.md`](./instructor-guide.md) | 진행 요령, 진행표 및 테넌트 시딩 지침. |
 | [`./data-preview.md`](./data-preview.md) | 테넌트 시딩 없이 확인할 수 있는 데모 데이터 미리보기와 Stage별 출처 내용. |

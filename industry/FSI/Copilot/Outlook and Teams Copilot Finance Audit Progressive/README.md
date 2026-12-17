@@ -15,7 +15,7 @@ The standalone package is an independent sister kit to `Excel Copilot Finance Au
 
 Meridian Retail Group Pte. Ltd. is fictional and regional: 18 stores across Singapore, Malaysia and Thailand, one e-commerce platform and three distribution centres. The 18 December decision must reconcile covenant ratios, journal evidence, vendor and disbursement controls, ERP access, inventory collateral and facility capacity.
 
-The committee cross-app ground truth is a Top 5 exposure of **SGD 2,074,750**; ICR **3.2x → 2.4x** against **2.75x**, Current Ratio **1.31x → 1.19x** against **1.25x**, and DSO **58 → 63 days** against **60 days**. ER-01 has an email deadline of **17 Dec 2026, 17:00 SGT** but a SharePoint tracker deadline of **18 Dec 2026, 12:00 SGT**; both remain visible until reconciled.
+The committee ground truth is a Top 5 exposure of **SGD 2,074,750**; ICR **3.2x → 2.4x** against **2.75x**, Current Ratio **1.31x → 1.19x** against **1.25x**, and DSO **58 → 63 days** against **60 days**. ER-01 has an email deadline of **17 Dec 2026, 17:00 SGT** but a SharePoint tracker deadline of **18 Dec 2026, 12:00 SGT**; both remain visible until reconciled.
 
 ## Pain points
 
@@ -30,26 +30,24 @@ The committee cross-app ground truth is a Top 5 exposure of **SGD 2,074,750**; I
 - Drafts and coaches professional committee and escalation communications without bypassing human review.
 - Demonstrates saved-only calendar drafting, personal Focus Time, slot previews and calendar automation without sending invitations or approving instructions.
 - Uses Teams Catch Up and citation checks to separate confirmed facts from unverified speech and missing ownership.
-- Synthesises four Outlook threads, three Teams channels and provided SharePoint assets into a traceable pre-read and action matrix.
 
 ## Demo steps
 
-**Preparation 5 min** → **Stage 1 Outlook Summary & Triage 8 min** → **Stage 2 Outlook Draft & Coaching 9 min** → **Stage 3 — Outlook Calendar & Schedule with Copilot: 10 min** → **Stage 4 Teams Catch-Up & Citations 10 min** → **Stage 5 Teams Rewrite & Escalation 7 min** → **Stage 6 Cross-App Synthesis & Review 11 min**
+**Preparation 6 min** → **Stage 1 Outlook Summary & Triage 8 min** → **Stage 2 Outlook Draft & Coaching 10 min** → **Stage 3 — Outlook Calendar & Schedule with Copilot: 10 min** → **Stage 4 Teams Catch-Up & Citations 10 min** → **Stage 5 Teams Rewrite & Escalation 8 min**
 
-### 60-minute main path
+### 52-minute main path
 
 Use the [Lab guide](./lab.md) for operations and the [Prompt pack](./prompt-pack.md) for copy-ready prompts.
 
 | Phase | Time | What it showcases |
 | --- | ---: | --- |
-| Preparation | 5 min | Open New Outlook or Outlook on the web and Teams; confirm access, the provided sources and the 7-part prompt formula. |
+| Preparation | 6 min | Open New Outlook or Outlook on the web and Teams; confirm access, the provided sources and the 7-part prompt formula. |
 | Stage 1 — Outlook Thread Summary & Inbox Triage | 8 min | Summarise the revenue-reversal email thread, then cross-trace all recent Meridian Pre-Close Review emails across four Outlook threads. |
-| Stage 2 — Outlook Draft & Coaching by Copilot | 9 min | Use `/` to reference the executive briefing, draft a committee reply and coach an intentionally blunt draft. |
+| Stage 2 — Outlook Draft & Coaching by Copilot | 10 min | Use `/` to reference the executive briefing, draft a committee reply and coach an intentionally blunt draft. |
 | Stage 3 — Outlook Calendar & Schedule with Copilot | 10 min | Use 3A–3D highlights to draft a saved-only 30-minute alignment, agenda or personal calendar action, slot preview and optional automation. |
 | Stage 4 — Teams Channel Catch-Up & Citation Audit | 10 min | Open selected multi-reply discussions in two Teams channels and verify citations rather than summarising the whole workspace. |
-| Stage 5 — Teams Compose Rewrite & Escalation Post | 7 min | Rewrite messy escalation notes in the Teams compose box and keep the baseline unchanged. |
-| Stage 6 — Cross-App Synthesis & Final Review | 11 min | Synthesize four Outlook threads, three Teams channels and provided SharePoint assets into a committee pre-read and action matrix. |
-| **Total** | **60 min** | **5 + 8 + 9 + 10 + 10 + 7 + 11 = 60 minutes.** |
+| Stage 5 — Teams Compose Rewrite & Escalation Post | 8 min | Rewrite messy escalation notes in the Teams compose box and keep the baseline unchanged. |
+| **Total** | **52 min** | **6 + 8 + 10 + 10 + 10 + 8 = 52 minutes.** |
 
 **Stage 3 sub-parts:** **3A** Email → Meeting Draft; **3B** Calendar Event Form agenda with Context IQ; **3C** personal Focus Time and preview-only slot search; **3D** Auto-Reschedule and confirmation-card-only Calendar Instructions.
 
@@ -99,7 +97,7 @@ Prerequisites: use an **already scheduled, preflighted upcoming 1:1 or content-r
 
 Open the scheduled meeting event in New Outlook or Outlook on the web. Inspect the **Prepare for this meeting** Insights card at the top—Overview, Tasks, Actions, Recap, Topics and related emails/docs. Click **Show more** to expand the rest of the card, or select a **suggested prompt** to continue preparing with Copilot in chat.
 
-Fallback: direct Copilot Chat prep from the event (Prompt #25) is clearly a **fallback** when proactive Insights are unavailable or unindexed. The Chat fallback is not evidence that the proactive Calendar Insights card works.
+Fallback: direct Copilot Chat prep from the event (Prompt #23) is clearly a **fallback** when proactive Insights are unavailable or unindexed. The Chat fallback is not evidence that the proactive Calendar Insights card works.
 
 ## Demo outcome
 
@@ -110,7 +108,6 @@ By the end, the presenter/team produces:
 - A saved-only meeting or calendar draft with attendees, subject and evidence gates manually checked, plus a personal 0-attendee Focus Time block, a preview-only slot check and optional auto-reschedule / confirmation-card-only Calendar Instructions.
 - A citation-audited Teams catch-up that separates confirmed facts, unverified speech and missing owners.
 - A rewritten, unsent Teams escalation summary with status labels and named next actions.
-- A one-page 18 Dec Credit Committee Pre-Read & Action Matrix grounded in the provided Outlook, Teams and SharePoint sources.
 
 ## Prerequisites
 
@@ -124,8 +121,8 @@ By the end, the presenter/team produces:
 
 | File | Purpose / real path |
 | --- | --- |
-| [`./README.md`](./README.md) | English-primary package overview and 60-minute main path. |
-| [`./lab.md`](./lab.md) | Step-by-step six-stage lab with answer checks. |
+| [`./README.md`](./README.md) | English-primary package overview and 52-minute main path. |
+| [`./lab.md`](./lab.md) | Step-by-step five-stage lab with answer checks. |
 | [`./prompt-pack.md`](./prompt-pack.md) | Ready-to-copy prompts and explicit draft/post states. |
 | [`./instructor-guide.md`](./instructor-guide.md) | Facilitation, run of show and tenant-seeding guidance. |
 | [`./data-preview.md`](./data-preview.md) | Read-only preview of all seeded Outlook, Teams, SharePoint list, workbook and DOCX demo data (no tenant seeding required). |

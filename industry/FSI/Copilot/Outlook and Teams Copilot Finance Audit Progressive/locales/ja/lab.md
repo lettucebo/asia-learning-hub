@@ -6,9 +6,9 @@
 
 | ラボ項目 | 内容 |
 | --- | --- |
-| 所要時間 | メイン手順 **60 分** |
+| 所要時間 | メイン手順 **52 分** |
 | メインアプリケーション | New Outlook または Outlook on the web、Microsoft Teams、同じ M365 テナント内の SharePoint |
-| 対象 | クロスアプリの与信、財務、監査デモを進行する MTT |
+| 対象 | Outlook および Teams での与信、財務、監査デモを進行する MTT |
 | 研修ライセンス | 架空のデモデータ。研修用途のみ |
 
 > [!WARNING]
@@ -16,7 +16,7 @@
 
 ## 準備
 
-**5分 · ワークスペース、Copilot アクセス権、7-part prompt formula**
+**6分 · ワークスペース、Copilot アクセス権、7-part prompt formula**
 
 1. 発表者と受講者が、**New Outlook または Outlook on the web** と **Microsoft Teams** で M365 Copilot にアクセスできることを確認します。
 2. 提供された Meridian Credit & Audit Workspace を開きます。SharePoint ファイル、`Evidence Request Tracker`、`Credit Committee Decision Log`、3つのデータブックにアクセスできることを確認します。
@@ -82,7 +82,7 @@
 
 ## Stage 2 — CopilotによるOutlook下書き作成・表現指導
 
-**9分 · 18 Dec Credit Committee Alignment メールスレッド**
+**10分 · 18 Dec Credit Committee Alignment メールスレッド**
 
 ### A. SharePointブリーフィングを使用したCopilotによる下書き作成
 
@@ -102,13 +102,13 @@
 
 ### B. Copilotによる表現指導
 
-次の荒い草稿を意図的に **Coaching by Copilot** に貼り付けます。
+**To/Cc** をクリアし、次の荒い草稿を新しい **Outlook 返信下書き**に意図的に貼り付けてテキストを選択します。
 
 ```text
 財務チームは何も証明できておらず、時間を無駄にし続けています。Meridianの言い訳は容認できません。未完了の証跡を盾にせず、今すぐSGD 25.0Mの完全更新を進める必要があります。委員会が却下した場合、リレーションシップを妨害していることになります。
 ```
 
-Copilotに依頼します。
+インラインの Copilot メニューで **Get coaching**（またはツールバーの Copilot アイコン → **Coaching by Copilot**）をクリックして Tone、Reader Sentiment、Clarity の提案を確認し、続いて Copilot に依頼します。
 
 ```text
 この草稿について、Tone、Reader Sentiment、Clarityの観点で指導してください。非難的な表現を特定し、委員会の事実を保持しながら承認を約束しない、中立的で専門的な書き換え案を提案してください。送信したり、元メールを変更したりしないでください。
@@ -236,27 +236,30 @@ Outlookカレンダーで**Copilot Chat**を開きます。
 
 各チャンネルを開き、特定の複数返信ディスカッションを選択します。チーム全体またはワークスペース全体をワンクリックで要約するようCopilotに依頼しないでください。
 
+> [!NOTE]
+> Teams はタイムスタンプをローカルタイムゾーンに変換するため、約1週間以内の投稿では、`Saturday 11:00 AM` のように曜日と時刻のみが表示される場合があります。完全な日付はタイムスタンプにカーソルを合わせて確認してください。本文内の日付（例：`11 Dec 2026 at 23:48`）は仕訳の記帳日であり、各スレッドは投稿者、冒頭文、第4件（最新）で特定してください。
+
 ### A. `Audit-and-Exceptions`
 
-2026年12月12日11:00 SGTに投稿された `Audit-and-Exceptions` の調整ディスカッションを開き、返信を確認します。
+`Audit-and-Exceptions` の第4件（最新）である、**Lee Gu**（Credit Lead）が投稿したディスカッションを開きます。冒頭は `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`、投稿日時は `12 Dec 2026, 11:00 SGT`です。返信を確認します。
 
-- Financial Controller：11:45 SGT。
-- Operations Risk Lead：12:25 SGT。
-- Data Analytics Lead：13:05 SGT。
+- `Lidia Holloway`（Financial Controller）—11:45 SGT。
+- `Adele Vance`（Operations Risk Lead）—12:25 SGT。
+- `Grady Archie`（Data Analytics Lead）—13:05 SGT。
 
 ```text
-この2026年12月12日のAudit-and-Exceptionsディスカッションを要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05はUnassignedとマークしてください。下書きや口頭の主張から完了を推定しないでください。
+Lee Guが開始した5つの例外グループに関するこのAudit-and-Exceptionsの照合ディスカッションについて要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05をUnassignedとマークしてください。下書きや口頭の主張からクローズを推定しないでください。
 ```
 
 ### B. `Collateral-and-IT-Controls`
 
-2026年12月13日09:30 SGTに投稿された `Collateral-and-IT-Controls` の担保およびERPタイムラインディスカッションを開き、返信を確認します。
+`Collateral-and-IT-Controls` の第4件（最新）である、**Diego Siciliani**（IT Controls Lead）が投稿したディスカッションを開きます。冒頭は `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`、投稿日時は `13 Dec 2026, 09:30 SGT`です。担保計算は第3件の `Alex Wilber` にあります。返信を確認します。
 
-- Security Audit Lead：10:15 SGT。
-- Credit Chair：10:55 SGT。
+- `Joni Sherman`（Security Audit Lead）—10:15 SGT。
+- `Patti Fernandez`（Credit Chair）—10:55 SGT。
 
 ```text
-この2026年12月13日のCollateral-and-IT-Controlsディスカッションを要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
+Diego Sicilianiが開始したこのCollateral-and-IT-ControlsのFIN_POST_SG02 ERPアクセス年表ディスカッションについて要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
 ```
 
 **フォローアップ — 引用監査**
@@ -287,7 +290,7 @@ Confirmed、Inferred、Assumed、Conflicting、Unresolvedを使用してくだ�
 - `PCJ-2612-03A/B` は SGD 200,000 の Harbour Legal ペアで、ER-05は**Open、Unassigned、期限 TBD**です。
 - `PCJ-2612-04` は SGD 99,900 の関連当事者／自己承認項目で、ER-03は**Open**です。
 - `PCJ-2612-05A-C` は3件の SGD 24,950 支払いで、合計**SGD 74,850**です。
-- 2026年12月13日の `Collateral-and-IT-Controls` 担保およびERPタイムラインでは、`FIN_POST_SG02`を12月4日、7日、11日にまたがって追跡しています。ER-06は**Partial**で、6週間の失効追跡と共有プロファイルログを求めています。
+- 2026年12月13日の `Collateral-and-IT-Controls` 第4件（最新、Diego Siciliani）の `FIN_POST_SG02` ERPアクセス年表では、`FIN_POST_SG02`を12月4日、7日、11日にまたがって追跡しています。担保計算は第3件のAlex Wilberにあります。ER-06は**Partial**で、6週間の失効追跡と共有プロファイルログを求めています。
 
 **自動確認ではなく分類が必要**
 
@@ -305,7 +308,7 @@ Confirmed、Inferred、Assumed、Conflicting、Unresolvedを使用してくだ�
 
 ## Stage 5 — Teams 作成ボックスによる書き換え・エスカレーション投稿
 
-**7分 · `General`チャンネル**
+**8分 · `General`チャンネル**
 
 次の意図的に雑然としたメモをTeams作成ボックスに貼り付けます。
 
@@ -350,73 +353,6 @@ Teams作成ボックス内だけで書き直してください。すべての正
 | ER-05 | `… Unresolved` / `Open`。Unassigned。期限TBD。 |
 | ER-06 | `… Unresolved` / `Partial`。Diego Siciliani。17 Dec 2026, 12:00 SGT。 |
 | Facility | `✓ Confirmed`基準：完全なSGD 25.0Mは承認済みでない。条件付きSGD 18.0M、60日ブリッジ融資を推奨案とする。SGD 7.0Mを保留。 |
-
-</details>
-
-## Stage 6 — クロスアプリ統合・最終レビュー
-
-**11分 · M365クロスアプリチャットでのTeams Copilot**
-
-Teamsで、M365向けの**Copilot**を開き、クロスアプリ統合プロンプトを1つ実行します。次を対象にします。
-
-- 4つのOutlookスレッド：売上高反転レビュー、ベンダー／支払例外、担保およびERPアクセス、18 Dec委員会調整。
-- 3つのTeamsチャンネル：`General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`。
-- SharePoint：`Meridian_PreClose_Executive_Briefing.docx`、`Meridian_IT_Access_and_Collateral_Review_Notes.docx`、`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`、`Evidence Request Tracker`、`Credit Committee Decision Log`。
-
-**メインプロンプト**
-
-```text
-与信委員会の書記として行動してください。4つのOutlookスレッド、3つのTeamsチャンネル、記載されたSharePointブリーフィング、ブック、リスト全体を通して、クロスチャンネルの不一致と未解決項目をすべて特定してください。1ページの18 Dec Credit Committee Pre-Read & Action Matrixを作成してください。各行にStatus Label、正確なソース引用、エクスポージャーまたは比率、担当者、期限、次のアクション、委員会への影響を示してください。完全なSGD 25.0M更新を、条件付きSGD 18.0Mの60日ブリッジ融資とは分けてください。ブリッジ融資を承認済みまたは準備完了として提示しないでください。
-```
-
-**フォローアップ**
-
-```text
-ページを委員会判断の依存関係順に並べてください：コベナンツ、5つの例外グループ、ER-01～06、ERP統制ゲート、担保枠、保留トランシェ。PCJとERの合計を正確に照合してください。最終列を「Release / Hold / Escalate」とし、ER-01の不一致である17 Dec 2026, 17:00 SGT対18 Dec 2026, 12:00 SGTを含めてください。各引用を正確なメール、Teams投稿／返信、SharePoint項目にリンクしてください。
-```
-
-**状態／安全確認**
-
-- 結果は事前資料とアクションマトリックスであり、融資枠承認ではありません。
-- `⇄ Conflicting`には、競合する両方のタイムスタンプまたは判断を含める必要があります。
-- `… Unresolved`には担当者と期限を含める必要があります。`TBD`は担当者ではありません。
-- 最終結果は、以下の回答キーと照合して確認します。
-
-<details>
-<summary><strong>確認例 — Stage 6 の正解データ</strong></summary>
-
-**委員会の結論見出し**
-
-- **条件：** 12月18日の事実に基づき、完全なSGD 25.0M更新は承認されていません。
-- **推奨する統制された姿勢：** ER-01からER-06までの完了を条件に、**60日SGD 18.0Mブリッジ融資**を検討し、**SGD 7.0Mを保留**します。
-- **担保：** 調整後適格借入ベースは**SGD 17.8M**で、ブリッジ融資上限はそれを SGD 0.2M 上回っています。
-- **Top 5：** 合計**SGD 2,074,750**。個別グループを相殺、丸め、置換しないでください。
-
-| 委員会依存項目 | 状態 | 正解データ | 次のアクション |
-| --- | --- | --- | --- |
-| ICR | `⇄ Conflicting` / `✓ Confirmed` 指標 | 3.2x baseline → 2.4x adjusted；2.75x soft trigger | Lidia Holloway + Pradeep GuptaがER-01を検証し、確定前に再計算する。 |
-| Current Ratio | `⇄ Conflicting` / `✓ Confirmed` 指標 | 1.31x baseline → 1.19x adjusted；1.25x minimum | Lidia Hollowayが委員会前に運転資本を照合する。 |
-| DSO | `⇄ Conflicting` / `✓ Confirmed` 指標 | 58 → 63 days；60-day maximum | Lidia Hollowayが売掛債権と延滞処理を検証する。 |
-| PCJ-2612-01 | `… Unresolved` | SGD 1,250,000；11 Dec 2026, 23:48；ER-01 Open | 反転支援証跡を取得し、期限不一致を照合する。 |
-| PCJ-2612-02 | `… Unresolved` | SGD 450,000；9 Dec 2026, 19:40；ER-02 Partial | Isaiah Langerが再有効化とGRN証跡を完了する。 |
-| PCJ-2612-03A/B | `… Unresolved` | SGD 200,000；4 Dec 2026, 23:01/23:03；ER-05 Open、Unassigned | 担当者を割り当て、請求書とスコープ確認を取得する。 |
-| PCJ-2612-04 | `… Unresolved` | SGD 99,900；7 Dec 2026, 22:55；ER-03 Open | Lidia Hollowayが取締役会開示とレートベンチマークを取得する。 |
-| PCJ-2612-05A-C | `… Unresolved` | SGD 74,850；10 Dec 2026, 21:10/21:12/21:14 | 統制担当者がリンクされた指示と二重承認ルートをテストする。 |
-| ER-04 | `… Unresolved` / `Blocked` | SGD 6.4M inventory haircuts；Unassigned；期限 18 Dec 2026, 09:00 SGT | 担当者を割り当て、エイジングと署名済みMY／TH棚卸表を取得する。 |
-| ERP / ER-06 | `… Unresolved` / `Partial` | 失効遅延と`FIN_POST_SG02`；Diego Siciliani；期限 17 Dec 2026, 12:00 SGT | 認証、記帳、名義オペレーターの証跡を取得し、統制ゲートを保持する。 |
-
-**ERステータス要約**
-
-- ER-01：Open — Lidia Holloway — トラッカーでは 18 Dec 2026, 12:00 SGT。メール不一致は 17 Dec 2026, 17:00 SGT。
-- ER-02：Partial — Isaiah Langer — 17 Dec 2026, 15:00 SGT。
-- ER-03：Open — Lidia Holloway — 17 Dec 2026, 17:00 SGT。
-- ER-04：Blocked — Unassigned — 18 Dec 2026, 09:00 SGT。
-- ER-05：Open — Unassigned — 期限TBD。
-- ER-06：Partial — Diego Siciliani — 17 Dec 2026, 12:00 SGT。
-
-**委員会出力**
-
-ページには、推奨案、条件付き承認境界、保留SGD 7.0Mトランシェの個別の解放判断を含める必要があります。ブリッジ融資が準備完了であるとか、完全な融資枠が承認済みであるとは述べないでください。
 
 </details>
 
@@ -480,4 +416,4 @@ Live Transcriptionを有効にした**別のプライベートでスケジュー
 
 **フォールバック**
 
-proactive Insightsが利用できない、またはインデックス未取得の場合、イベントで直接**Copilot Chat prep**を使用します。フォールバックにはPrompt #25のみを使用します。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではありません。
+proactive Insightsが利用できない、またはインデックス未取得の場合、イベントで直接**Copilot Chat prep**を使用します。フォールバックにはPrompt #23のみを使用します。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではありません。

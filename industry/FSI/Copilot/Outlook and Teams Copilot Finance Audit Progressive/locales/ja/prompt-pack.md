@@ -70,6 +70,7 @@
 - **場所：** Outlook
 - **ソース／スレッド：** `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **状態：** **指導のみ — 元メールを送信または変更しないでください。**
+- **画面操作：** To/Cc をクリアして荒い文章を新しいメール返信下書きに貼り付けて選択し、インラインの Copilot メニューで **Get coaching**（またはツールバーの Copilot アイコン → **Coaching by Copilot**）をクリックして Tone、Reader Sentiment、Clarity を確認したうえで、下のプロンプトを実行します。
 
 まず次の荒い文章を貼り付けます。
 
@@ -162,11 +163,11 @@ ER-01の期限不一致を調整するため、Lee GuとLidia Hollowayの30分�
 
 - **場所：** Microsoft Teams
 - **ソース／チャンネル：** `Audit-and-Exceptions`
-- **ソース／スレッド：** 12 Dec 2026, 11:00 SGTに投稿された調整ディスカッション。11:45、12:25、13:05の返信を含む
+- **ソース／スレッド：** 第4件（最新）、Lee Guが投稿。冒頭は `"Lidia Holloway and Grady Archie — please reconcile all five exception groups..."`、2026年12月12日11:00 SGT（Teamsは約7日以内はローカルタイムゾーン／曜日で表示）。返信：`Lidia Holloway`（11:45）、`Adele Vance`（12:25）、`Grady Archie`（13:05 SGT）。
 - **状態：** **Catch-Upの閲覧のみ — Teamsに投稿しないでください。**
 
 ```text
-この12 Dec 2026 Audit-and-Exceptionsディスカッションを要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05はUnassignedとマークしてください。下書きや口頭の主張から完了を推定しないでください。
+Lee Guが開始した5つの例外グループに関するこのAudit-and-Exceptionsの照合ディスカッションについて要約してください。5つの例外グループ、正確な合計SGD 2,074,750、担当者、ステータス、期限を特定してください。すべての引用をクリックし、ER-04とER-05をUnassignedとマークしてください。下書きや口頭の主張からクローズを推定しないでください。
 ```
 
 ## 15. Stage 4 — Audit citation check
@@ -184,11 +185,11 @@ PCJ-2612-01からPCJ-2612-05Cについて、確認済みの仕訳事実と未解
 
 - **場所：** Microsoft Teams
 - **ソース／チャンネル：** `Collateral-and-IT-Controls`
-- **ソース／スレッド：** 13 Dec 2026, 09:30 SGTに投稿された担保およびERPタイムライン。10:15と10:55の返信を含む
+- **ソース／スレッド：** 第4件（最新）、Diego Sicilianiが投稿。`FIN_POST_SG02` ERPアクセス年表を開く冒頭は `"Joni Sherman and Patti Fernandez — we need to close the FIN_POST_SG02 chronology..."`、2026年12月13日09:30 SGT。担保計算は第3件のAlex Wilberにあります。返信：`Joni Sherman`（10:15）、`Patti Fernandez`（10:55 SGT）。
 - **状態：** **Catch-Upの閲覧のみ — Teamsに投稿しないでください。**
 
 ```text
-この13 Dec 2026 Collateral-and-IT-Controlsディスカッションを要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
+Diego Sicilianiが開始したこのCollateral-and-IT-ControlsのFIN_POST_SG02 ERPアクセス年表ディスカッションについて要約してください。FIN_POST_SG02を4 Dec、7 Dec、11 Decにまたがって追跡し、PCJ-2612-03A/B、PCJ-2612-04、PCJ-2612-01と関連付け、統制ゲートを財務エクスポージャーとは別に保持してください。11 Dec 23:48の反転とER-06のPartial状態を引用してください。名義オペレーターと是正範囲が確認されるまで、アクセスログを完了済みとして扱わないでください。
 ```
 
 ## 17. Stage 4 — Verified facts versus unverified speech
@@ -228,39 +229,18 @@ Teams作成ボックス内だけで書き直してください。すべての正
 書き換えをConciseに調整し、続いてProfessionalに調整してください。与信、財務、監査の対象読者向けのハイレベル委員会要約を作成してください。正確なER担当者、期限、ステータスラベルを保持し、SGD 25.0Mの更新を条件付きSGD 18.0Mの60日ブリッジ融資および保留するSGD 7.0Mトランシェとは分けてください。
 ```
 
-## 20. Stage 6 — M365 Copilot cross-app synthesis
-
-- **場所：** Teams — M365 Copilotクロスアプリチャット
-- **ソース／Outlook：** 売上高反転レビュー、ベンダー／支払例外、担保およびERPアクセス、12月18日委員会調整の4スレッドグループ
-- **ソース／Teams：** `General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`
-- **ソース／SharePoint：** エグゼクティブブリーフィング、IT／担保メモ、コベナンツブック、例外ブック、担保ブック、Evidence Request Tracker、Credit Committee Decision Log
-- **状態：** **チャット結果のみ — 会議、メール、投稿アクションを実行しないでください。**
-
-```text
-与信委員会の書記として行動してください。4つのOutlookスレッド、3つのTeamsチャンネル、記載されたSharePointブリーフィング、ブック、リスト全体を通して、クロスチャンネルの不一致と未解決項目をすべて特定してください。1ページの18 Dec Credit Committee Pre-Read & Action Matrixを作成してください。各行にStatus Label、正確なソース引用、エクスポージャーまたは比率、担当者、期限、次のアクション、委員会への影響を示してください。完全なSGD 25.0M更新を、条件付きSGD 18.0Mの60日ブリッジ融資とは分けてください。ブリッジ融資を承認済みまたは準備完了として提示しないでください。
-```
-
-## 21. Stage 6 — Pre-Read follow-up
-
-- **場所：** Teams — M365 Copilotクロスアプリチャット
-- **ソース／全体：** 4つのOutlookスレッド、3つのTeamsチャンネル、SharePoint証跡
-- **状態：** **出力の確認のみ — 送信／投稿／予定作成アクションを実行しないでください。**
-
-```text
-ページを委員会判断の依存関係順に並べてください：コベナンツ、5つの例外グループ、ER-01～06、ERP統制ゲート、担保枠、保留トランシェ。PCJとERの合計を正確に照合してください。最終列を「Release / Hold / Escalate」とし、ER-01の不一致である17 Dec 2026, 17:00 SGT対18 Dec 2026, 12:00 SGTを含めてください。各引用を正確なメール、Teams投稿／返信、SharePoint項目にリンクしてください。
-```
-
-## 22. Optional A — Meeting Copilot during the meeting
+## 20. Optional A — Meeting Copilot during the meeting
 
 - **場所：** Meeting Copilotが有効なLive Teams会議
 - **ソース／会議：** カレンダー、文字起こし、会議チャット
+- **事前確認：** Live Transcriptionを有効にした別のプライベートでスケジュール済みTeamsデモ会議を使用し、主催者と全参加者が承認済みの非共有デモIDであることを確認します。共有デモアカウントを含む会議は再利用しません。Teams AI summary/Recapの閾値を満たすため、会議は最低5分以上にします。
 - **状態：** **ライブ要約のみ — 招待または会議アクションを実行しないでください。**
 
 ```text
 これまでに議論された判断、未完了証跡ゲート、担当者、期限を一覧にしてください。確認済み事実と未検証の発言を分離し、ER-04とER-05はUnassignedとマークしてください。会議証跡とSharePoint ERトラッカーを引用してください。
 ```
 
-## 23. Optional A — Meeting follow-up
+## 21. Optional A — Meeting follow-up
 
 - **場所：** Live Teams会議
 - **ソース／会議：** 会議チャットと関連SharePointソース
@@ -270,7 +250,7 @@ Teams作成ボックス内だけで書き直してください。すべての正
 委員会の境界を要約してください。SGD 25.0Mは承認済みではなく、条件付きブリッジ融資は60日間のSGD 18.0Mであり、SGD 7.0Mは引き続き保留されています。調整後借入ベースSGD 17.8Mとの差額であるSGD 0.2Mを確認し、次のアクションを一覧にしてください。
 ```
 
-## 24. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
+## 22. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
 
 - **場所：** 会議後のTeams Intelligent Recap、その後、同じ過去のイベントをOutlookカレンダーで開く
 - **ソース／会議：** 出席者、文字起こし、会議チャット、リンクされたSharePoint証跡
@@ -282,7 +262,7 @@ Teams作成ボックス内だけで書き直してください。すべての正
 判断、担当者、期限、ステータス、ソース引用、委員会への影響を含む、証跡に基づく要約を作成してください。条件付きブリッジ融資または未解決のERゲートを承認に変換しないでください。完全更新とブリッジ融資の区別を保持してください。
 ```
 
-## 25. Optional C — Prepare for your meeting Copilot Chat fallback
+## 23. Optional C — Prepare for your meeting Copilot Chat fallback
 
 - **場所：** New OutlookまたはOutlook on the webで、すでに予定済みの会議イベントから直接開くCopilot Chat
 - **前提：** 発表者がアクセスできる、事前確認済みの今後の1対1または内容の多いデモ会議を使用します。主催者と参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。共有デモアカウントに招待を送信しないでください。未送信の下書きではInsightsはトリガーされません。授業前にMicrosoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settingsを確認します。

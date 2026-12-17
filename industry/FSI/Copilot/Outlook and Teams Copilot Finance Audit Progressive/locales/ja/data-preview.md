@@ -8,17 +8,17 @@
 > このパッケージには、Meridian Retail Group Pte. Ltd. の架空の研修データを使用しています。Copilot が提案し、チームが検証します。与信、監査または法務に関する助言ではありません。
 
 > [!NOTE]
-> `scenario.json` はこのパッケージの権威ある正本です（`instructor-guide.md`）。この `data-files/m365-seed/` の読み取り専用プレビューにより、発表者と学習者は M365 テナントにデータをシードせずにデータセットを確認できます。シードされるデモコンテンツはすべて英語（`en-US`）で、`lab.md` の引用および Ground Truth チェックに必要なため、以下に逐語的に保持しています。3つの Excel ブック（`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`）はテナントシード時に `M365DataGenerator` が `scenario.json` から生成し、ディスクには保存されません。2つの Word 文書のみが `data-files/m365-seed/assets/` に実ファイルとして保存されています。出典：commit `c37560d`；`Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`；`Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`。
+> `scenario.json` はこのパッケージの権威ある正本です（`instructor-guide.md`）。この `data-files/m365-seed/` の読み取り専用プレビューにより、発表者と学習者は M365 テナントにデータをシードせずにデータセットを確認できます。シードされるデモコンテンツはすべて英語（`en-US`）で、`lab.md` の引用および Ground Truth チェックに必要なため、以下に逐語的に保持しています。3つの Excel ブック（`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`）はテナントシード時に `M365DataGenerator` が `scenario.json` から生成し、ディスクには保存されません。2つの Word 文書のみが `data-files/m365-seed/assets/` に実ファイルとして保存されています。出典：`data-files/m365-seed/scenario.json`；`Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`；`Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`。履歴返信 `general-reply-01a`、`general-reply-01b`、`collateral-reply-02a` は時系列の整合性を高めるため調整済みです。より以前にシードしたテナントでも、Stage 4 と Ground Truth に影響はありません。
 
-## 1. デモデータマップと Stage 1–6 の対応
+## 1. デモデータマップと Stage 1–5 の対応
 
 | ワークロード | 正確なデータ件数 | ラボ Stage の対応 | ジャンプ |
 | --- | --- | --- | --- |
-| ペルソナと役割 | 11 ペルソナ＋Presenter | 準備および Stage 1–6 | [ペルソナと役割](#sec-personas) |
-| Outlook | 4 スレッド、18 通のメール | Stage 1–3 および 6 | [Outlook](#sec-outlook) |
-| Microsoft Teams | 3 チャンネル、12 件の投稿、26 件の返信 | Stage 4–6 | [Microsoft Teams](#sec-teams) |
-| SharePoint リストとブック | 2 リスト（ER 6 行＋判断 5 行）、3 ブック（6 シート、33 行のデータ） | リスト：Stage 3・6（Evidence Request Tracker は Stage 3・6、Credit Committee Decision Log は Stage 6）；ブック：Stage 1–2 のフォローアップおよび Stage 6 | [SharePoint ワークスペース](#sec-sharepoint) |
-| SharePoint Word ドキュメント | 2 件の Word ドキュメント（`.docx`） | Stage 2 および 6 | [Word ブリーフィング](#sec-documents) |
+| ペルソナと役割 | 11 ペルソナ＋Presenter | 準備および Stage 1–5 | [ペルソナと役割](#sec-personas) |
+| Outlook | 4 スレッド、18 通のメール | Stage 1–3 | [Outlook](#sec-outlook) |
+| Microsoft Teams | 3 チャンネル、12 件の投稿、26 件の返信 | Stage 4–5 | [Microsoft Teams](#sec-teams) |
+| SharePoint リストとブック | 2 リスト（ER 6 行＋判断 5 行）、3 ブック（6 シート、33 行のデータ） | リスト：Stage 3・Stage 4・任意 A（Evidence Request Tracker；Credit Committee Decision Log は準備・参照用）；ブック：Stage 1–2 のフォローアップおよび Stage 4 | [SharePoint ワークスペース](#sec-sharepoint) |
+| SharePoint Word ドキュメント | 2 件の Word ドキュメント（`.docx`） | Stage 2（エグゼクティブブリーフィング；IT アクセスと担保レビューのメモは参照用） | [Word ブリーフィング](#sec-documents) |
 
 | ストーリー | 正確な主要事実 |
 | --- | --- |
@@ -57,10 +57,10 @@ Presenter は 11 人のペルソナには割り当てられず、**Engagement Co
 
 | スレッド番号 | 件名（逐語） | メール数 | 起票役割 | 参照アセットファイル名 | ラボ Stage |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1・6 |
-| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1・6 |
-| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stage 1・6 |
-| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1–3・6 |
+| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stage 1 |
+| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1–3 |
 
 
 <!-- data:begin outlook -->
@@ -664,12 +664,15 @@ Relationship Lead, Commercial Coverage
 <a name="sec-teams"></a>
 ## 4. Microsoft Teams — 3 チャンネル、12 件の投稿と 26 件の返信
 
-| チャンネル | 投稿数 | 返信数 | 期間 | Stage 4–6 の焦点 |
+| チャンネル | 投稿数 | 返信数 | 期間 | Stage 4/5 の焦点 |
 | --- | ---: | ---: | --- | --- |
-| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5・6 — `General` でのリライトおよびエスカレーション投稿の練習。 |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4・6 — `Audit-and-Exceptions` での照合 Catch-Up を `2026-12-12 11:00 SGT` に実施。 |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4・6 — `Collateral-and-IT-Controls` での担保／アクセスの時系列確認を `2026-12-13 09:30 SGT` に実施。 |
+| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5 — `General` でのリライトおよびエスカレーション投稿の練習。 |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4A は Lee Guによる第4件（最新）、冒頭 `"please reconcile all five exception groups..."`、`2026-12-12 11:00 SGT` を対象とします。 |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4B は `FIN_POST_SG02` ERP アクセス時系列を対象とし、Diego Sicilianiによる第4件（最新）、冒頭 `"close the FIN_POST_SG02 chronology..."`、`2026-12-13 09:30 SGT` を使用します。担保計算は Alex Wilberによる第3件です。 |
 
+
+> [!NOTE]
+> Teams は履歴上の正確な `createdDateTime` を保持し、本機のタイムゾーンに変換します。最近約1週間以内の投稿では、`Saturday 11:00 AM` のように曜日と時刻だけが表示される場合があります。完全な日付はタイムスタンプにカーソルを合わせると確認できます。本文内の日付（例：`11 Dec 2026 at 23:48`）は仕訳の記帳日であり、Teams の投稿時刻ではありません。Outlook メールはシード時に即時送信されるため、シード時刻が表示されます。正確な件名で特定してください。
 
 <!-- data:begin teams -->
 
@@ -706,7 +709,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 >
 > - The 11M plus December flash values will remain literal and source-linked in the covenant workbook.
 > - Any accepted journal change will require both the evidence package and an explicit recalculation date.
-> - The 17 Dec and 18 Dec ER-01 timestamps will not be silently normalized.
+> - Any conflicting evidence-request deadlines between audit emails and the SharePoint tracker will be logged rather than silently normalized.
 >
 > The workstream status will be Open until the underlying support is reviewed. Review [the covenant workbook](#asset-covenant-workbook) before confirming the next control step.
 
@@ -719,7 +722,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 > I will preserve the baseline and adjusted cases side by side rather than replacing the reported values.
 >
 > - ICR, current ratio, and DSO each require an independent threshold comparison.
-> - The five exception groups must reconcile to one exact exposure total.
+> - All pre-close exception groups identified before the committee must reconcile to one exact exposure total.
 > - Every committee conclusion must identify which evidence item could change it.
 >
 > The model remains a decision aid; unaccepted evidence will not reduce exposure. Review [the ratio schedule](#asset-covenant-workbook) before confirming the next control step.
@@ -1169,7 +1172,7 @@ Shared posting remediation must preserve historical attribution for the pre-clos
 >
 > I will extract the FIN_POST_SG02 authentication and posting logs without altering the historical account data.
 >
-> - The extraction window will cover the AP Supervisor departure through the 11 Dec late posting.
+> - The extraction window will cover the AP Supervisor departure through the 4 Dec and 7 Dec late-evening batches, and remain open for any later pre-close postings.
 > - Named-user replacement access will be configured separately from the evidence copy.
 > - Any missing log interval will be documented as an audit limitation.
 >

@@ -70,6 +70,7 @@ Make the draft concise and committee-ready. Add one explicit sentence for the SG
 - **Where:** Outlook
 - **Source / Thread:** `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **State:** **Coach only — do not send or alter the source email.**
+- **UI action:** Clear To/Cc, paste the rough text into a clean email reply draft, select it, and click **Get coaching** in the inline Copilot menu (or toolbar Copilot icon → **Coaching by Copilot**) to review Tone, Reader Sentiment and Clarity; then run the prompt below.
 
 Paste the following rough text first:
 
@@ -162,11 +163,11 @@ Stop at the confirmation card. Do not approve the rule. Deleting it later does n
 
 - **Where:** Microsoft Teams
 - **Source / Channel:** `Audit-and-Exceptions`
-- **Source / Thread:** The reconciliation discussion posted 12 Dec 2026 at 11:00 SGT, including replies at 11:45, 12:25 and 13:05
+- **Source / Thread:** Post 4 (latest) by Lee Gu, opening with `"please reconcile all five exception groups..."`, 12 Dec 2026, 11:00 SGT (Teams shows local time zone / weekday within ~7 days); replies by Lidia Holloway (11:45), Adele Vance (12:25), and Grady Archie (13:05 SGT).
 - **State:** **Catch-Up read only — no Teams post.**
 
 ```text
-Catch me up on this 12 Dec 2026 Audit-and-Exceptions discussion. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
+Catch me up on this Audit-and-Exceptions reconciliation discussion started by Lee Gu on the five exception groups. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
 ```
 
 ## 15. Stage 4 — Audit citation check
@@ -184,11 +185,11 @@ Separate confirmed journal facts from unresolved evidence for PCJ-2612-01 throug
 
 - **Where:** Microsoft Teams
 - **Source / Channel:** `Collateral-and-IT-Controls`
-- **Source / Thread:** The collateral and ERP chronology posted 13 Dec 2026 at 09:30 SGT, including replies at 10:15 and 10:55
+- **Source / Thread:** Post 4 (latest) by Diego Siciliani, opening the `FIN_POST_SG02` ERP access chronology with `"close the FIN_POST_SG02 chronology..."`, 13 Dec 2026, 09:30 SGT; collateral calculation is in Post 3 by Alex Wilber. Replies: Joni Sherman (10:15), Patti Fernandez (10:55 SGT).
 - **State:** **Catch-Up read only — no Teams post.**
 
 ```text
-Catch me up on this 13 Dec 2026 Collateral-and-IT-Controls discussion. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
+Catch me up on this Collateral-and-IT-Controls FIN_POST_SG02 ERP access chronology discussion started by Diego Siciliani. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and the ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
 ```
 
 ## 17. Stage 4 — Verified facts versus unverified speech
@@ -228,29 +229,7 @@ Rewrite this only inside the Teams compose box. Preserve all exact amounts, 18 D
 Adjust the rewrite to Concise and then Professional. Make a high-level committee summary for a credit, finance and audit audience. Preserve the exact ER owners, due dates and status labels; keep the SGD 25.0M renewal separate from the conditional SGD 18.0M 60-day bridge and held SGD 7.0M tranche.
 ```
 
-## 20. Stage 6 — M365 Copilot cross-app synthesis
-
-- **Where:** Teams — M365 Copilot cross-app chat
-- **Source / Outlook:** Four thread groups: revenue-reversal review, vendor/disbursement exceptions, collateral and ERP access, and 18 Dec committee alignment
-- **Source / Teams:** `General`, `Audit-and-Exceptions`, `Collateral-and-IT-Controls`
-- **Source / SharePoint:** Executive briefing, IT/collateral notes, covenant workbook, exception workbook, collateral workbook, Evidence Request Tracker, Credit Committee Decision Log
-- **State:** **Chat result only — no meeting, email or post action.**
-
-```text
-Act as a credit committee secretary. Across the four Outlook threads, three Teams channels and the listed SharePoint briefing, workbooks and Lists, identify every cross-channel contradiction and every unresolved item. Produce a one-page 18 Dec Credit Committee Pre-Read & Action Matrix. For each row show Status Label, exact source citation, exposure or ratio, owner, due date, next action and committee impact. Keep the full SGD 25.0M renewal separate from a conditional SGD 18.0M 60-day bridge. Do not present the bridge as approved or ready.
-```
-
-## 21. Stage 6 — Pre-Read follow-up
-
-- **Where:** Teams — M365 Copilot cross-app chat
-- **Source / All:** Four Outlook threads, three Teams channels and SharePoint evidence
-- **State:** **Review output only — no send/post/schedule action.**
-
-```text
-Order the page by committee decision dependency: covenant, five exception groups, ER-01–06, ERP control gate, collateral capacity and held tranche. Reconcile the PCJ and ER totals exactly. Make a final column for “Release / Hold / Escalate” and include the 17 Dec 2026, 17:00 SGT versus 18 Dec 2026, 12:00 SGT ER-01 conflict. Link each citation to an exact email, Teams post/reply or SharePoint item.
-```
-
-## 22. Optional A — Meeting Copilot during the meeting
+## 20. Optional A — Meeting Copilot during the meeting
 
 - **Where:** Live Teams meeting with Meeting Copilot enabled
 - **Source / Meeting:** calendar, transcript and meeting chat
@@ -260,7 +239,7 @@ Order the page by committee decision dependency: covenant, five exception groups
 List the decisions, open evidence gates, owners and due dates discussed so far. Separate confirmed facts from unverified speech and mark ER-04 and ER-05 as Unassigned. Cite meeting evidence and the SharePoint ER tracker.
 ```
 
-## 23. Optional A — Meeting follow-up
+## 21. Optional A — Meeting follow-up
 
 - **Where:** Live Teams meeting
 - **Source / Meeting:** meeting chat and supporting SharePoint sources
@@ -270,7 +249,7 @@ List the decisions, open evidence gates, owners and due dates discussed so far. 
 Summarise the committee boundary: SGD 25.0M is not cleared, the conditional bridge is SGD 18.0M for 60 days, and SGD 7.0M remains held. Confirm the SGD 0.2M gap to the SGD 17.8M adjusted borrowing base and list next actions.
 ```
 
-## 24. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
+## 22. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
 
 - **Where:** Post-meeting Teams Intelligent Recap, then the same past event in Outlook Calendar
 - **Source / Meeting:** attendance, transcript, meeting chat and linked SharePoint evidence
@@ -282,7 +261,7 @@ Summarise the committee boundary: SGD 25.0M is not cleared, the conditional brid
 Create an evidence-led recap with: decision, owner, due date, status, source citation and committee impact. Do not convert a conditional bridge or unresolved ER gate into an approval. Preserve the full renewal versus bridge distinction.
 ```
 
-## 25. Optional C — Prepare for your meeting Copilot Chat fallback
+## 23. Optional C — Prepare for your meeting Copilot Chat fallback
 
 - **Where:** Copilot Chat opened directly on an already scheduled meeting event in New Outlook or Outlook on the web
 - **Prerequisites:** Use a preflighted upcoming 1:1 or content-rich demo meeting that the Presenter can access. Preflight the organizer and attendees as authorized, non-shared demo identities only; never reuse a meeting that includes shared demo accounts. Never send invites to shared demo accounts; unsent drafts do not trigger Insights. Verify Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings before class.

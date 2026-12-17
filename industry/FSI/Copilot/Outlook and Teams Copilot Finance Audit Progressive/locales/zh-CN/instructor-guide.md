@@ -12,25 +12,24 @@
 - 确信四条 Outlook 邮件串包含 18 封邮件，并确认收入冲回邮件串显示预期的 `Summary by Copilot` 引用。
 - 课程前运行[提示词包](./prompt-pack.md)中的一条提示词，并保留成功的 Copilot 结果作为备用。
 - 排练 ER-01 截止时间冲突、五个异常组及全额续贷与过渡桥的措辞。
-- 在主 60 分钟流程中保持所有发送、发布及会议邀请操作禁用。多位参与者的邮件回复及会议邀请（阶段 2、3A、3B 和 3C 时间槽搜索）仅限 Save draft / preview；切勿发送给共享演示账号。
+- 在主 52 分钟流程中保持所有发送、发布及会议邀请操作禁用。多位参与者的邮件回复及会议邀请（阶段 2、3A、3B 和 3C 时间槽搜索）仅限 Save draft / preview；切勿发送给共享演示账号。
 - 个人 0-attendee 日历区块（3C Focus Time 和 3D Auto-Reschedule 测试）仅保存到 Presenter 自己的主要日历，不发送邀请；课程后可删除测试区块。
 - Calendar Instructions（3D）停在 Copilot 确认卡；切勿点击 Approve；Settings 仅读。授课前请确认租户已开放该功能。
 - 对于可选 A 和可选 C，请预检私人、已安排的 Teams 演示会议及即将举行的会议，仅使用经授权的 non-shared demo identities（Organizer 和 Attendees）；切勿重新使用包含共享演示账号的会议。
 - 对于可选 C，请核实 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings，并准备一场已安排且已预检的即将举行的 1:1 或内容丰富的演示会议。
 
-## 建议的 60 分钟演示流程
+## 建议的 52 分钟演示流程
 
 | 时间 | 时长 | 阶段 | 重点 |
 | --- | --- | --- | --- |
-| 0–5 分钟 | 5 分钟 | 准备 | 欢迎、Meridian 收盘前故事、Outlook/Teams/SharePoint 访问检查及 7 部分提示公式。 |
-| 5–13 分钟 | 8 分钟 | 阶段 1 | 收入冲回的 Summary by Copilot、18 封邮件分流及前五大/ER-01 Ground Truth。 |
-| 13–22 分钟 | 9 分钟 | 阶段 2 | 使用 `/` 引用执行简报草拟回复，并使用 Coaching by Copilot 教练刻意生硬的草稿。 |
-| 22–32 分钟 | 10 分钟 | 阶段 3 | 3A meeting draft 加所选的 3B–3D 日历议程、Focus Time、时间槽及自动化亮点。 |
-| 32–42 分钟 | 10 分钟 | 阶段 4 | 在 `Audit-and-Exceptions` 和 `Collateral-and-IT-Controls` 中选择 Catch-Up 讨论；引用审计。 |
-| 42–49 分钟 | 7 分钟 | 阶段 5 | 在 `General` 中重写并调整杂乱说明；保留未发送基线。 |
-| 49–60 分钟 | 11 分钟 | 阶段 6 | Teams M365 跨应用综合、12 月 18 日预读与行动矩阵及最终复核。 |
+| 0–6 分钟 | 6 分钟 | 准备 | 欢迎、Meridian 收盘前故事、Outlook/Teams/SharePoint 访问检查及 7 部分提示公式。 |
+| 6–14 分钟 | 8 分钟 | 阶段 1 | 收入冲回的 Summary by Copilot、18 封邮件分流及前五大/ER-01 Ground Truth。 |
+| 14–24 分钟 | 10 分钟 | 阶段 2 | 使用 `/` 引用执行简报草拟回复，并使用 Coaching by Copilot 教练刻意生硬的草稿。 |
+| 24–34 分钟 | 10 分钟 | 阶段 3 | 3A meeting draft 加所选的 3B–3D 日历议程、Focus Time、时间槽及自动化亮点。 |
+| 34–44 分钟 | 10 分钟 | 阶段 4 | 在 `Audit-and-Exceptions` 和 `Collateral-and-IT-Controls` 中选择 Catch-Up 讨论；引用审计。 |
+| 44–52 分钟 | 8 分钟 | 阶段 5 | 在 `General` 中重写并调整杂乱说明；保留未发送基线。 |
 
-可选 A、B 和 C 适合作为备余时间或课后扩展。不要让它们超出 60 分钟核心流程。
+可选 A、B 和 C 位于 52 分钟核心流程外。不要让它们超出核心流程。
 
 ## Meridian 收盘前故事 — 1 分钟脚本
 
@@ -83,21 +82,15 @@
 
 ### 阶段 4 — Teams 频道 Catch-Up 与引用审计
 
-- **说：**打开于 12 Dec 2026, 11:00 SGT 发布的 `Audit-and-Exceptions` 对账讨论，以及于 13 Dec 2026, 09:30 SGT 发布的 `Collateral-and-IT-Controls` 报价品/访问时序讨论。只总结这些回复，不总结整个团队。
+- **说：**打开 `Audit-and-Exceptions` 第 4 条（最新），由 Lee Gu 发布（开头为 `"please reconcile all five exception groups..."`，`12 Dec 2026, 11:00 SGT`），以及 `Collateral-and-IT-Controls` 第 4 条（最新），由 Diego Siciliani 发布（`FIN_POST_SG02` ERP 访问年表，`13 Dec 2026, 09:30 SGT`；抵押品计算位于第 3 条，由 Alex Wilber 发布）。只 Catch Up 这些回复，不总结整个团队。
 - **问：**“哪些已确认，哪些仍是未经核实的口头主张，哪些没有责任人？”
-- **留意：**V0006 OldTech（`PCJ-2612-02`，SGD 450,000，ER-02 Partial）只有口头保证和重新启用申请，缺少完整 GRN/采购链佐证，不得据口头保证调低风险敞口。V0007 Harbour Legal（`PCJ-2612-03A/B`，SGD 200,000，ER-05 Open & Unassigned，Due TBD）缺少两张正式发票识别码、服务期间对应、委任范围及审批记录，不得结案。V0001 Pacific Freight（`PCJ-2612-05A-C`，SGD 74,850）须核查 PO/验收及是否规避双签门槛，不得仅据数据推断动机。确认共享账号 `FIN_POST_SG02` 已在 12 月 4、7、11 日夜间批次使用，但具名操作员归属及补救边界仍未解决。ER-04 和 ER-05 没有责任人。
+- **留意：**V0006 OldTech（`PCJ-2612-02`，SGD 450,000，ER-02 Partial）只有口头保证和重新启用申请，缺少完整 GRN/采购链佐证，不得据口头保证调低风险敞口。V0007 Harbour Legal（`PCJ-2612-03A/B`，SGD 200,000，ER-05 Open & Unassigned，Due TBD）缺少两张正式发票识别码、服务期间对应、委任范围及审批记录，不得结案。V0001 Pacific Freight（`PCJ-2612-05A-C`，SGD 74,850）须核查 PO/验收及是否规避双签门槛，不得仅据数据推断动机。确认共享账号 `FIN_POST_SG02` 已在 12 月 4、7、11 日夜间批次使用，但具名操作员归属及补救边界仍未解决。ER-04 和 ER-05 没有责任人。提醒学员，Teams 会将时间戳转换为本地时区，近期帖子可能只显示星期和时间（悬停在时间戳可查看完整日期），而 Outlook 显示预置时间；定位 Teams 帖子请按作者/开头，定位 Outlook 邮件请按精确主题。
 
 ### 阶段 5 — Teams Compose 重写与升级帖子
 
 - **说：**只在 `General` 频道 Compose 框中粘贴杂乱说明。使用 Copilot Rewrite 和 Adjust → Concise/Professional，但不要发布来替换基线。
 - **问：**“哪份重写保留了每笔金额和状态标签，同时避免将 Partial 或 Blocked 证据闸门转换为就绪状态？”
 - **留意：**重写必须包含确切的 ER 责任人/截止日期及附条件 SGD 18.0M 过渡桥。不得使用就绪承诺或全额续贷公告。
-
-### 阶段 6 — 跨应用综合与最终复核
-
-- **说：**在 Teams M365 Copilot 聊天中跨越四条 Outlook 邮件串、三个 Teams 频道以及 SharePoint 文档、工作簿和清单。制作一份 12 月 18 日预读及行动矩阵。
-- **问：**“哪项矛盾会改变委员会决策，哪位缺失责任人会阻止闸门关闭？”
-- **留意：**保留 SGD 25.0M 与 SGD 18.0M 的区别、SGD 17.8M 基数与 SGD 0.2M 差额、确切 PCJ 合计及 ER-01 的两个时间戳。每个未解决行都要求责任人、截止日期及下一步行动。
 
 ### 可选 A — 实时 Teams Meeting Copilot 与 Recap
 
@@ -112,7 +105,7 @@
 - **前置条件：**使用 Presenter 可访问的已安排且已预检的即将举行的 1:1 或内容丰富的演示会议。预检 Organizer 和 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。切勿向共享演示账号发送邀请；未发送的草稿不会触发 Insights。授课前，请核实 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings。
 - **说：**在 New Outlook 或 Outlook 网页版中打开已安排的会议事件，并检查顶部的 **Prepare for this meeting** Insights 卡片。
 - **留意：**覆盖 Overview、Tasks、Actions、Recap、Topics 及相关邮件/文档。**Show more** 可展开卡片其余内容；**suggested prompt（建议提示）** 可继续在聊天中通过 Copilot 准备会议。
-- **回退方案：**如果主动 Insights 不可用或未建立索引，活动事件中的直接 Copilot Chat prep（提示词 #25）是回退方案。明确说明 Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
+- **回退方案：**如果主动 Insights 不可用或未建立索引，活动事件中的直接 Copilot Chat prep（提示词 #23）是回退方案。明确说明 Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
 
 ## Existing Tenant Note
 

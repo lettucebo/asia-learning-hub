@@ -15,7 +15,7 @@
 
 Meridian Retail Group Pte. Ltd. は架空の地域展開企業で、シンガポール、マレーシア、タイに18店舗、電子商取引プラットフォーム1件、物流センター3か所を展開しています。12月18日の判断では、コベナンツ比率、仕訳証跡、ベンダーおよび支払管理、ERPアクセス、在庫担保、融資枠を整合させる必要があります。
 
-委員会向けのクロスアプリ正解データは、上位 5 件のエクスポージャー合計 **SGD 2,074,750**、ICR（インタレストカバレッジ比率）**3.2x → 2.4x**（対 **2.75x**）、Current Ratio（流動比率）**1.31x → 1.19x**（対 **1.25x**）、DSO（売掛金回転日数）**58 → 63 days**（対 **60 days**）です。ER-01 はメール上の期限が **17 Dec 2026, 17:00 SGT**、SharePoint トラッカー上の期限が **18 Dec 2026, 12:00 SGT** であり、整合が取れるまで両方を表示したままにします。
+委員会向けの正解データは、上位 5 件のエクスポージャー合計 **SGD 2,074,750**、ICR（インタレストカバレッジ比率）**3.2x → 2.4x**（対 **2.75x**）、Current Ratio（流動比率）**1.31x → 1.19x**（対 **1.25x**）、DSO（売掛金回転日数）**58 → 63 days**（対 **60 days**）です。ER-01 はメール上の期限が **17 Dec 2026, 17:00 SGT**、SharePoint トラッカー上の期限が **18 Dec 2026, 12:00 SGT** であり、整合が取れるまで両方を表示したままにします。
 
 ## 課題
 
@@ -30,26 +30,24 @@ Meridian Retail Group Pte. Ltd. は架空の地域展開企業で、シンガポ
 - 人によるレビューを経ることを前提に、委員会・エスカレーション向けの専門的な連絡文案を作成し、表現を指導できる。
 - 保存のみのカレンダー下書き、個人の Focus Time、スロットプレビュー、招待送信や確認指示承認を行わないカレンダー自動化を実演できる。
 - Teams Catch Up と引用チェックを使用し、確認済み事実、未確認の発言、担当者不在を分離できる。
-- 4 つの Outlook スレッド、3 つの Teams チャンネル、提供された SharePoint 資産を、追跡可能な事前資料とアクションマトリックスへ統合できる。
 
 ## デモ手順
 
-**準備 5分** → **Stage 1 Outlook 要約・トリアージ 8分** → **Stage 2 Outlook 下書き・Copilotによる表現指導 9分** → **Stage 3 — Outlook カレンダー & Schedule with Copilot 10分** → **Stage 4 Teams Catch-Up・引用監査 10分** → **Stage 5 Teams 書き換え・エスカレーション投稿 7分** → **Stage 6 クロスアプリ統合・最終レビュー 11分**
+**準備 6分** → **Stage 1 Outlook 要約・トリアージ 8分** → **Stage 2 Outlook 下書き・Copilotによる表現指導 10分** → **Stage 3 — Outlook カレンダー & Schedule with Copilot 10分** → **Stage 4 Teams Catch-Up・引用監査 10分** → **Stage 5 Teams 書き換え・エスカレーション投稿 8分**
 
-### 60 分のメイン手順
+### 52 分のメイン手順
 
 操作手順は[ラボガイド](./lab.md)、コピー可能なプロンプトは[プロンプトパック](./prompt-pack.md)を参照してください。
 
 | フェーズ | 時間 | 実演内容 |
 | --- | ---: | --- |
-| 準備 | 5分 | New Outlook または Outlook on the web と Teams を開き、アクセス権、提供されたソース、7要素のプロンプト構成を確認する。 |
+| 準備 | 6分 | New Outlook または Outlook on the web と Teams を開き、アクセス権、提供されたソース、7要素のプロンプト構成を確認する。 |
 | Stage 1 — Outlook スレッド要約・受信トレイトリアージ | 8分 | 売上高反転メールスレッドを要約し、4つのOutlookスレッドにまたがる最近の Meridian 決算前レビューメールを相互照合する。 |
-| Stage 2 — CopilotによるOutlook下書き作成・表現指導 | 9分 | `/` を使ってエグゼクティブブリーフィングを参照し、委員会返信を下書きし、意図的に強い表現の草稿を指導する。 |
+| Stage 2 — CopilotによるOutlook下書き作成・表現指導 | 10分 | `/` を使ってエグゼクティブブリーフィングを参照し、委員会返信を下書きし、意図的に強い表現の草稿を指導する。 |
 | Stage 3 — Outlookカレンダー & Schedule with Copilot | 10分 | 3A～3Dを使用して、保存のみの30分事前調整会議、アジェンダ、個人カレンダーアクション、スロットプレビュー、任意の自動化を下書きする。 |
 | Stage 4 — Teams チャンネル Catch-Up・引用監査 | 10分 | 2つのTeamsチャンネルで選択した複数返信のディスカッションを開き、ワークスペース全体を要約するのではなく引用を確認する。 |
-| Stage 5 — Teams 作成ボックスでの書き換え・エスカレーション投稿 | 7分 | Teams 作成ボックスで雑然としたエスカレーションメモを書き直し、基準データを変更しない。 |
-| Stage 6 — クロスアプリ統合・最終レビュー | 11分 | 4つのOutlookスレッド、3つのTeamsチャンネル、提供されたSharePoint資産を統合し、委員会向け事前資料とアクションマトリックスを作成する。 |
-| **合計** | **60分** | **5 + 8 + 9 + 10 + 10 + 7 + 11 = 60分。** |
+| Stage 5 — Teams 作成ボックスでの書き換え・エスカレーション投稿 | 8分 | Teams 作成ボックスで雑然としたエスカレーションメモを書き直し、基準データを変更しない。 |
+| **合計** | **52分** | **6 + 8 + 10 + 10 + 10 + 8 = 52分。** |
 
 **Stage 3のサブパート：** **3A** Email → Meeting Draft、**3B** Calendar Event FormでContext IQを使用したアジェンダ、**3C** 個人のFocus Timeとプレビューのみのスロット検索、**3D** Auto-Rescheduleと確認カードのみのCalendar Instructions。
 
@@ -99,7 +97,7 @@ Live Transcriptionを有効にした、**別のプライベートでスケジュ
 
 New OutlookまたはOutlook on the webで予定済みの会議イベントを開きます。上部の **Prepare for this meeting** Insightsカードで、Overview、Tasks、Actions、Recap、Topics、関連するメール／文書を確認します。カードの残りを展開するには **Show more** をクリックし、Copilot Chatで準備を続けるには **suggested prompt（提案プロンプト）** を選択します。
 
-フォールバック：proactive Insightsが利用できない、またはインデックス未取得の場合は、イベントから直接Copilot Chatで準備します（Prompt #25）。これは明確にフォールバックであり、Chatフォールバックはproactive Calendar Insightsカードが動作する証拠ではありません。
+フォールバック：proactive Insightsが利用できない、またはインデックス未取得の場合は、イベントから直接Copilot Chatで準備します（Prompt #23）。これは明確にフォールバックであり、Chatフォールバックはproactive Calendar Insightsカードが動作する証拠ではありません。
 
 ## デモの成果
 
@@ -110,7 +108,6 @@ New OutlookまたはOutlook on the webで予定済みの会議イベントを開
 - 参加者、件名、証跡ゲートを手動で確認した、保存のみの会議下書き。また、個人の0-attendee Focus Timeブロック、プレビューのみのスロット確認、任意の自動再スケジュール／確認カードのみのCalendar Instructions。
 - 確認済み事実、未検証の発言、担当者不在を分離する、引用監査済みのTeams Catch-Up。
 - ステータスラベルと名前付き次のアクションを含む、未送信のTeamsエスカレーション要約。
-- 提供されたOutlook、Teams、SharePointソースに基づく、1ページの 18 Dec Credit Committee Pre-Read & Action Matrix。
 
 ## 前提条件
 
@@ -124,11 +121,11 @@ New OutlookまたはOutlook on the webで予定済みの会議イベントを開
 
 | ファイル | 用途／実際のパス |
 | --- | --- |
-| [`./README.md`](./README.md) | 英語版を基準とするパッケージ概要と60分メイン手順。 |
-| [`./lab.md`](./lab.md) | 回答確認を含む、ステップバイステップの6段階ラボ。 |
+| [`./README.md`](./README.md) | 英語版を基準とするパッケージ概要と52分メイン手順。 |
+| [`./lab.md`](./lab.md) | 回答確認を含む、ステップバイステップの5段階ラボ。 |
 | [`./prompt-pack.md`](./prompt-pack.md) | コピー可能なプロンプトと、明示的な下書き／投稿状態。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | ファシリテーション、進行表、テナントシードガイド。 |
-| [`./data-preview.md`](./data-preview.md) | テナントをシードせずにデモデータと Stage 1–6 のソース資料を確認する読み取り専用プレビュー。 |
+| [`./data-preview.md`](./data-preview.md) | テナントをシードせずにデモデータと Stage 1–5 のソース資料を確認する読み取り専用プレビュー。 |
 | [`../../data-files/m365-seed/scenario.json`](../../data-files/m365-seed/scenario.json) | **119.5 KB**。Outlookスレッド、Teamsメッセージ、SharePointリスト／資産、例外データの権威ソース。 |
 | [`../../data-files/m365-seed/personas.json`](../../data-files/m365-seed/personas.json) | **2.5 KB**。既存Personaバインディングと表示名／エイリアスのヒント。 |
 | [`../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx`](../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx) | **40.5 KB**。エグゼクティブブリーフィングとERトラッカーソース。 |

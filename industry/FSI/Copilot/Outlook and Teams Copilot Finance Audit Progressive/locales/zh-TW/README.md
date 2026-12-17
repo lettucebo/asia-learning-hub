@@ -30,26 +30,24 @@ Meridian Retail Group Pte. Ltd. 是虛構的區域企業：在新加坡、馬來
 - 草擬並教練專業的委員會與升級溝通，但不繞過人工複核。
 - 示範僅儲存的行事曆草稿、個人 Focus Time、時段預覽及行事曆自動化，不寄送邀請或核准指示。
 - 使用 Teams Catch Up 與引用檢查，區分已確認事實、未驗證的口頭內容及缺失的負責人。
-- 將四條 Outlook 討論串、三個 Teams 頻道及提供的 SharePoint 資產統整成可追溯的預讀資料與行動矩陣。
 
 ## 示範步驟
 
-**準備 5 min** → **階段 1 Outlook 摘要與分流 8 min** → **階段 2 Outlook 草稿與教練 9 min** → **階段 3 — Outlook 行事曆與 Schedule with Copilot：10 min** → **階段 4 Teams Catch-Up 與引用稽核 10 min** → **階段 5 Teams 重寫與升級貼文 7 min** → **階段 6 跨應用程式統整與複核 11 min**
+**準備 6 分鐘** → **階段 1 Outlook 摘要與分流 8 分鐘** → **階段 2 Outlook 草稿與 Copilot 教練 10 分鐘** → **階段 3 — Outlook 行事曆與 Schedule with Copilot：10 分鐘** → **階段 4 Teams Catch-Up 與引用稽核 10 分鐘** → **階段 5 Teams 重寫與升級貼文 8 分鐘**
 
-### 60 分鐘主線
+### 52 分鐘主線
 
 操作步驟請參閱[實驗手冊](./lab.md)，可直接複製的提示語請參閱[提示語包](./prompt-pack.md)。
 
 | 階段 | 時間 | 示範重點 |
 | --- | ---: | --- |
-| 準備 | 5 min | 開啟 New Outlook 或 Outlook on the web，以及 Teams；確認存取權、提供的來源及 7-part prompt formula。 |
-| 階段 1 — Outlook 討論串摘要與收件匣分流 | 8 min | 摘要營收沖銷郵件討論串，再交叉追蹤四條 Outlook 討論串中的所有近期 Meridian Pre-Close Review 郵件。 |
-| 階段 2 — Outlook 草稿與 Copilot 教練 | 9 min | 使用 `/` 參照執行長簡報，草擬委員會回覆並教練刻意寫得生硬的草稿。 |
-| 階段 3 — Outlook 行事曆與 Schedule with Copilot | 10 min | 使用 3A–3D 重點草擬僅儲存的 30 分鐘對齊會議、議程或個人行事曆動作、時段預覽及選用的自動化。 |
-| 階段 4 — Teams 頻道 Catch-Up 與引用稽核 | 10 min | 開啟兩個 Teams 頻道中選定的多回覆討論，並驗證引用，而非摘要整個工作區。 |
-| 階段 5 — Teams Compose 重寫與升級貼文 | 7 min | 在 Teams compose box 中重寫零散的升級備註，並維持基準內容不變。 |
-| 階段 6 — 跨應用程式統整與最終複核 | 11 min | 將四條 Outlook 討論串、三個 Teams 頻道及提供的 SharePoint 資產統整成委員會預讀資料與行動矩陣。 |
-| **總計** | **60 min** | **5 + 8 + 9 + 10 + 10 + 7 + 11 = 60 分鐘。** |
+| 準備 | 6 分鐘 | 開啟 New Outlook 或 Outlook on the web，以及 Teams；確認存取權、提供的來源及 7-part prompt formula。 |
+| 階段 1 — Outlook 討論串摘要與收件匣分流 | 8 分鐘 | 摘要營收沖銷郵件討論串，再交叉追蹤四條 Outlook 討論串中所有近期的 Meridian Pre-Close Review 郵件。 |
+| 階段 2 — Outlook 草稿與 Copilot 教練 | 10 分鐘 | 使用 `/` 參照執行長簡報，草擬委員會回覆並教練刻意寫得生硬的草稿。 |
+| 階段 3 — Outlook 行事曆與 Schedule with Copilot | 10 分鐘 | 使用 3A–3D 重點草擬僅儲存的 30 分鐘對齊會議、議程或個人行事曆動作、時段預覽及選用的自動化。 |
+| 階段 4 — Teams 頻道 Catch-Up 與引用稽核 | 10 分鐘 | 開啟兩個 Teams 頻道中選定的多回覆討論，並驗證引用，而非摘要整個工作區。 |
+| 階段 5 — Teams Compose 重寫與升級貼文 | 8 分鐘 | 在 Teams Compose 框中重寫零散的升級備註，並維持基準內容不變。 |
+| **總計** | **52 分鐘** | **6 + 8 + 10 + 10 + 10 + 8 = 52 分鐘。** |
 
 **階段 3 子部分：** **3A** Email → Meeting Draft；**3B** Calendar Event Form 議程搭配 Context IQ；**3C** 個人 Focus Time 與僅預覽的時段搜尋；**3D** Auto-Reschedule 與僅到 confirmation card 的 Calendar Instructions。
 
@@ -99,7 +97,7 @@ Meridian Retail Group Pte. Ltd. 是虛構的區域企業：在新加坡、馬來
 
 在 New Outlook 或 Outlook on the web 中開啟已排程的會議事件。檢視頂端的 **Prepare for this meeting** Insights 卡片，包括 Overview、Tasks、Actions、Recap、Topics 及相關郵件／文件。點擊 **Show more** 展開卡片其餘內容，或選取 **suggested prompt（建議提示語）**，在聊天中繼續準備。
 
-Fallback：如果主動式 Insights 無法使用或未建立索引，直接從會議事件使用 Copilot Chat 準備（提示語 #25）會是**備援方式**。Chat 備援不代表主動式行事曆 Insights 卡片可正常運作。
+Fallback：如果主動式 Insights 無法使用或未建立索引，直接從會議事件使用 Copilot Chat 準備（提示語 #23）會是**備援方式**。Chat 備援不代表主動式行事曆 Insights 卡片可正常運作。
 
 ## 示範成果
 
@@ -110,7 +108,6 @@ Fallback：如果主動式 Insights 無法使用或未建立索引，直接從�
 - 一份僅儲存的會議或行事曆草稿，包含參與者、主旨及人工手動檢查的佐證閘門；另含個人 0-attendee Focus Time 區塊、僅預覽的時段檢查，以及選用的自動重新排程／僅到 confirmation card 的 Calendar Instructions。
 - 經引用稽核的 Teams Catch-Up，區分已確認事實、未驗證口頭內容及缺失負責人。
 - 一份已重寫、未發佈的 Teams 升級摘要，包含狀態標籤與具名的後續行動。
-- 一份以提供的 Outlook、Teams 與 SharePoint 來源為依據的單頁 18 Dec Credit Committee Pre-Read & Action Matrix。
 
 ## 先決條件
 
@@ -124,8 +121,8 @@ Fallback：如果主動式 Insights 無法使用或未建立索引，直接從�
 
 | 檔案 | 用途／實際路徑 |
 | --- | --- |
-| [`./README.md`](./README.md) | English-primary 套件概覽與 60 分鐘主線。 |
-| [`./lab.md`](./lab.md) | 包含答案檢查的逐步六階段實驗手冊。 |
+| [`./README.md`](./README.md) | English-primary 套件概覽與 52 分鐘主線。 |
+| [`./lab.md`](./lab.md) | 包含答案檢查的逐步五階段實驗手冊。 |
 | [`./prompt-pack.md`](./prompt-pack.md) | 可直接複製的提示語與明確的草稿／貼文狀態。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | 引導、流程與租用戶資料建立指引。 |
 | [`./data-preview.md`](./data-preview.md) | 所有已建立 Outlook、Teams、SharePoint 清單、工作簿及 DOCX 示範資料的唯讀預覽（不需建立租用戶資料）。 |
