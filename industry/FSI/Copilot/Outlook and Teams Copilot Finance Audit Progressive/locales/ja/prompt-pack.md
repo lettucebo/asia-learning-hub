@@ -70,6 +70,7 @@
 - **場所：** Outlook
 - **ソース／スレッド：** `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **状態：** **指導のみ — 元メールを送信または変更しないでください。**
+- **画面操作：** To/Cc をクリアして荒い文章を新しいメール返信下書きに貼り付けて選択し、インラインの Copilot メニューで **Get coaching**（またはツールバーの Copilot アイコン → **Coaching by Copilot**）をクリックして Tone、Reader Sentiment、Clarity を確認したうえで、下のプロンプトを実行します。
 
 まず次の荒い文章を貼り付けます。
 

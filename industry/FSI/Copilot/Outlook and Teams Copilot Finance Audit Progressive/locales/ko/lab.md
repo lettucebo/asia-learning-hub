@@ -98,13 +98,13 @@
 
 ### B. Copilot 코칭
 
-다음 거친 초안을 **Coaching by Copilot**에 의도적으로 붙여 넣습니다.
+**To/Cc**를 비운 뒤 다음 거친 초안을 새 **Outlook 회신 초안**에 의도적으로 붙여 넣고 텍스트를 선택합니다.
 
 ```text
 재무팀은 아무것도 입증하지 못했고 계속 시간을 낭비하고 있습니다. Meridian의 변명은 용납할 수 없습니다. 미완료 증빙 뒤에 숨지 말고 지금 전체 25.0M을 추진해야 합니다. 위원회가 반대하면 관계를 방해하는 것입니다.
 ```
 
-Copilot에게 다음과 같이 요청합니다.
+인라인 Copilot 메뉴에서 **Get coaching**(또는 도구 모음 Copilot 아이콘 → **Coaching by Copilot**)을 클릭해 Tone, Reader Sentiment 및 Clarity 제안을 확인한 뒤 Copilot에게 다음과 같이 요청합니다.
 
 ```text
 이 초안의 Tone, Reader Sentiment 및 Clarity를 코칭하세요. 비난조 표현을 식별하고 위원회 사실을 유지하며 승인을 약속하지 않는 중립적이고 전문적인 재작성안을 제안하세요. 원본 이메일을 발송하거나 변경하지 마세요.

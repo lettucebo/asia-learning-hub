@@ -96,13 +96,13 @@ Make the draft concise and committee-ready. Add one explicit sentence for the SG
 
 ### B. Coaching by Copilot
 
-Deliberately paste this rough draft into **Coaching by Copilot**:
+Deliberately paste this rough draft into a clean **Outlook reply draft** (clear **To/Cc** first) and select the text:
 
 ```text
 The finance team has not proved anything and keeps wasting time. Meridian's excuses are not acceptable. We need to push through the full 25.0M now instead of hiding behind unfinished evidence. If the committee says no, they are blocking the relationship.
 ```
 
-Ask Copilot:
+Click **Get coaching** in the inline Copilot menu (or toolbar Copilot icon → **Coaching by Copilot**) to review Tone, Reader Sentiment and Clarity suggestions, then ask Copilot:
 
 ```text
 Coach this draft for Tone, Reader Sentiment and Clarity. Identify accusatory wording and recommend a neutral, professional rewrite that preserves the committee facts and never promises approval. Do not send or change the source email.
