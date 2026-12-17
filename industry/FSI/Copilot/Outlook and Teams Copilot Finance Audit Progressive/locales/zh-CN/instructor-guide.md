@@ -1,0 +1,168 @@
+**语言：** [English (Primary)](../../instructor-guide.md) · **简体中文** · [繁體中文](../zh-TW/instructor-guide.md) · [日本語](../ja/instructor-guide.md) · [한국어](../ko/instructor-guide.md)
+
+[概览](./README.md) · [实验指南](./lab.md) · [提示词包](./prompt-pack.md) · **讲师指南**
+
+# 讲师指南
+
+## 课程前
+
+- 确信每位学员拥有 M365 Copilot 许可证。
+- 确信 New Outlook 或 Outlook 网页版及 Teams 均可使用，并确认主讲人能够打开 Meridian Credit & Audit Workspace。
+- 核实两份 SharePoint DOCX 资产、三份提供的工作簿、`Evidence Request Tracker` 和 `Credit Committee Decision Log`。
+- 确信四条 Outlook 邮件串包含 18 封邮件，并确认收入冲回邮件串显示预期的 `Summary by Copilot` 引用。
+- 课程前运行[提示词包](./prompt-pack.md)中的一条提示词，并保留成功的 Copilot 结果作为备用。
+- 排练 ER-01 截止时间冲突、五个异常组及全额续贷与过渡桥的措辞。
+- 在主 60 分钟流程中保持所有发送、发布及会议邀请操作禁用。
+
+## 建议的 60 分钟演示流程
+
+| 时间 | 时长 | 阶段 | 重点 |
+| --- | --- | --- | --- |
+| 0–6 分钟 | 6 分钟 | 准备 | 欢迎、Meridian 收盘前故事、Outlook/Teams/SharePoint 访问检查及 7 部分提示公式。 |
+| 6–14 分钟 | 8 分钟 | 阶段 1 | 收入冲回的 Summary by Copilot、18 封邮件分流及前五大/ER-01 Ground Truth。 |
+| 14–24 分钟 | 10 分钟 | 阶段 2 | 使用 `/` 引用执行简报草拟回复，并使用 Coaching by Copilot 教练刻意生硬的草稿。 |
+| 24–30 分钟 | 6 分钟 | 阶段 3 | 使用 Schedule with Copilot；保存 30 分钟草稿并人工核实 ER-01–06。 |
+| 30–40 分钟 | 10 分钟 | 阶段 4 | 在 `Audit-and-Exceptions` 和 `Collateral-and-IT-Controls` 中选择 Catch-Up讨论；引用审计。 |
+| 40–48 分钟 | 8 分钟 | 阶段 5 | 在 `General` 中重写并调整杂乱说明；保留未发送基线。 |
+| 48–60 分钟 | 12 分钟 | 阶段 6 | Teams M365 跨应用综合、12 月 18 日预读与行动矩阵及最终复核。 |
+
+可选 A 和 B 适合作为备余时间或课后扩展。不要让它们超出 60 分钟核心流程。
+
+## Meridian 收盘前故事 — 1 分钟脚本
+
+> Meridian Retail Group Pte. Ltd. 是一家虚构的区域零售商，在新加坡、马来西亚和泰国拥有 18 家门店、一个电子商务平台及三个配送中心。我们正在为 12 月 18 日委员会准备独立的收盘前信贷审阅。
+>
+> 12 月初闪报 YTD 显示收入 SGD 144.6M（+19.4%）、PBT SGD 5.1M（-27.8%）、库存 SGD 28.9M（+41.2%）及贸易应收款 SGD 13.5M（+64.3%）。PCJ-2612-01 已将 ICR 从 3.2x 降至低于 2.75x 软触发点的 2.4x；流动比率为低于 1.25x 的 1.19x，DSO 为高于 60 的 63 天。
+>
+> 五个异常组合计 SGD 2,074,750。调整后合格借款基数为 SGD 17.8M，SGD 25.0M 全额贷款尚未获批。我们准备的立场是附条件的 60 天 SGD 18.0M 过渡桥，并保留 SGD 7.0M 暂不释放；过渡桥上限比调整后基数高 SGD 0.2M。今天我们将使用 Copilot 揭示、引用并区分证据——而不是批准贷款。
+
+## 需讲解的词汇
+
+- **Pre-close** — 在最终年终收盘数据锁定之前的审阅期。
+- **Cut-off** — 决定收入或费用项目应归属于哪个期间的时间边界。
+- **ICR** — Interest Coverage Ratio；基线与调整敏感度必须保持可见。
+- **Adjusted eligible borrowing base** — 扣除排除项及提前比例处理后的抵押品价值。
+- **Evidence gate** — 在贷款或控制结论发生变化之前，必须完成并获得认可的项目。
+- **Status label** — 基于来源的分类：Confirmed、Inferred、Assumed、Conflicting 或 Unresolved。
+- **Shared posting profile** — 用于过账且可能需要具名操作员归属的凭据。
+- **Held tranche** — 保留不释放的容量；需等待另行委员会决策及证据关闭。
+
+## 分阶段交付
+
+### 准备
+
+- **说：**这是独立收盘前审阅，不是全年的 Excel 工作簿。事实来源是 `scenario.json`；Presenter 的职责是将 Copilot 输出与确切邮件、Teams 回复及 SharePoint 项目逐一比较。
+- **问：**“每个人都能打开 New Outlook 或 Outlook 网页版、Teams 及 Meridian Credit & Audit Workspace 吗？”
+- **留意：**确认 presenter 没有意外修改现有账号。保持 Send/Post 禁用，并在不改变租户基线的情况下测试 Copilot 结果。
+
+### 阶段 1 — Outlook 邮件串摘要与收件箱分流
+
+- **说：**打开主题为 **Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact** 的邮件串，并使用 **Summary by Copilot**。首次复核应找到 `PCJ-2612-01`，而不是泛泛的收盘摘要。然后交叉追踪四个真实主题组中的全部 18 封邮件。
+- **问：**“哪些证据已确认，哪些 ER 项目仍未解决，因为邮件与跟踪清单不一致？”
+- **留意：**学员必须点击编号引用。Ground Truth 为 SGD 2,074,750；ICR 3.2x→2.4x，低于 2.75x；流动比率 1.31x→1.19x，低于 1.25x；DSO 58→63，高于 60；以及 ER-01 在 17 Dec 17:00 与 18 Dec 12:00 之间的冲突。
+
+### 阶段 2 — Outlook 草拟及 Copilot 教练
+
+- **说：**在 **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** 邮件串中使用 `/` 引用 `/Meridian_PreClose_Executive_Briefing.docx`。草稿应建议附条件考虑 SGD 18.0M 过渡桥，而不是承诺全额 SGD 25.0M 容量。
+- **问：**“你要如何重写指责性说明，使它提出证据请求并保留决策边界？”
+- **留意：**刻意生硬的草稿只用于演示 Tone、Reader Sentiment 和 Clarity。保留 Save-draft 状态，并核实教练后的重写包含 SGD 0.2M 借款基数差额。
+
+### 阶段 3 — 使用 Copilot 安排会议
+
+- **说：**使用 New Outlook 或 Outlook 网页版。从 18 Dec Credit Committee Alignment 邮件串发起，并让 Schedule with Copilot 根据现有主题及参与者创建 30 分钟草稿。
+- **问：**“确切议程是什么，ER-01–06 中哪些项目是 Open、Partial、Blocked 或 Unassigned？”
+- **留意：**仅另存为草稿。在声明会议责任人之前，先核对 ER-01 冲突的截止时间戳。不要从共享演示账号发送邀请。
+
+### 阶段 4 — Teams 频道 Catch-Up 与引用审计
+
+- **说：**打开于 12 Dec 2026, 11:00 SGT 发布的 `Audit-and-Exceptions` 对账讨论，以及于 13 Dec 2026, 09:30 SGT 发布的 `Collateral-and-IT-Controls` 报价品/访问时序讨论。只总结这些回复，不总结整个团队。
+- **问：**“哪些已确认，哪些仍是未经核实的口头主张，哪些没有责任人？”
+- **留意：**V0006 OldTech（`PCJ-2612-02`，SGD 450,000，ER-02 Partial）只有口头保证和重新启用申请，缺少完整 GRN/采购链佐证，不得据口头保证调低风险敞口。V0007 Harbour Legal（`PCJ-2612-03A/B`，SGD 200,000，ER-05 Open & Unassigned，Due TBD）缺少两张正式发票识别码、服务期间对应、委任范围及审批记录，不得结案。V0001 Pacific Freight（`PCJ-2612-05A-C`，SGD 74,850）须核查 PO/验收及是否规避双签门槛，不得仅据数据推断动机。确认共享账号 `FIN_POST_SG02` 已在 12 月 4、7、11 日夜间批次使用，但具名操作员归属及补救边界仍未解决。ER-04 和 ER-05 没有责任人。
+
+### 阶段 5 — Teams Compose 重写与升级帖子
+
+- **说：**只在 `General` 频道 Compose 框中粘贴杂乱说明。使用 Copilot Rewrite 和 Adjust → Concise/Professional，但不要发布来替换基线。
+- **问：**“哪份重写保留了每笔金额和状态标签，同时避免将 Partial 或 Blocked 证据闸门转换为就绪状态？”
+- **留意：**重写必须包含确切的 ER 责任人/截止日期及附条件 SGD 18.0M 过渡桥。不得使用就绪承诺或全额续贷公告。
+
+### 阶段 6 — 跨应用综合与最终复核
+
+- **说：**在 Teams M365 Copilot 聊天中跨越四条 Outlook 邮件串、三个 Teams 频道以及 SharePoint 文档、工作簿和清单。制作一份 12 月 18 日预读及行动矩阵。
+- **问：**“哪项矛盾会改变委员会决策，哪位缺失责任人会阻止闸门关闭？”
+- **留意：**保留 SGD 25.0M 与 SGD 18.0M 的区别、SGD 17.8M 基数与 SGD 0.2M 差额、确切 PCJ 合计及 ER-01 的两个时间戳。每个未解决行都要求责任人、截止日期及下一步行动。
+
+### 可选 A — 实时 Teams Meeting Copilot 与 Recap
+
+- **说：**打开阶段 3 创建的会议草稿并启动 Live Transcription。进行 60 秒双人脚本，保持 Meeting Copilot 和 Recap 以证据为依据。本流程不会等待日历或会议聊天记录导入。
+- **留意：**课程前确认租户允许 Teams 会议转录及 Meeting Copilot。
+- **问：**“模型现在能确认什么，以及哪些事项应保留给后续处理？”
+- **留意：**Recap 不批准贷款，也不核实证据。它必须区分建议、附条件批准及释放保留的 SGD 7.0M。
+
+## Existing Tenant Note
+
+提供的 `personas.json` 使用 `accountSource: Existing`。主讲人与学员身份已经绑定到租户；本套件不会创建或替换这些账号。
+
+- People Card 职务可能与场景角色不同。应将场景角色职责及提供的显示名称/别名提示作为 Ground Truth，而不是租户人员当前的职务。
+- 场景角色映射：
+  - Credit Chair — Patti Fernandez
+  - Credit Lead — Lee Gu
+  - Financial Controller — Lidia Holloway
+  - Credit Analyst — Pradeep Gupta
+  - Relationship Lead — Megan Bowen
+  - Operations Risk Lead — Adele Vance
+  - Inventory Lead — Alex Wilber
+  - Procurement Review — Isaiah Langer
+  - IT Controls Lead — Diego Siciliani
+  - Security Audit Lead — Joni Sherman
+  - Data Analytics Lead — Grady Archie
+- **Presenter 角色：**Presenter 在演示中担任 **Engagement Coordinator**。该角色负责协调来源及租户操作；People Card 中没有此虚构职务。
+- 不要修改现有的 `profile` 或 `managerRef` 字段。现有账号保留其租户绑定，而 Presenter 遵循本套件的角色映射。
+
+## 可选租户预置清单
+
+仅对讲师拥有的 M365 演示租户使用此清单。
+
+1. 使用 [`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator)。验证分支为 `fix/clean-visible-seed-markers`；本机已验证提交为 **`9ef4c8d`**（完整 SHA：`9ef4c8d53fb06c10f6dbcccbbf7c2730ba459bb3`）。推送至远端前，以此分支/SHA 为准。
+2. Clone 生成器，创建 `.venv` 并同步公开运行时锁定文件：
+
+   ```powershell
+   uv venv .venv
+   uv pip sync --python .\.venv\Scripts\python.exe .\requirements.lock --require-hashes
+   ```
+
+3. 将 `config.json.example` 复制为 `config.json`。仅在进程环境中设置 `M365_DEMO_CLIENT_SECRET`。切勿提交密钥或将密钥放入 JSON。
+   本地 `config.json` 须设置 `presenterUpn`、`personas.packPath`（指向本套件的 `personas.json`）及 `personas.accountMappings`（将 11 个 personaId 一一映射到现有 UPN，不重复且不映射 Presenter）；磁盘上不得已有 `bindingPath` 或 `.journal.json`。详细设置与前置条件（PowerShell 7.5+、Python 3.11+、uv、seeding app）见 generator 的 `docs/getting-started.md`。
+4. 使用本套件的 [`scenario.json`](../../data-files/m365-seed/scenario.json) 和 [`personas.json`](../../data-files/m365-seed/personas.json)。如有需要，可更改 `scenario.title`（例如 `20261218-MS4018`）及 `sharepoint.sites[0].alias`；除非有意创建另一个演示，否则保留其余预置值不变。
+5. 使用 Existing binding。省略 `profile` 和 `managerRef`，不得对现有租户账号进行任何更改。保留 `personas.json` 中准确的显示名称/别名映射。
+6. 执行：
+
+   ```powershell
+   pwsh -NoProfile -File .\Invoke-M365Demo.ps1 -Mode Validate -PackPath <scenario.json> -PersonaPackPath <personas.json> -NonInteractive
+   pwsh -NoProfile -File .\Invoke-M365Demo.ps1 -Mode Preflight -ConfigPath .\config.json -PackPath <scenario.json> -PersonaPackPath <personas.json> -NonInteractive
+   pwsh -NoProfile -File .\Invoke-M365Demo.ps1 -Mode RunAll -ConfigPath .\config.json -PackPath <scenario.json> -PersonaPackPath <personas.json>
+   pwsh -NoProfile -File .\Invoke-M365Demo.ps1 -Mode Verify -ConfigPath .\config.json -PackPath <scenario.json> -PersonaPackPath <personas.json> -NonInteractive
+   ```
+
+   交互运行 `RunAll`；对于文档化要求的非交互调用，使用 `-ConfirmTarget "<tenantId>/<runId>"`；仅在自定义 persona pack 需要修改现有账号的 `profile` 或 `managerRef`，或采用 `Managed` 模式时才运行 `InitializePersonas`。
+
+7. 核实后，在 Presenter UI 中打开实际 Outlook 邮件串、Teams 频道及 SharePoint 站点。授课前检查真实回读及 Copilot 引用。成功的预置日志不能证明 Copilot UI 或会议 Recap 已就绪。
+
+## 六项复核问题与核心收获
+
+### 六项复核问题
+
+1. **Source：**哪些确切邮件、Teams 帖子/回复或 SharePoint 行支持此观点？
+2. **Evidence：**哪份日记账、比率、截止日期或控制记录予以验证或质疑？
+3. **Status：**它是 Confirmed、Inferred、Assumed、Conflicting 还是 Unresolved？
+4. **Audience：**委员会需要摘要、条件，还是责任人及截止日期？
+5. **Action：**下一步要求提供证据或作出何种决策，由谁负责？
+6. **Professional boundary：**这是建议、附条件批准立场，还是未经支持的贷款声明？
+
+### 核心收获
+
+1. 复制 Copilot 摘要前，先核查完整来源。
+2. 保留确切比率、日记账编号、截止日期及贷款金额。
+3. 将财务风险敞口与控制闸门及抵押品闸门分开。
+4. 不要将口头叙述、Partial ER 状态或 Unassigned 项目称为已确认。
+5. 将 SGD 25.0M 全额续贷与附条件 SGD 18.0M 过渡桥分开。
+6. 以责任人及下一步行动收尾；在关闭证据并作出另行决策前，保留剩余 SGD 7.0M 分期暂不释放。

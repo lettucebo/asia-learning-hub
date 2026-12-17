@@ -1,0 +1,116 @@
+{
+  "packId": "fsi-meridian-existing",
+  "version": "1.1",
+  "accountSource": "Existing",
+  "company": {
+    "id": "meridian-credit-review",
+    "name": "Asia Commercial Credit & Audit Practice",
+    "industry": "Financial Services — Corporate Credit, Finance & Audit",
+    "locale": "en-US"
+  },
+  "businessUnits": [
+    {
+      "id": "credit-committee",
+      "name": "Credit Committee"
+    },
+    {
+      "id": "credit-audit",
+      "name": "Credit and Audit"
+    },
+    {
+      "id": "financial-control",
+      "name": "Financial Control"
+    },
+    {
+      "id": "commercial-coverage",
+      "name": "Commercial Coverage"
+    },
+    {
+      "id": "collateral-ops",
+      "name": "Collateral Operations"
+    },
+    {
+      "id": "it-security",
+      "name": "IT and Security"
+    }
+  ],
+  "people": [
+    {
+      "personaId": "patti-fernandez",
+      "identityHint": {
+        "displayName": "Patti Fernandez",
+        "alias": "pattif"
+      }
+    },
+    {
+      "personaId": "lee-gu",
+      "identityHint": {
+        "displayName": "Lee Gu",
+        "alias": "leeg"
+      }
+    },
+    {
+      "personaId": "lidia-holloway",
+      "identityHint": {
+        "displayName": "Lidia Holloway",
+        "alias": "lidiah"
+      }
+    },
+    {
+      "personaId": "pradeep-gupta",
+      "identityHint": {
+        "displayName": "Pradeep Gupta",
+        "alias": "pradeepg"
+      }
+    },
+    {
+      "personaId": "megan-bowen",
+      "identityHint": {
+        "displayName": "Megan Bowen",
+        "alias": "meganb"
+      }
+    },
+    {
+      "personaId": "adele-vance",
+      "identityHint": {
+        "displayName": "Adele Vance",
+        "alias": "adelev"
+      }
+    },
+    {
+      "personaId": "alex-wilber",
+      "identityHint": {
+        "displayName": "Alex Wilber",
+        "alias": "alexw"
+      }
+    },
+    {
+      "personaId": "isaiah-langer",
+      "identityHint": {
+        "displayName": "Isaiah Langer",
+        "alias": "isaiahl"
+      }
+    },
+    {
+      "personaId": "diego-siciliani",
+      "identityHint": {
+        "displayName": "Diego Siciliani",
+        "alias": "diegos"
+      }
+    },
+    {
+      "personaId": "joni-sherman",
+      "identityHint": {
+        "displayName": "Joni Sherman",
+        "alias": "jonis"
+      }
+    },
+    {
+      "personaId": "grady-archie",
+      "identityHint": {
+        "displayName": "Grady Archie",
+        "alias": "gradya"
+      }
+    }
+  ]
+}
