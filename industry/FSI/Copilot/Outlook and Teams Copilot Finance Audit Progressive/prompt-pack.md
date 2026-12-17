@@ -93,18 +93,18 @@ Coach this draft for Tone, Reader Sentiment and Clarity. Identify accusatory wor
 Rewrite the rough draft as a calm, accountable committee response. Preserve the exact facility amounts and terms, the covenant limits, the pending evidence and the distinction between recommendation, conditional approval and release of capacity.
 ```
 
-## 8. Stage 3 — Schedule with Copilot
+## 8. Stage 3A — Schedule with Copilot
 
 - **Where:** **New Outlook or Outlook on the web**, started from the 18 Dec committee alignment thread
 - **Source / Thread:** `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **State:** **Save draft — do not send the meeting invitation.**
-- **UI action:** Click **Schedule with Copilot** first to open the meeting window, then paste the agenda-optimization prompt into the Copilot agenda-assistance field in that window.
+- **UI action:** Click **Schedule with Copilot** first to open the meeting window, then paste the agenda-optimization prompt into the Copilot agenda-assistance field in that window. Use the **Send dropdown arrow → Save as draft**; never press **Send**.
 
 ```text
 From this credit committee thread, draft a 30-minute pre-close alignment meeting for the credit chair, credit lead, financial controller, credit analyst and relationship lead. Build an agenda that covers covenant reconciliation, the five exception groups, ER-01 through ER-06, ERP and collateral gates, and the conditional SGD 18.0M bridge versus the held SGD 7.0M. Do not approve the meeting or promise committee clearance.
 ```
 
-## 9. Stage 3 — Schedule follow-up
+## 9. Stage 3A — Schedule follow-up
 
 - **Where:** Meeting draft in New Outlook or Outlook on the web
 - **Source / SharePoint:** `Evidence Request Tracker`
@@ -114,7 +114,51 @@ From this credit committee thread, draft a 30-minute pre-close alignment meeting
 Use only the committee thread and the SharePoint Evidence Request Tracker for attendees, due dates and owners. Flag the ER-01 deadline conflict, ER-04 and ER-05 as Unassigned, and the ER-06 shared-profile control gate. Keep the committee record separate from facility approval.
 ```
 
-## 10. Stage 4 — Teams Catch-Up in `Audit-and-Exceptions`
+## 10. Stage 3B — Calendar Event Form agenda draft
+
+- **Where:** New Outlook or Outlook on the web → **Calendar → New event**
+- **Source / Asset:** `/Meridian_PreClose_Executive_Briefing.docx`
+- **State:** **Save draft or Discard — never send.**
+- **UI action:** Enter the meeting title and demo attendees first. In the event description, open Copilot (**Alt+I** or the Copilot icon), select **Auto draft an agenda**, type `/` to select `/Meridian_PreClose_Executive_Briefing.docx`, and refine the agenda. Demonstrate **Adjust the tone or length** and `< Previous` / `Next >`; select **Keep it** to insert the chosen agenda version, or **Discard**. To save the meeting draft, use the **Send dropdown arrow → Save as draft**; never press **Send**.
+
+```text
+Using /Meridian_PreClose_Executive_Briefing.docx, draft a concise pre-close meeting agenda for the Meridian credit, finance and audit team. Cover covenant reconciliation, the Top 5 exception groups, ER-01 through ER-06, ERP and collateral gates, and the conditional SGD 18.0M bridge versus the held SGD 7.0M. Keep the language committee-ready and do not represent the full SGD 25.0M renewal or the held capacity as approved.
+```
+
+## 11. Stage 3C — Block personal Focus Time in Outlook Calendar Copilot Chat
+
+- **Where:** Copilot Chat in Outlook Calendar
+- **Calendar scope:** Presenter's own primary calendar only
+- **State:** **Save a personal 0-attendee block — no invite is sent.**
+- **Safety:** The 45-minute block is for reviewing ER-01–06; delete test blocks after class if desired.
+
+```text
+Block a personal 45-minute Focus Time event on my primary calendar to review Meridian ER-01 through ER-06. Create 0-attendee, no-invite personal focus time only. Do not send an invitation or add anyone to the event.
+```
+
+## 12. Stage 3C — Chat-Assisted Scheduling slot check
+
+- **Where:** Copilot Chat in Outlook Calendar
+- **Calendar scope:** Lee Gu and Lidia Holloway, up to 2 attendees
+- **State:** **Preview suggested slots only — never send.**
+
+```text
+Check free/busy and recommend a 30-minute slot with Lee Gu and Lidia Holloway to reconcile the ER-01 deadline conflict. Use up to 2 attendees only. Preview the suggested slots; do not send, schedule or reserve the meeting.
+```
+
+## 13. Stage 3D — Calendar Instructions natural-language rule
+
+- **Where:** Copilot Chat in Outlook Calendar
+- **State:** **Stop at the Copilot confirmation card — never click Approve.**
+- **Settings check:** Inspect **Settings → Copilot → Calendar instructions** read-only; confirm tenant rollout availability before class.
+
+```text
+Auto-accept Credit Committee invites from Patti Fernandez when I am free.
+```
+
+Stop at the confirmation card. Do not approve the rule. Deleting it later does not undo actions already triggered.
+
+## 14. Stage 4 — Teams Catch-Up in `Audit-and-Exceptions`
 
 - **Where:** Microsoft Teams
 - **Source / Channel:** `Audit-and-Exceptions`
@@ -125,7 +169,7 @@ Use only the committee thread and the SharePoint Evidence Request Tracker for at
 Catch me up on this 12 Dec 2026 Audit-and-Exceptions discussion. Identify the five exception groups, the exact total SGD 2,074,750, owners, status and due dates. Click every citation and mark ER-04 and ER-05 as Unassigned. Do not infer closure from a draft or from a verbal claim.
 ```
 
-## 11. Stage 4 — Audit citation check
+## 15. Stage 4 — Audit citation check
 
 - **Where:** Microsoft Teams
 - **Source / Channel:** `Audit-and-Exceptions`
@@ -136,7 +180,7 @@ Catch me up on this 12 Dec 2026 Audit-and-Exceptions discussion. Identify the fi
 Separate confirmed journal facts from unresolved evidence for PCJ-2612-01 through PCJ-2612-05C. Cite the exact post/reply or SharePoint row behind every amount. V0006 OldTech (PCJ-2612-02, SGD 450,000, ER-02 Partial) has only a reactivation request and verbal assurance, not a complete GRN/procurement chain; do not reduce the exposure on verbal assurance. V0007 Harbour Legal (PCJ-2612-03A/B, SGD 200,000, ER-05 Open/Unassigned, due TBD) needs two formal invoice IDs, service-period mapping, engagement scope and approval records; do not close it. V0001 Pacific Freight (PCJ-2612-05A-C, SGD 74,850) requires PO/receiving support and a near-threshold test; do not infer motive from the data alone. Preserve ER-03 Open and FIN_POST_SG02 ER-06 Partial.
 ```
 
-## 12. Stage 4 — Teams Catch-Up in `Collateral-and-IT-Controls`
+## 16. Stage 4 — Teams Catch-Up in `Collateral-and-IT-Controls`
 
 - **Where:** Microsoft Teams
 - **Source / Channel:** `Collateral-and-IT-Controls`
@@ -147,7 +191,7 @@ Separate confirmed journal facts from unresolved evidence for PCJ-2612-01 throug
 Catch me up on this 13 Dec 2026 Collateral-and-IT-Controls discussion. Trace FIN_POST_SG02 across 4 Dec, 7 Dec and 11 Dec; link it to PCJ-2612-03A/B, PCJ-2612-04 and PCJ-2612-01; and preserve the control gate separately from financial exposure. Cite the 11 Dec 23:48 reversal and ER-06 Partial state. Do not treat an access log as complete unless a named operator and remediation boundary are confirmed.
 ```
 
-## 13. Stage 4 — Verified facts versus unverified speech
+## 17. Stage 4 — Verified facts versus unverified speech
 
 - **Where:** Microsoft Teams
 - **Source / Channels:** `Audit-and-Exceptions` and `Collateral-and-IT-Controls`
@@ -162,7 +206,7 @@ List only:
 Use ✓ Confirmed, ≈ Inferred, ? Assumed, ⇄ Conflicting and … Unresolved. Cite every row.
 ```
 
-## 14. Stage 5 — Rewrite messy escalation notes
+## 18. Stage 5 — Rewrite messy escalation notes
 
 - **Where:** Teams `General` channel compose box
 - **Source / Channel:** `General`
@@ -174,7 +218,7 @@ Paste the raw notes from the [Lab guide](./lab.md), then run:
 Rewrite this only inside the Teams compose box. Preserve all exact amounts, 18 Dec committee timing and ER-01 to ER-06 statuses. Use ✓ Confirmed, ≈ Inferred, ? Assumed, ⇄ Conflicting and … Unresolved. Name ER-04 and ER-05 as Unassigned. End with an owner and next action for each unresolved item. Do not add approval language or call the bridge ready.
 ```
 
-## 15. Stage 5 — Concise professional adjustment
+## 19. Stage 5 — Concise professional adjustment
 
 - **Where:** Teams `General` channel compose box
 - **Source / Channel:** `General`
@@ -184,7 +228,7 @@ Rewrite this only inside the Teams compose box. Preserve all exact amounts, 18 D
 Adjust the rewrite to Concise and then Professional. Make a high-level committee summary for a credit, finance and audit audience. Preserve the exact ER owners, due dates and status labels; keep the SGD 25.0M renewal separate from the conditional SGD 18.0M 60-day bridge and held SGD 7.0M tranche.
 ```
 
-## 16. Stage 6 — M365 Copilot cross-app synthesis
+## 20. Stage 6 — M365 Copilot cross-app synthesis
 
 - **Where:** Teams — M365 Copilot cross-app chat
 - **Source / Outlook:** Four thread groups: revenue-reversal review, vendor/disbursement exceptions, collateral and ERP access, and 18 Dec committee alignment
@@ -196,7 +240,7 @@ Adjust the rewrite to Concise and then Professional. Make a high-level committee
 Act as a credit committee secretary. Across the four Outlook threads, three Teams channels and the listed SharePoint briefing, workbooks and Lists, identify every cross-channel contradiction and every unresolved item. Produce a one-page 18 Dec Credit Committee Pre-Read & Action Matrix. For each row show Status Label, exact source citation, exposure or ratio, owner, due date, next action and committee impact. Keep the full SGD 25.0M renewal separate from a conditional SGD 18.0M 60-day bridge. Do not present the bridge as approved or ready.
 ```
 
-## 17. Stage 6 — Pre-Read follow-up
+## 21. Stage 6 — Pre-Read follow-up
 
 - **Where:** Teams — M365 Copilot cross-app chat
 - **Source / All:** Four Outlook threads, three Teams channels and SharePoint evidence
@@ -206,7 +250,7 @@ Act as a credit committee secretary. Across the four Outlook threads, three Team
 Order the page by committee decision dependency: covenant, five exception groups, ER-01–06, ERP control gate, collateral capacity and held tranche. Reconcile the PCJ and ER totals exactly. Make a final column for “Release / Hold / Escalate” and include the 17 Dec 2026, 17:00 SGT versus 18 Dec 2026, 12:00 SGT ER-01 conflict. Link each citation to an exact email, Teams post/reply or SharePoint item.
 ```
 
-## 18. Optional A — Meeting Copilot during the meeting
+## 22. Optional A — Meeting Copilot during the meeting
 
 - **Where:** Live Teams meeting with Meeting Copilot enabled
 - **Source / Meeting:** calendar, transcript and meeting chat
@@ -216,24 +260,36 @@ Order the page by committee decision dependency: covenant, five exception groups
 List the decisions, open evidence gates, owners and due dates discussed so far. Separate confirmed facts from unverified speech and mark ER-04 and ER-05 as Unassigned. Cite meeting evidence and the SharePoint ER tracker.
 ```
 
-## 19. Optional A — Meeting follow-up
+## 23. Optional A — Meeting follow-up
 
 - **Where:** Live Teams meeting
 - **Source / Meeting:** meeting chat and supporting SharePoint sources
-- **State:** **Meeting recap review only — no approval.**
+- **State:** **Live meeting review only — no approval.**
 
 ```text
 Summarise the committee boundary: SGD 25.0M is not cleared, the conditional bridge is SGD 18.0M for 60 days, and SGD 7.0M remains held. Confirm the SGD 0.2M gap to the SGD 17.8M adjusted borrowing base and list next actions.
 ```
 
-## 20. Optional A — Intelligent Recap
+## 24. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
 
-- **Where:** Teams Intelligent Recap
+- **Where:** Post-meeting Teams Intelligent Recap, then the same past event in Outlook Calendar
 - **Source / Meeting:** attendance, transcript, meeting chat and linked SharePoint evidence
-- **State:** **Recap review only — no meeting or facility approval.**
+- **Preflight:** Use a private scheduled Teams demo meeting with Live Transcription, organizer and attendees preflighted as authorized, non-shared demo identities only—never a meeting containing shared demo accounts. The meeting must last at least 5 minutes for the Teams AI summary/Recap threshold; preflight Recording enabled and shared files accessible to the Presenter.
+- **State:** **Post-meeting recap review only — no meeting or facility approval.**
+- **Outlook check:** In New Outlook or Outlook on the web, open the same past event and view Meeting Recap for summary, transcript, recording and shared file links; official exclusions include non-Teams meetings, ad-hoc calls, Teams channel meetings and M365 Group calendars.
 
 ```text
 Create an evidence-led recap with: decision, owner, due date, status, source citation and committee impact. Do not convert a conditional bridge or unresolved ER gate into an approval. Preserve the full renewal versus bridge distinction.
+```
+
+## 25. Optional C — Prepare for your meeting Copilot Chat fallback
+
+- **Where:** Copilot Chat opened directly on an already scheduled meeting event in New Outlook or Outlook on the web
+- **Prerequisites:** Use a preflighted upcoming 1:1 or content-rich demo meeting that the Presenter can access. Preflight the organizer and attendees as authorized, non-shared demo identities only; never reuse a meeting that includes shared demo accounts. Never send invites to shared demo accounts; unsent drafts do not trigger Insights. Verify Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings before class.
+- **State:** **Fallback only — use when proactive Insights are unavailable or unindexed; this does not prove that the Calendar Insights card works.**
+
+```text
+Prepare me for this scheduled meeting using the meeting details and available related emails, documents and meeting context. Give me an overview, open tasks and actions, relevant topics and any available recap context. Cite sources and clearly flag information that is missing or unindexed. Do not send an invitation or make a meeting change.
 ```
 
 Copilot proposes; the team verifies. Training exercise only, not credit, audit or legal advice.

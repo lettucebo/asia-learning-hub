@@ -12,21 +12,25 @@
 - 네 개의 Outlook 스레드에 18개 이메일이 있고 매출 취소 스레드에 예상된 `Summary by Copilot` 인용이 표시되는지 확인합니다.
 - 세션 전에 [프롬프트 팩](./prompt-pack.md)에서 프롬프트 하나를 실행하고 성공한 Copilot 결과를 예비 화면으로 열어 둡니다.
 - ER-01 마감일 충돌, 다섯 개 예외 그룹 및 전면 갱신 대 브리지 문구를 리허설합니다.
-- 핵심 60분 경로에서는 모든 Send, Post 및 meeting invite 작업을 비활성화된 상태로 둡니다.
+- 핵심 60분 경로에서는 모든 Send, Post 및 meeting invite 작업을 비활성화된 상태로 둡니다. 다중 참석자 이메일 회신과 미팅 초대(Stage 2, 3A, 3B 및 3C 슬롯 검색)는 공유 데모 계정에 초안 저장 / 미리보기만 사용하고 절대 발송하지 않습니다.
+- 개인 0-attendee 캘린더 블록(3C Focus Time 및 3D Auto-Reschedule 테스트)은 발표자 본인의 주 캘린더에만 저장합니다. 초대를 보내지 않으며 수업 후 원하면 테스트 블록을 삭제합니다.
+- Calendar Instructions(3D)는 Copilot confirmation card에서 멈추고 **Approve를 절대 클릭하지 않습니다**. Settings는 읽기 전용으로 확인합니다. 수업 전에 테넌트 롤아웃 가용성을 확인합니다.
+- Optional A와 Optional C 모두 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다.
+- Optional C에서는 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**를 확인하고 Presenter가 액세스할 수 있는 이미 예약된 사전 점검 완료 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅을 준비합니다.
 
 ## 권장 60분 진행표
 
 | 시각 | 소요 시간 | 단계 | 초점 |
 | --- | --- | --- | --- |
-| 0–6분 | 6분 | 준비 | 환영 인사, Meridian 마감 전 스토리, Outlook/Teams/SharePoint 접근 확인 및 7개 요소 프롬프트 공식. |
-| 6–14분 | 8분 | Stage 1 | 매출 취소 Summary by Copilot, 18개 이메일 분류 및 상위 5개/ER-01 기준 데이터. |
-| 14–24분 | 10분 | Stage 2 | `/`로 참조한 임원 브리핑 초안과 직설적인 초안에 대한 Coaching by Copilot. |
-| 24–30분 | 6분 | Stage 3 | Schedule with Copilot; 30분 초안 저장 및 ER-01~06 수동 검증. |
-| 30–40분 | 10분 | Stage 4 | `Audit-and-Exceptions` 및 `Collateral-and-IT-Controls`의 선별된 Catch-Up 대화와 인용 감사. |
-| 40–48분 | 8분 | Stage 5 | `General`에서 지저분한 메모 재작성 및 조정; 미발송 기준 상태 유지. |
-| 48–60분 | 12분 | Stage 6 | Teams M365 간앱 종합, 2026년 12월 18일 사전검토 자료 및 조치 매트릭스와 최종 검토. |
+| 0–5분 | 5분 | 준비 | 환영 인사, Meridian 마감 전 스토리, Outlook/Teams/SharePoint 접근 확인 및 7개 요소 프롬프트 공식. |
+| 5–13분 | 8분 | Stage 1 | 매출 취소 Summary by Copilot, 18개 이메일 분류 및 상위 5개/ER-01 기준 데이터. |
+| 13–22분 | 9분 | Stage 2 | `/`로 참조한 임원 브리핑 초안과 직설적인 초안에 대한 Coaching by Copilot. |
+| 22–32분 | 10분 | Stage 3 | 3A 미팅 초안과 선택한 3B–3D 캘린더 의제, Focus Time, 슬롯 및 자동화 하이라이트. |
+| 32–42분 | 10분 | Stage 4 | `Audit-and-Exceptions` 및 `Collateral-and-IT-Controls`의 선별된 Catch-Up 대화와 인용 감사. |
+| 42–49분 | 7분 | Stage 5 | `General`에서 지저분한 메모 재작성 및 조정; 미발송 기준 상태 유지. |
+| 49–60분 | 11분 | Stage 6 | Teams M365 간앱 종합, 2026년 12월 18일 사전검토 자료 및 조치 매트릭스와 최종 검토. |
 
-Optional A와 B는 남은 시간 또는 과제형 확장입니다. 핵심 60분 경로를 초과하게 하지 마세요.
+Optional A, B 및 C는 60분 핵심 경로 밖의 여유 시간/과제형 확장입니다. 핵심 경로를 초과하게 하지 마세요.
 
 ## Meridian 마감 전 스토리 — 1분 스크립트
 
@@ -53,7 +57,7 @@ Optional A와 B는 남은 시간 또는 과제형 확장입니다. 핵심 60분 
 
 - **말하기:** 이는 전체 연도 Excel 통합 문서가 아니라 독립형 마감 전 검토입니다. 출처의 기준은 `scenario.json`이며 발표자의 역할은 Copilot 출력을 정확한 이메일, Teams 답글 및 SharePoint 항목과 비교하는 것입니다.
 - **질문:** “모든 사람이 New Outlook 또는 Outlook on the web, Teams 및 `Meridian Credit & Audit Workspace`를 열 수 있습니까?”
-- **유의 사항:** 발표자가 기존 계정을 실수로 변경하지 않았는지 확인합니다. Send/Post를 비활성화하고 테넌트 기준선을 변경하지 않고 Copilot 결과를 테스트합니다.
+- **유의 사항:** 발표자가 기존 계정을 실수로 변경하지 않았는지 확인합니다. Send/Post를 비활성화하고 테넌트 기준선을 변경하지 않고 Copilot 결과를 테스트합니다. 공유 계정 회신과 초대는 초안/미리보기 상태로 유지합니다.
 
 ### Stage 1 — Outlook 스레드 요약 및 받은 편지함 분류
 
@@ -67,11 +71,15 @@ Optional A와 B는 남은 시간 또는 과제형 확장입니다. 핵심 60분 
 - **질문:** “비난조 메모를 증빙을 요청하고 의사결정 경계를 유지하는 내용으로 어떻게 재작성하겠습니까?”
 - **유의 사항:** 의도적으로 직설적인 초안은 Tone, Reader Sentiment 및 Clarity를 시연하는 데만 사용합니다. 초안 저장 상태를 유지하고 코칭된 재작성안에 SGD 0.2M 차입 기반 차이가 포함되었는지 확인합니다.
 
-### Stage 3 — Copilot으로 일정 예약
+### Stage 3 — Outlook 캘린더 및 Copilot으로 일정 예약
 
-- **말하기:** New Outlook 또는 Outlook on the web를 사용합니다. 2026년 12월 18일 신용위원회 조율 이메일 스레드에서 시작하고 Schedule with Copilot이 기존 제목과 참가자에서 30분 초안을 만들도록 합니다.
-- **질문:** “정확한 의제는 무엇이며 ER-01~06 중 Open, Partial, Blocked 또는 Unassigned인 항목은 무엇입니까?”
-- **유의 사항:** 초안만 저장합니다. 미팅 담당자를 결정하기 전에 ER-01의 충돌 마감 타임스탬프를 조정합니다. 공유 데모 계정에서 초대를 발송하지 않습니다.
+- **말하기:** 기본 10분 진행은 3A와 1~2개의 선택한 3B–3D 하이라이트로 구성합니다. 전체 3A–3D 순서는 한 번 리허설했으며 순서가 안정적인 경우에만 실행합니다. 3D를 선택할 경우 3C를 먼저 완료하거나 발표자 본인의 주 캘린더에 미리 생성하고 확인된 0-attendee 개인 Focus Time 블록을 사용하고, Calendar Instructions는 단독으로 실행할 수 있습니다.
+- **3A — Email → Meeting Draft:** 2026년 12월 18일 신용위원회 조율 이메일 스레드에서 시작합니다. Schedule with Copilot이 제목, 참석자 및 스레드 컨텍스트로 30분 초안을 작성합니다. ER-01~06을 수동으로 조정하고 **Send 드롭다운 화살표 → Save as draft**를 사용하며 **Send**를 누르지 않습니다.
+- **3B — Calendar Event Form:** Calendar → New event에서 직접 시작합니다. Auto draft an agenda가 나타나려면 먼저 미팅 제목과 데모 참석자를 입력합니다. 이벤트 설명 Copilot을 열고 Auto draft an agenda를 선택한 다음 `/`로 `/Meridian_PreClose_Executive_Briefing.docx`를 선택하고 다듬은 뒤 tone/length 조정을 시연합니다. 선택한 의제 버전을 이벤트 설명에 삽입하려면 **Keep it**을 선택하고, 폐기하려면 **Discard**를 선택합니다. 초안을 유지하려면 **Send 드롭다운 화살표 → Save as draft**를 사용하고 **Send**를 누르지 않습니다.
+- **3C — Copilot Chat in Calendar:** 발표자 본인의 주 캘린더에 0-attendee 개인 45-minute Focus Time을 차단하여 ER-01~06을 검토합니다. 이후 Lee Gu 및 Lidia Holloway와의 ER-01 충돌 조정용 30분 슬롯을 미리보기로 확인하고 절대 발송하지 않습니다.
+- **3D — Calendar Automation:** Automatically Reschedule Events를 사용하려면 3C를 먼저 완료하거나 발표자 본인의 주 캘린더에 미리 생성하고 확인된 0-attendee 개인 Focus Time 블록을 사용합니다. 해당 블록에서 Automatically Reschedule Events와 개인 또는 1:1 범위의 Busy/OOF 충돌 처리를 활성화하고 열린 fallback 슬롯이 있도록 허용 요일/시간을 설정한 뒤 먼저 저장하고 개인 Busy 충돌 이벤트에 대한 이동을 시연합니다. 이동과 로그를 **Outlook Notifications pane**에서 확인합니다. Calendar Instructions는 단독으로 실행할 수 있으며 confirmation card에서 멈추고 Approve를 클릭하지 않으며 Settings를 읽기 전용으로 확인합니다.
+- **질문:** “어떤 3A–3D 작업이 초안/미리보기 상태로 유지되었고 어떤 개인 캘린더 작업이 발표자 본인의 주 캘린더에만 남았습니까?”
+- **유의 사항:** 미팅 담당자를 확정하기 전에 ER-01의 충돌 마감 타임스탬프를 조정합니다. 공유 계정 초대를 발송하거나 3C/3D 개인 블록에 참석자를 추가하지 않습니다. 공식 Auto-Reschedule 범위에는 Tentative 충돌이 포함되지 않으며 개인/1:1에만 적용됩니다. Busy/OOF 충돌이 지원 사례입니다.
 
 ### Stage 4 — Teams 채널 Catch-Up 및 인용 감사
 
@@ -93,10 +101,18 @@ Optional A와 B는 남은 시간 또는 과제형 확장입니다. 핵심 60분 
 
 ### Optional A — Live Teams Meeting Copilot 및 Recap
 
-- **말하기:** Stage 3에서 만든 미팅 초안을 열고 Live Transcription을 시작합니다. 60초 2인 스크립트를 실행하고 Meeting Copilot과 Recap을 증빙 중심으로 유지합니다. 캘린더 또는 미팅 채팅 가져오기를 기다리지 않습니다.
-- **유의 사항:** 세션 전에 테넌트에서 Teams 미팅 전사와 Meeting Copilot을 사용할 수 있는지 확인합니다.
-- **질문:** “모델이 지금 무엇을 확인할 수 있고 무엇을 후속 조치로 넘겨야 합니까?”
-- **유의 사항:** Recap은 시설을 승인하거나 증빙을 검증하지 않습니다. 권고, 조건부 승인 및 보유된 SGD 7.0M 해제를 구분해야 합니다.
+- **말하기:** Live Transcription을 활성화한 별도의 비공개 예약 Teams 데모 미팅을 사용합니다. 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 미팅은 Teams AI 요약/Recap 임계값을 충족하도록 **최소 5분 이상** 진행합니다. 이 미팅은 미발송 Stage 3 초안, Teams 채널 미팅 또는 임시 통화가 아니어야 합니다. 라이브 Meeting Copilot으로 결정, 미해결 게이트, 담당자 및 다음 조치를 표시하는 60초 2인 스크립트를 실행하고 Recap 확인은 엄격히 미팅 종료 후로 제한합니다.
+- **유의 사항:** 세션 전에 테넌트에서 Teams 미팅 전사와 Meeting Copilot을 허용하는지 확인합니다. 라이브 미팅 작업으로 Recap 검증을 요청하지 않습니다.
+- **질문:** “라이브 증빙으로 Meeting Copilot이 어떤 담당자 또는 다음 조치 필드를 확인할 수 있으며 무엇이 미해결로 남습니까?”
+- **미팅 후:** 미팅이 종료되고 recap 아티팩트가 준비되면 Teams Intelligent Recap을 확인합니다. 녹화 또는 공유 파일 링크를 표시할 경우 수업 전에 **Recording(녹화)**이 활성화되어 있고 공유 파일을 Presenter가 액세스할 수 있는지 사전 점검합니다. 그런 다음 Outlook Calendar(New Outlook 또는 Outlook on the web)에서 같은 과거 이벤트를 열고 Meeting Recap의 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 확인합니다. 제외 대상은 Teams가 아닌 미팅, 임시 통화, Teams 채널 미팅 및 M365 그룹 캘린더입니다.
+- **유의 사항:** Recap은 시설을 승인하거나 증빙을 검증하지 않습니다. 권고, 조건부 승인 및 보유 SGD 7.0M 해제를 구분해야 합니다.
+
+### Optional C — Outlook Calendar Meeting Prep (`Prepare for your meeting with Copilot`)
+
+- **사전 요구 사항:** Presenter가 액세스할 수 있는 이미 예약되어 사전 점검된 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅을 사용합니다. 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 공유 데모 계정에는 초대를 보내지 않습니다. 미발송 초안은 Insights를 트리거하지 않습니다. 수업 전에 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings를 확인합니다.
+- **말하기:** New Outlook 또는 Outlook on the web에서 예약된 미팅 이벤트를 열고 상단의 **Prepare for this meeting** Insights 카드를 확인합니다.
+- **유의 사항:** Overview, Tasks, Actions, Recap, Topics 및 관련 이메일/문서를 확인합니다. 카드 나머지 내용을 펼치려면 **Show more**를 사용하고, Copilot과 채팅에서 계속 준비하려면 **suggested prompt(추천 프롬프트)**를 선택합니다.
+- **Fallback:** 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 Copilot Chat으로 준비하는 방법(Prompt #25)은 fallback입니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아니라고 명확히 설명합니다.
 
 ## 기존 테넌트 참고 사항
 

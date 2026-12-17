@@ -16,13 +16,19 @@
 
 ## Preparation
 
+**5 min · Workspace, Copilot access & 7-part prompt formula**
+
 1. Confirm the presenter and learners have M365 Copilot access in **New Outlook or Outlook on the web** and **Microsoft Teams**.
 2. Open the provided Meridian Credit & Audit Workspace. Verify the SharePoint files, `Evidence Request Tracker`, `Credit Committee Decision Log` and the three data workbooks are accessible.
 3. Keep the [Prompt pack](./prompt-pack.md) open alongside the lab. Use the 7-part Prompt Formula: `Act as [role]. [Task] using [source/thread/channel]. Focus on [what matters]. Give me [format]. Keep it [length/tone/audience]. Show citations.`
 4. Use three habits throughout: **inspect the exact source · retain the status label · verify before presenting**.
 
 > [!IMPORTANT]
-> This lab deliberately has unsent drafts and unposted summaries. **Do not press Send or Post; save email replies and meeting invitations only as drafts (Save draft).**
+> This lab deliberately has unsent drafts and unposted summaries.
+>
+> - Multi-attendee email replies and meeting invitations (Stages 2, 3A, 3B and 3C slot search) are **Save draft / preview only — never send** to shared demo accounts.
+> - Personal 0-attendee calendar blocks (3C Focus Time and 3D Auto-Reschedule test) are saved only on the Presenter's own primary calendar. Do not send invites; delete test blocks after class if desired.
+> - Calendar Instructions (3D) stop at the Copilot confirmation card — **never click Approve**. Inspect Settings read-only.
 
 ## Stage 1 — Outlook Thread Summary & Inbox Triage
 
@@ -76,7 +82,7 @@ Across all recent Meridian Retail Pre-Close Review emails covering revenue rever
 
 ## Stage 2 — Outlook Draft & Coaching by Copilot
 
-**10 min · 18 Dec Credit Committee Alignment email thread**
+**9 min · 18 Dec Credit Committee Alignment email thread**
 
 ### A. Draft with Copilot using the SharePoint briefing
 
@@ -127,15 +133,20 @@ Coach this draft for Tone, Reader Sentiment and Clarity. Identify accusatory wor
 
 </details>
 
-## Stage 3 — Schedule with Copilot
+## Stage 3 — Outlook Calendar & Schedule with Copilot
 
-**6 min · New Outlook or Outlook on the web → 18 Dec Credit Committee Alignment email thread**
+**10 min · 3A Email → 3B–3D calendar workflow highlights**
+
+Use the default 10-minute delivery for **3A plus 1–2 selected 3B–3D highlights**. Run the complete 3A–3D sequence once rehearsed.
+If selecting 3D, complete 3C first or pre-create and verify a 0-attendee personal Focus Time block on the Presenter's own primary calendar. Calendar Instructions can stand alone.
+
+### 3A. Email → Meeting Draft (`Schedule with Copilot`)
+
+3A starts from the **18 Dec Credit Committee Alignment** email thread to pull the subject, attendees and attachment context. 3B starts directly from Outlook Calendar.
 
 1. Open **New Outlook or Outlook on the web**.
-2. From the **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** email thread, use **Schedule with Copilot**. Do not start from an empty calendar item unless the meeting composer cannot read the thread.
-   Click **Schedule with Copilot** first to open the meeting window; then paste the agenda-optimization prompt into the Copilot agenda-assistance field in that meeting window.
-3. Let Copilot bring in the thread participants, subject and a proposed 30-minute pre-alignment agenda.
-4. Manually verify the subject, attendees, time, ER-01–06 evidence gates and the committee boundary.
+2. Open the **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** email thread.
+3. Use **Schedule with Copilot**. Click it first to open the meeting window; paste the agenda prompt into the Copilot agenda-assistance field in that window.
 
 **Main prompt**
 
@@ -149,26 +160,74 @@ From 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs S
 Use only the committee thread and the SharePoint Evidence Request Tracker for attendees, due dates and owners. Flag the ER-01 deadline conflict, ER-04 and ER-05 as Unassigned, and the ER-06 shared-profile control gate. Keep the committee record separate from facility approval.
 ```
 
-**Status / safety**
+Manually verify the subject, attendees, time, and ER-01–06 evidence gates:
 
-- **Save draft — do not send.**
-- Do not send a meeting invite to a shared demo account or reserve a false decision room.
-- Verify each due date against ER-01–06 manually:
-  - ER-01: 18 Dec 2026, 12:00 SGT in the tracker; email conflict at 17 Dec 2026, 17:00 SGT.
-  - ER-02: 17 Dec 2026, 15:00 SGT — Partial.
-  - ER-03: 17 Dec 2026, 17:00 SGT — Open.
-  - ER-04: 18 Dec 2026, 09:00 SGT — Blocked, Unassigned.
-  - ER-05: TBD — Open, Unassigned.
-  - ER-06: 17 Dec 2026, 12:00 SGT — Partial.
+- ER-01: 18 Dec 2026, 12:00 SGT in the tracker; email conflict at 17 Dec 2026, 17:00 SGT.
+- ER-02: 17 Dec 2026, 15:00 SGT — Partial.
+- ER-03: 17 Dec 2026, 17:00 SGT — Open.
+- ER-04: 18 Dec 2026, 09:00 SGT — Blocked, Unassigned.
+- ER-05: TBD — Open, Unassigned.
+- ER-06: 17 Dec 2026, 12:00 SGT — Partial.
+
+**Save draft — do not send.** Do not send a meeting invite to a shared demo account or reserve a false decision room.
+In 3A, use the **Send dropdown arrow → Save as draft**; never press **Send**.
+
+### 3B. Calendar Event Form (`Auto draft an agenda` + `/` Context IQ & Tone/Length)
+
+No seeded calendar events are required. Use the existing SharePoint asset `/Meridian_PreClose_Executive_Briefing.docx`.
+
+1. Open **Calendar → New event** in New Outlook or Outlook on the web.
+2. Enter a meeting title and demo attendees first; this is required for **Auto draft an agenda** to appear.
+3. In the event description, open Copilot with **Alt+I** or the Copilot icon.
+4. Select **Auto draft an agenda**, type `/`, and choose `/Meridian_PreClose_Executive_Briefing.docx`.
+5. Refine the agenda, then demonstrate **Adjust the tone or length**: **Make it shorter**, **Make it longer** or **Change Tone**.
+6. Review the result with `< Previous` and `Next >`, then select **Keep it** to insert the chosen agenda version into the event description, or **Discard**.
+7. To preserve the meeting draft, use the **Send dropdown arrow → Save as draft**. Do not press **Send**.
+
+Keep any multi-attendee invitation in preview/draft state; never send to shared demo accounts.
+
+### 3C. Copilot Chat in Calendar (`Chat-Assisted Scheduling` & Focus Time)
+
+Open **Copilot Chat** in Outlook Calendar.
+
+1. Block a **personal 45-minute Focus Time** event on the Presenter's own primary calendar to review Meridian ER-01–06. The block has **0 attendees**, and no invite is sent.
+2. Ask Copilot to check free/busy and recommend a 30-minute slot with **Lee Gu and Lidia Holloway** to reconcile the ER-01 deadline conflict. Preview suggested slots only—never send.
+
+Use the 0-attendee block only on the Presenter's own primary calendar; do not add shared-account attendees.
+
+### 3D. Calendar Automation (`Automatically Reschedule` & `Calendar Instructions`)
+
+**Automatically Reschedule Events**
+
+This highlight requires completing 3C first or pre-creating and verifying a 0-attendee personal Focus Time block on the Presenter's own primary calendar. Calendar Instructions can stand alone.
+
+1. Open either the personal 0-attendee Focus Time block saved in 3C or a verified pre-created 0-attendee personal Focus Time block on the Presenter's own primary calendar. Confirm the event duration is ≤ 5 hours.
+2. Turn on **If conflicts arise, let Copilot reschedule this event**.
+3. Set acceptable days/times, while leaving an open fallback slot, and **save first**.
+4. Place a conflicting **Busy** personal event, for example `Urgent 18 Dec Pre-Close Prep`, at the same time.
+5. Observe Copilot automatically shift the Focus Time block and log the move in the **Outlook Notifications pane**.
+
+Official scope is personal or 1:1 events only, with Busy/OOF conflicts only—not Tentative. Delete test personal blocks after class if desired.
+
+**Calendar Instructions**
+
+1. In Copilot Chat, enter one natural-language rule, such as auto-accepting Credit Committee invites from Patti Fernandez when free or following meetings with subject `Weekly Status`.
+2. Stop at the Copilot confirmation card — **never click Approve**.
+3. Inspect **Settings → Copilot → Calendar instructions** read-only.
+
+Deleting a rule later does not undo actions already triggered. Confirm tenant rollout availability before class.
 
 <details>
 <summary><strong>Check example — Stage 3 ground truth</strong></summary>
 
 - **Source thread:** subject `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`.
-- **Meeting length:** 30 minutes.
+- **3A meeting length:** 30 minutes.
 - **Main participants:** Patti Fernandez (Credit Chair), Lee Gu (Credit Lead), Lidia Holloway (Financial Controller), Pradeep Gupta (Credit Analyst) and Megan Bowen (Relationship Lead). The presenter remains the Engagement Coordinator.
 - **Agenda:** covenant recalculation; Top 5 exceptions; ER ownership and due-date reconciliation; ERP/shared-profile gate; collateral haircut and borrowing base; bridge condition and held tranche.
 - **No-send result:** a meeting draft with manually confirmed participants and evidence gates.
+- **3B result:** a saved-only or discarded calendar agenda based on `/Meridian_PreClose_Executive_Briefing.docx`; no meeting invite is sent.
+- **3C result:** a personal 45-minute 0-attendee Focus Time block and a preview-only slot recommendation for Lee Gu and Lidia Holloway.
+- **3D result:** an optional rescheduled personal block and a confirmation-card-only Calendar Instruction, with no approval click.
 - **No approval claim:** the committee is to consider a conditional 60-day SGD 18.0M bridge, not approve the SGD 25.0M renewal.
 
 </details>
@@ -248,7 +307,7 @@ Use Confirmed, Inferred, Assumed, Conflicting or Unresolved. Cite every row.
 
 ## Stage 5 — Teams Compose Rewrite & Escalation Post
 
-**8 min · `General` channel**
+**7 min · `General` channel**
 
 Paste this deliberately messy set of notes into the Teams compose box:
 
@@ -298,7 +357,7 @@ A concise professional rewrite should include:
 
 ## Stage 6 — Cross-App Synthesis & Final Review
 
-**12 min · Teams Copilot in M365 cross-app chat**
+**11 min · Teams Copilot in M365 cross-app chat**
 
 In Teams, open **Copilot** for M365 and ask one cross-app synthesis prompt. It must cover:
 
@@ -365,7 +424,9 @@ The page should include a recommendation, a conditional approval boundary and a 
 
 ## Optional extension A — 60-second Live Teams Meeting Copilot & Recap
 
-Open the meeting draft created in Stage 3 and start Live Transcription for this 60-second in-meeting rehearsal. Do not wait for calendar or meeting-chat import. Before the session, confirm that the tenant allows Teams transcription and Meeting Copilot.
+Use a **separate private, scheduled Teams demo meeting** with Live Transcription enabled. Preflight the organizer and all attendees as authorized, non-shared demo identities; never reuse a meeting that includes shared demo accounts. It is not the unsent Stage 3 draft, a Teams channel meeting or an ad-hoc call.
+
+The meeting must last **at least 5 minutes** for the Teams AI summary/Recap threshold. During the meeting, run the 60-second two-person script with live **Meeting Copilot** to surface decisions, open gates, owners and next actions. Keep Recap verification strictly post-meeting. Before the session, confirm that the tenant allows Teams transcription and Meeting Copilot.
 
 ### 60-second two-person script
 
@@ -374,7 +435,7 @@ Open the meeting draft created in Stage 3 and start Live Transcription for this 
 | 0–15 | “Ask Meeting Copilot to show decisions and open evidence gates from this meeting.” | “Do not accept its output; verify each item against the ER tracker.” |
 | 15–30 | “Prompt for the ER-01 deadline conflict and the owners of ER-04 and ER-05.” | “Call out that Unassigned/TBD is unresolved, not controlled.” |
 | 30–45 | “Ask for the collateral result and the bridge/held-tranche distinction.” | “Repeat the exact boundary: SGD 18.0M conditional, SGD 7.0M held.” |
-| 45–60 | “Ask Recap for owner and next-action fields only.” | “Close with no approval claim and no promise of full renewal.” |
+| 45–60 | “Ask live Meeting Copilot for owner and next-action fields only.” | “Do not verify Recap live; close with no approval claim and no promise of full renewal.” |
 
 ### Meeting Copilot / Recap prompts
 
@@ -390,8 +451,35 @@ List the decisions, open evidence gates, owners and due dates discussed so far. 
 Summarise the committee boundary: SGD 25.0M is not cleared, the conditional bridge is SGD 18.0M for 60 days, and SGD 7.0M remains held. Confirm the SGD 0.2M gap to the SGD 17.8M adjusted borrowing base and list next actions.
 ```
 
-**3. Intelligent Recap**
+**3. Post-meeting — Intelligent Recap / Outlook Calendar Recap**
 
 ```text
 Create an evidence-led recap with: decision, owner, due date, status, source citation and committee impact. Do not convert a conditional bridge or unresolved ER gate into an approval. Preserve the full renewal versus bridge distinction.
 ```
+
+After the meeting ends and recap artifacts are ready:
+
+1. Verify **Teams Intelligent Recap**.
+2. Open the same **past event in Outlook Calendar** in New Outlook or Outlook on the web.
+3. View **Meeting Recap in Outlook Calendar** for the meeting summary, transcript, recording and shared file links directly from Calendar.
+4. If showing a recording, start recording or enable automatic recording for that meeting and verify the resulting recording opens and plays as the Presenter; otherwise omit the recording from the demo. Verify shared files are accessible to the Presenter. Use the verification only for this Teams meeting. Official exclusions are non-Teams meetings, ad-hoc calls, Teams channel meetings and M365 Group calendars.
+
+## Optional extension C — Outlook Calendar Meeting Prep (`Prepare for your meeting with Copilot`)
+
+**Prerequisites**
+
+- Use an **already scheduled, preflighted upcoming 1:1 or content-rich demo meeting** that the Presenter can access.
+- Preflight the organizer and attendees as authorized, non-shared demo identities only; never reuse a meeting that includes shared demo accounts.
+- Never send invitations to shared demo accounts. Unsent drafts do not trigger Insights.
+- Before class, verify **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**.
+
+**Walkthrough**
+
+1. Open the scheduled meeting event in New Outlook or Outlook on the web.
+2. Inspect the **Prepare for this meeting** Insights card at the top.
+3. Review Overview, Tasks, Actions, Recap, Topics and related emails/docs.
+4. Click **Show more** to expand the rest of the Insights card, or select a **suggested prompt** to continue preparing with Copilot in chat.
+
+**Fallback**
+
+Direct **Copilot Chat prep** on the event is a **fallback** when proactive Insights are unavailable or unindexed. Use Prompt #25 only for this fallback. The Chat fallback is not evidence that the proactive Calendar Insights card works.

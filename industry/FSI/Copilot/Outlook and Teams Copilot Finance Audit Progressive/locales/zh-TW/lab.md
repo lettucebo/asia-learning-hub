@@ -16,13 +16,19 @@
 
 ## 準備
 
+**5 分鐘 · 工作區、Copilot 存取權與 7-part prompt formula**
+
 1. 確認簡報者與學員在 **New Outlook 或 Outlook on the web** 和 **Microsoft Teams** 中都能使用 M365 Copilot。
 2. 開啟提供的 Meridian Credit & Audit Workspace。確認可存取 SharePoint 檔案、`Evidence Request Tracker`、`Credit Committee Decision Log` 及三份資料工作簿。
 3. 在實驗旁邊開啟[提示語包](./prompt-pack.md)。使用 7-part Prompt Formula：`扮演 [角色]。使用 [來源／討論串／頻道] 執行 [任務]。聚焦於 [重要事項]。提供 [格式]。保持 [長度／語氣／對象]。顯示引用。`
 4. 全程持續套用三項習慣：**檢查精確來源 · 保留狀態標籤 · 呈現前先驗證**。
 
 > [!IMPORTANT]
-> 本實驗刻意採用未寄出的草稿及未發佈的摘要。**不要按 Send 或 Post；電子郵件回覆與會議邀請僅儲存為草稿（Save draft）。**
+> 本實驗刻意採用未寄出的草稿及未發佈的摘要。
+>
+> - 多位參與者的郵件回覆及會議邀請（階段 2、3A、3B 及 3C 時段搜尋）僅 **Save draft / preview only — 絕不寄送**給共用示範帳戶。
+> - 個人 0-attendee 行事曆區塊（3C Focus Time 與 3D Auto-Reschedule 測試）僅儲存於簡報者自己的主要行事曆，不寄送邀請；課後可視情況刪除測試區塊。
+> - Calendar Instructions（3D）停在 Copilot confirmation card — **絕不按 Approve**。檢視 Settings 時僅可讀取。
 
 ## 階段 1 — Outlook 討論串摘要與收件匣分流
 
@@ -76,7 +82,7 @@
 
 ## 階段 2 — Outlook 草稿與 Copilot 教練
 
-**10 分鐘 · 18 Dec Credit Committee Alignment 郵件討論串**
+**9 分鐘 · 18 Dec Credit Committee Alignment 郵件討論串**
 
 ### A. 使用 SharePoint 簡報搭配 Copilot 草稿
 
@@ -127,20 +133,25 @@
 
 </details>
 
-## 階段 3 — 使用 Copilot 安排會議
+## 階段 3 — Outlook 行事曆與 Schedule with Copilot
 
-**6 分鐘 · New Outlook 或 Outlook on the web → 18 Dec Credit Committee Alignment 郵件討論串**
+**10 分鐘 · 3A 及選定的 3B–3D 行事曆工作流程重點**
+
+預設 10 分鐘交付方式為 **3A 加 1–2 個選定的 3B–3D 重點**。僅在完整序列已演練且穩定時，才執行完整的 3A–3D。
+若選擇 3D，請先完成 3C，或預先建立並驗證簡報者自己主要行事曆上的 0-attendee 個人 Focus Time 區塊。Calendar Instructions 可以獨立執行。
+
+### 3A。Email → Meeting Draft（`Schedule with Copilot`）
+
+3A 從 **18 Dec Credit Committee Alignment** 郵件討論串啟動，以帶入主旨、參與者及附件脈絡。3B 直接從 Outlook Calendar 啟動。
 
 1. 開啟 **New Outlook 或 Outlook on the web**。
-2. 從 **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** 郵件討論串使用 **Schedule with Copilot**。除非會議撰寫器無法讀取討論串，否則不要從空白行事曆項目開始。
-   先點按鈕開啟會議視窗，再將議程優化提示語貼到該會議視窗內的 Copilot 議程輔助欄位。
-3. 讓 Copilot 帶入討論串參與者、主旨及建議的 30 分鐘會前對齊議程。
-4. 人工手動驗證主旨、參與者、時間、ER-01–06 佐證閘門及委員會邊界。
+2. 開啟 **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** 郵件討論串。
+3. 使用 **Schedule with Copilot**。先點擊開啟會議視窗，再將議程提示語貼到該視窗內的 Copilot 議程輔助欄位。
 
 **主要提示語**
 
 ```text
-從 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge 草擬一場 30-minute pre-close alignment meeting，參與者為 credit chair、credit lead、financial controller、credit analyst 與 relationship lead。建立涵蓋 covenant reconciliation、five exception groups、ER-01 through ER-06、ERP and collateral gates，以及 conditional SGD 18.0M bridge versus held SGD 7.0M 的議程。不要核准會議，也不要承諾委員會放行。
+從此授信委員會討論串草擬一場 30-minute pre-close alignment meeting，參與者為 credit chair、credit lead、financial controller、credit analyst 與 relationship lead。建立涵蓋 covenant reconciliation、five exception groups、ER-01 through ER-06、ERP and collateral gates，以及 conditional SGD 18.0M bridge versus held SGD 7.0M 的議程。不要核准會議，也不要承諾委員會已放行。
 ```
 
 **追問**
@@ -149,30 +160,77 @@
 僅使用委員會討論串與 SharePoint Evidence Request Tracker 決定參與者、期限及負責人。標示 ER-01 期限衝突，將 ER-04 與 ER-05 註記為 Unassigned，並納入 ER-06 shared-profile control gate。將委員會紀錄與授信額度核准分開處理。
 ```
 
-**狀態／安全性**
+人工驗證主旨、參與者、時間及 ER-01–06 佐證閘門：
 
-- **儲存草稿 — 不要寄送。**
-- 不要將會議邀請寄給共用示範帳戶，也不要預留不存在的決策會議室。
-- 人工逐一比對 ER-01–06 的期限：
-  - ER-01：追蹤清單記錄為 18 Dec 2026, 12:00 SGT；郵件衝突時間為 17 Dec 2026, 17:00 SGT。
-  - ER-02：17 Dec 2026, 15:00 SGT — Partial。
-  - ER-03：17 Dec 2026, 17:00 SGT — Open。
-  - ER-04：18 Dec 2026, 09:00 SGT — Blocked，Unassigned。
-  - ER-05：TBD — Open，Unassigned。
-  - ER-06：17 Dec 2026, 12:00 SGT — Partial。
+- ER-01：追蹤清單為 18 Dec 2026, 12:00 SGT；郵件衝突時間為 17 Dec 2026, 17:00 SGT。
+- ER-02：17 Dec 2026, 15:00 SGT — Partial。
+- ER-03：17 Dec 2026, 17:00 SGT — Open。
+- ER-04：18 Dec 2026, 09:00 SGT — Blocked，Unassigned。
+- ER-05：TBD — Open，Unassigned。
+- ER-06：17 Dec 2026, 12:00 SGT — Partial。
+
+**儲存草稿 — 不要寄送。** 不要將會議邀請寄給共用示範帳戶，也不要預留不存在的決策會議室。
+在 3A 中使用 **Send 下拉箭頭 → Save as draft**；絕不按 **Send**。
+
+### 3B。Calendar Event Form（`Auto draft an agenda` + `/` Context IQ 與 Tone/Length）
+
+不需要建立種子行事曆事件。使用既有的 SharePoint 資產 `/Meridian_PreClose_Executive_Briefing.docx`。
+
+1. 在 New Outlook 或 Outlook on the web 中開啟 **Calendar → New event**。
+2. 先輸入會議標題及示範參與者；這是讓 **Auto draft an agenda** 顯示的必要步驟。
+3. 在事件描述中使用 **Alt+I** 或 Copilot 圖示開啟 Copilot。
+4. 選取 **Auto draft an agenda**、輸入 `/`，並選擇 `/Meridian_PreClose_Executive_Briefing.docx`。
+5. 調整議程，示範 **Adjust the tone or length**：**Make it shorter**、**Make it longer** 或 **Change Tone**。
+6. 使用 `< Previous` 與 `Next >` 檢視結果，然後選取 **Keep it**，將選定的議程版本插入事件描述；若不需要則選取 **Discard**。
+7. 要保留會議草稿，使用 **Send 下拉箭頭 → Save as draft**；絕不按 **Send**。
+
+任何多位參與者的邀請都保持 preview/draft 狀態；絕不寄送給共用示範帳戶。
+
+### 3C。Copilot Chat in Calendar（`Chat-Assisted Scheduling` 與 Focus Time）
+
+在 Outlook 行事曆中開啟 **Copilot Chat**。
+
+1. 在簡報者自己的主要行事曆上封鎖個人 **45 分鐘 Focus Time** 事件，以複核 Meridian ER-01–06。此區塊有 **0 attendees**，且不寄送邀請。
+2. 請 Copilot 檢查 free/busy，並建議 Lee Gu 與 Lidia Holloway 的 30 分鐘時段，以調和 ER-01 期限衝突。只預覽建議時段；絕不寄送。
+
+只在簡報者自己的主要行事曆使用 0-attendee 區塊；不要加入共用帳戶參與者。
+
+### 3D。Calendar Automation（`Automatically Reschedule` 與 `Calendar Instructions`）
+
+**Automatically Reschedule Events**
+
+此重點需先完成 3C，或預先建立並驗證簡報者自己主要行事曆上的 0-attendee 個人 Focus Time 區塊。Calendar Instructions 可以獨立執行。
+
+1. 在主要行事曆中開啟 3C 儲存的個人 0-attendee Focus Time 區塊，或開啟一個已預先建立並驗證、位於簡報者自己主要行事曆上的 0-attendee 個人 Focus Time 區塊。確認事件時長 ≤ 5 小時。
+2. 開啟 **If conflicts arise, let Copilot reschedule this event**。
+3. 設定可接受的日期／時間，同時保留一個開放的 fallback slot，並先完成儲存。
+4. 建立一個衝突的 **Busy** 個人事件，例如 `Urgent 18 Dec Pre-Close Prep`，安排在相同時間。
+5. 觀察 Copilot 自動移動 Focus Time 區塊，並在 **Outlook Notifications pane** 查看移動紀錄。
+
+官方範圍僅限個人或 1:1 事件，僅處理 Busy/OOF 衝突，而非 Tentative。課後可視情況刪除個人測試區塊。
+
+**Calendar Instructions**
+
+1. 在 Copilot Chat 中輸入一個自然語言規則，例如「free 時自動接受 Patti Fernandez 的 Credit Committee 邀請」，或「處理主旨為 `Weekly Status` 的後續會議」。
+2. 停在 Copilot confirmation card — **絕不按 Approve**。
+3. 在 **Settings → Copilot → Calendar instructions** 中唯讀檢視。
+
+日後刪除規則不會撤銷已觸發的動作。授課前確認租用戶已推出此功能。
 
 <details>
 <summary><strong>檢查範例 — 階段 3 Ground Truth</strong></summary>
 
 - **來源討論串：**主旨為 `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`。
-- **會議長度：**30 分鐘。
+- **3A 會議長度：**30 分鐘。
 - **主要參與者：**Patti Fernandez（Credit Chair）、Lee Gu（Credit Lead）、Lidia Holloway（Financial Controller）、Pradeep Gupta（Credit Analyst）及 Megan Bowen（Relationship Lead）。簡報者仍為 Engagement Coordinator。
 - **議程：**債務保障比率重新計算；前 5 大例外；ER 負責人與期限調和；ERP／共用設定檔閘門；抵押品折讓與借款基礎；過橋融資條件及保留分額。
 - **無寄送結果：**一份參與者與佐證閘門均已人工確認的會議草稿。
+- **3B 結果：**僅儲存或捨棄的行事曆議程，來源為 `/Meridian_PreClose_Executive_Briefing.docx`；不寄送會議邀請。
+- **3C 結果：**個人 45 分鐘 0-attendee Focus Time 區塊，以及 Lee Gu 與 Lidia Holloway 的僅預覽時段建議。
+- **3D 結果：**選用的個人區塊重新排程及僅到 confirmation card 的 Calendar Instruction，未按核准。
 - **不核准主張：**委員會只考慮有條件的 60-day SGD 18.0M bridge，不核准 SGD 25.0M 續約。
 
 </details>
-
 ## 階段 4 — Teams 頻道 Catch-Up 與引用稽核
 
 **10 分鐘 · 僅選定的 Teams 討論**
@@ -248,7 +306,7 @@
 
 ## 階段 5 — Teams Compose 重寫與升級貼文
 
-**8 分鐘 · `General` 頻道**
+**7 分鐘 · `General` 頻道**
 
 將這組刻意零散的備註貼入 Teams Compose 框：
 
@@ -298,7 +356,7 @@ ER-01 deadline 衝突：email 17 Dec 17:00 vs list 18 Dec noon。ER-02 Partial�
 
 ## 階段 6 — 跨應用程式統整與最終複核
 
-**12 分鐘 · Teams Copilot M365 跨應用程式聊天**
+**11 分鐘 · Teams Copilot M365 跨應用程式聊天**
 
 在 Teams 中開啟 **Copilot for M365**，並詢問一個跨應用程式統整提示語。提示語必須涵蓋：
 
@@ -363,9 +421,11 @@ ER-01 deadline 衝突：email 17 Dec 17:00 vs list 18 Dec noon。ER-02 Partial�
 
 </details>
 
-## 選修延伸 A — 60 秒 Live Teams Meeting Copilot 與 Recap
+## 選修延伸 A — 即時 Teams Meeting Copilot 與 Intelligent Recap
 
-開啟階段 3 建立的會議草稿並啟用 Live Transcription，進行 60 秒現場演練。不須等待行事曆或會議聊天匯入；僅需事先確認租用戶允許 Teams 轉錄與 Meeting Copilot。
+使用一場**獨立的私人、已排程 Teams 示範會議**，並啟用 Live Transcription。課前預檢 organizer 與所有 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。不得使用階段 3 的未寄會議草稿、Teams 頻道會議或 ad-hoc call。
+
+會議必須持續**至少 5 分鐘**，才符合 Teams AI summary/Recap 門檻。會議期間，執行 60 秒雙人腳本，使用即時 **Meeting Copilot** 找出決策、未完成閘門、負責人及下一步行動；不得在即時會議中驗證 Recap。只在會議結束後驗證 Recap。授課前確認租用戶允許 Teams meeting transcription 與 Meeting Copilot。
 
 ### 60 秒雙人腳本
 
@@ -373,25 +433,52 @@ ER-01 deadline 衝突：email 17 Dec 17:00 vs list 18 Dec noon。ER-02 Partial�
 | --- | --- | --- |
 | 0–15 | 「請 Meeting Copilot 顯示本次會議中的決策及未完成佐證閘門。」 | 「不要接受其輸出；逐項與 ER 追蹤清單核對。」 |
 | 15–30 | 「提示 ER-01 期限衝突及 ER-04 與 ER-05 的負責人。」 | 「指出 Unassigned／TBD 代表未解決，不代表已受控。」 |
-| 30–45 | 「詢問抵押品結果及過橋融資／保留 tranche 的區別。」 | 「重申精確邊界：SGD 18.0M 有條件、SGD 7.0M 保留。」 |
-| 45–60 | 「要求 Recap 僅包含負責人與下一步行動欄位。」 | 「收尾時不提出核准主張，也不承諾完整續約。」 |
+| 30–45 | 「詢問抵押品結果及過橋融資／保留分額的區別。」 | 「重申精確邊界：SGD 18.0M 有條件，SGD 7.0M 保留。」 |
+| 45–60 | 「請即時 Meeting Copilot 僅提供負責人及下一步行動欄位。」 | 「不要即時驗證 Recap；收尾時不提出核准主張，也不承諾完整續約。」 |
 
 ### Meeting Copilot／Recap 提示語
 
 **1. 會議期間**
 
 ```text
-列出目前討論過的決策、未完成佐證閘門、負責人及期限。區分已確認事實與未驗證口頭內容，並將 ER-04 與 ER-05 註記為 Unassigned。引用會議佐證及 SharePoint ER tracker。
+List the decisions, open evidence gates, owners and due dates discussed so far. Separate confirmed facts from unverified speech and mark ER-04 and ER-05 as Unassigned. Cite meeting evidence and the SharePoint ER tracker.
 ```
 
 **2. 會議期間追問**
 
 ```text
-摘要委員會邊界：SGD 25.0M 尚未放行，有條件過橋融資為 60 天的 SGD 18.0M，且 SGD 7.0M 保持保留。確認 SGD 0.2M 與 SGD 17.8M 調整後借款基礎之間的差距，並列出下一步行動。
+Summarise the committee boundary: SGD 25.0M is not cleared, the conditional bridge is SGD 18.0M for 60 days, and SGD 7.0M remains held. Confirm the SGD 0.2M gap to the SGD 17.8M adjusted borrowing base and list next actions.
 ```
 
-**3. Intelligent Recap**
+**3. 會議後 — Intelligent Recap / Outlook 行事曆 Meeting Recap**
 
 ```text
-建立以佐證為核心的 recap：decision、owner、due date、status、source citation 與 committee impact。不要將 conditional bridge 或 unresolved ER gate 換成核准。保留 full renewal 與 bridge 的區別。
+Create an evidence-led recap with: decision, owner, due date, status, source citation and committee impact. Do not convert a conditional bridge or unresolved ER gate into an approval. Preserve the full renewal versus bridge distinction.
 ```
+
+會議結束且 recap 產物準備就緒後：
+
+1. 驗證 **Teams Intelligent Recap**。
+2. 在 New Outlook 或 Outlook on the web 中，於 Outlook 行事曆開啟同一場過去會議。
+3. 在 **Meeting Recap in Outlook Calendar** 查看會議摘要、逐字稿、錄影及共用檔案連結。
+4. 若要示範錄影，請開始錄製（或啟用 automatic recording），並以簡報者身分驗證產生的錄影可開啟且可播放；否則不在示範中包含錄影。無論如何，都要確認共用檔案簡報者可存取。只針對這場 Teams 會議使用此驗證。正式排除範圍包括非 Teams 會議、ad-hoc call、Teams 頻道會議及 M365 Group 行事曆。
+
+## 選修延伸 C — Outlook 行事曆會議準備（`Prepare for your meeting with Copilot`）
+
+**前置條件**
+
+- 使用一場**已排程、已完成前置檢查、簡報者可存取的即將到來 1:1 或內容豐富的示範會議**。
+- 課前預檢 organizer 與 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。
+- 絕對不要寄送邀請給共用示範帳戶。未寄出的草稿不會觸發 Insights。
+- 課前驗證 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**。
+
+**操作流程**
+
+1. 在 New Outlook 或 Outlook on the web 中開啟已排程的會議事件。
+2. 檢視頂端的 **Prepare for this meeting** Insights 卡片。
+3. 檢閱 Overview、Tasks、Actions、Recap、Topics 及相關郵件／文件。
+4. 點擊 **Show more** 展開卡片其餘內容，或選取 **suggested prompt（建議提示語）**，在聊天中繼續準備。
+
+**Fallback**
+
+當主動式 Insights 無法使用或未建立索引時，可直接在會議事件開啟 **Copilot Chat prep** 作為 **fallback**。只在此備援情境使用 Prompt #25。Chat fallback 不代表主動式 Calendar Insights 卡片可正常運作。

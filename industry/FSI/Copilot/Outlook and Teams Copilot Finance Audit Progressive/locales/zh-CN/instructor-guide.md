@@ -12,21 +12,25 @@
 - 确信四条 Outlook 邮件串包含 18 封邮件，并确认收入冲回邮件串显示预期的 `Summary by Copilot` 引用。
 - 课程前运行[提示词包](./prompt-pack.md)中的一条提示词，并保留成功的 Copilot 结果作为备用。
 - 排练 ER-01 截止时间冲突、五个异常组及全额续贷与过渡桥的措辞。
-- 在主 60 分钟流程中保持所有发送、发布及会议邀请操作禁用。
+- 在主 60 分钟流程中保持所有发送、发布及会议邀请操作禁用。多位参与者的邮件回复及会议邀请（阶段 2、3A、3B 和 3C 时间槽搜索）仅限 Save draft / preview；切勿发送给共享演示账号。
+- 个人 0-attendee 日历区块（3C Focus Time 和 3D Auto-Reschedule 测试）仅保存到 Presenter 自己的主要日历，不发送邀请；课程后可删除测试区块。
+- Calendar Instructions（3D）停在 Copilot 确认卡；切勿点击 Approve；Settings 仅读。授课前请确认租户已开放该功能。
+- 对于可选 A 和可选 C，请预检私人、已安排的 Teams 演示会议及即将举行的会议，仅使用经授权的 non-shared demo identities（Organizer 和 Attendees）；切勿重新使用包含共享演示账号的会议。
+- 对于可选 C，请核实 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings，并准备一场已安排且已预检的即将举行的 1:1 或内容丰富的演示会议。
 
 ## 建议的 60 分钟演示流程
 
 | 时间 | 时长 | 阶段 | 重点 |
 | --- | --- | --- | --- |
-| 0–6 分钟 | 6 分钟 | 准备 | 欢迎、Meridian 收盘前故事、Outlook/Teams/SharePoint 访问检查及 7 部分提示公式。 |
-| 6–14 分钟 | 8 分钟 | 阶段 1 | 收入冲回的 Summary by Copilot、18 封邮件分流及前五大/ER-01 Ground Truth。 |
-| 14–24 分钟 | 10 分钟 | 阶段 2 | 使用 `/` 引用执行简报草拟回复，并使用 Coaching by Copilot 教练刻意生硬的草稿。 |
-| 24–30 分钟 | 6 分钟 | 阶段 3 | 使用 Schedule with Copilot；保存 30 分钟草稿并人工核实 ER-01–06。 |
-| 30–40 分钟 | 10 分钟 | 阶段 4 | 在 `Audit-and-Exceptions` 和 `Collateral-and-IT-Controls` 中选择 Catch-Up讨论；引用审计。 |
-| 40–48 分钟 | 8 分钟 | 阶段 5 | 在 `General` 中重写并调整杂乱说明；保留未发送基线。 |
-| 48–60 分钟 | 12 分钟 | 阶段 6 | Teams M365 跨应用综合、12 月 18 日预读与行动矩阵及最终复核。 |
+| 0–5 分钟 | 5 分钟 | 准备 | 欢迎、Meridian 收盘前故事、Outlook/Teams/SharePoint 访问检查及 7 部分提示公式。 |
+| 5–13 分钟 | 8 分钟 | 阶段 1 | 收入冲回的 Summary by Copilot、18 封邮件分流及前五大/ER-01 Ground Truth。 |
+| 13–22 分钟 | 9 分钟 | 阶段 2 | 使用 `/` 引用执行简报草拟回复，并使用 Coaching by Copilot 教练刻意生硬的草稿。 |
+| 22–32 分钟 | 10 分钟 | 阶段 3 | 3A meeting draft 加所选的 3B–3D 日历议程、Focus Time、时间槽及自动化亮点。 |
+| 32–42 分钟 | 10 分钟 | 阶段 4 | 在 `Audit-and-Exceptions` 和 `Collateral-and-IT-Controls` 中选择 Catch-Up 讨论；引用审计。 |
+| 42–49 分钟 | 7 分钟 | 阶段 5 | 在 `General` 中重写并调整杂乱说明；保留未发送基线。 |
+| 49–60 分钟 | 11 分钟 | 阶段 6 | Teams M365 跨应用综合、12 月 18 日预读与行动矩阵及最终复核。 |
 
-可选 A 和 B 适合作为备余时间或课后扩展。不要让它们超出 60 分钟核心流程。
+可选 A、B 和 C 适合作为备余时间或课后扩展。不要让它们超出 60 分钟核心流程。
 
 ## Meridian 收盘前故事 — 1 分钟脚本
 
@@ -67,11 +71,15 @@
 - **问：**“你要如何重写指责性说明，使它提出证据请求并保留决策边界？”
 - **留意：**刻意生硬的草稿只用于演示 Tone、Reader Sentiment 和 Clarity。保留 Save-draft 状态，并核实教练后的重写包含 SGD 0.2M 借款基数差额。
 
-### 阶段 3 — 使用 Copilot 安排会议
+### 阶段 3 — Outlook 日历与使用 Copilot 安排会议
 
-- **说：**使用 New Outlook 或 Outlook 网页版。从 18 Dec Credit Committee Alignment 邮件串发起，并让 Schedule with Copilot 根据现有主题及参与者创建 30 分钟草稿。
-- **问：**“确切议程是什么，ER-01–06 中哪些项目是 Open、Partial、Blocked 或 Unassigned？”
-- **留意：**仅另存为草稿。在声明会议责任人之前，先核对 ER-01 冲突的截止时间戳。不要从共享演示账号发送邀请。
+- **说：**默认在 10 分钟内交付 3A 加 1–2 项所选的 3B–3D 亮点；只有流程已排练且稳定时，才运行完整的 3A–3D。如果选择 3D，先完成 3C，或预先创建并核实一个位于 Presenter 自己主要日历上的 0-attendee 个人 Focus Time 区块；Calendar Instructions 可以独立演示。
+- **3A — Email → Meeting Draft：**从 18 Dec Credit Committee Alignment 邮件串发起。Schedule with Copilot 根据主题、参会者及邮件串内容创建 30 分钟草稿。人工核对 ER-01–06。使用 **Send 下拉箭头 → Save as draft**；切勿按 **Send**。
+- **3B — Calendar Event Form：**直接在 Calendar → New event 中开始。先输入会议标题和演示参会者，因为这项信息是 Auto draft an agenda 出现的前提。打开描述中的 Copilot，选择 Auto draft an agenda，输入 `/` 选择 `/Meridian_PreClose_Executive_Briefing.docx`，细化议程并展示 tone/length 控件。选择 **Keep it** 将所选议程版本插入事件描述，或选择 **Discard**。要保留草稿，请使用 **Send 下拉箭头 → Save as draft**；切勿按 **Send**。
+- **3C — Calendar 中的 Copilot Chat：**在 Presenter 自己的主要日历上预留个人 45 分钟、0-attendee 的 Focus Time，用于复核 ER-01–06。再预览 Lee Gu 与 Lidia Holloway 的 30 分钟时间槽，用于协调 ER-01 冲突；切勿发送。
+- **3D — Calendar Automation：**Automatically Reschedule Events 要求先完成 3C，或预先创建并核实一个位于 Presenter 自己主要日历上的 0-attendee 个人 Focus Time 区块。在该区块上启用 Automatically Reschedule Events，并对 personal 或 1:1 范围使用 Busy/OOF 冲突处理；设置可接受日期/时间并保留 open fallback slot，先 Save，再与冲突的个人 Busy 事件对照演示移动。核实移动及 **Outlook Notifications pane** 中的记录。Calendar Instructions 可以独立演示；停在确认卡且绝不 Approve；只读检查 Settings。
+- **问：**“哪些 3A–3D 操作保持在 draft/preview 状态，哪些个人日历操作仍位于 Presenter 自己的主要日历上？”
+- **留意：**在声明会议责任人之前先核对 ER-01 冲突的截止时间戳。不要发送共享账号邀请，也不要为 3C/3D 个人区块添加参会者。官方 Auto-Reschedule 范围不包括 Tentative，且仅限 personal/1:1；Busy/OOF 是支持的冲突类型。
 
 ### 阶段 4 — Teams 频道 Catch-Up 与引用审计
 
@@ -93,10 +101,18 @@
 
 ### 可选 A — 实时 Teams Meeting Copilot 与 Recap
 
-- **说：**打开阶段 3 创建的会议草稿并启动 Live Transcription。进行 60 秒双人脚本，保持 Meeting Copilot 和 Recap 以证据为依据。本流程不会等待日历或会议聊天记录导入。
-- **留意：**课程前确认租户允许 Teams 会议转录及 Meeting Copilot。
-- **问：**“模型现在能确认什么，以及哪些事项应保留给后续处理？”
-- **留意：**Recap 不批准贷款，也不核实证据。它必须区分建议、附条件批准及释放保留的 SGD 7.0M。
+- **说：**使用启用了 Live Transcription 的另一场私人、已安排的 Teams 演示会议，会议时长至少 5 分钟，满足 Teams AI summary/Recap 阈值。预检 Organizer 和所有 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。不得使用阶段 3 未发送的草稿、Teams 频道会议或临时通话。运行 60 秒双人脚本，使用 live Meeting Copilot 展示决策、未关闭闸门、责任人及下一步行动，并严格在会议结束后核实 Recap。
+- **留意：**授课前确认租户允许 Teams meeting transcription 和 Meeting Copilot，并核实 Recording 已启用、共享文件可供 Presenter 访问（仅在展示 Recording 或共享文件链接时）。不要在实时会议中请求核实 Recap。
+- **问：**“Meeting Copilot 可从实时证据确认哪些 owner 或 next-action 字段，哪些事项仍未解决？”
+- **会议后：**会议结束且 recap artifacts 已就绪后，核实 Teams Intelligent Recap。授课前预检 Recording 已启用且共享文件可供 Presenter 访问（仅在展示 Recording 或共享文件链接时）。随后在 New Outlook 或 Outlook 网页版中打开 Outlook Calendar 中的同一场过去事件，查看 Meeting Recap in Outlook Calendar 的会议摘要、转录、录制及共享文件链接。排除范围包括 non-Teams meetings、ad-hoc calls、Teams channel meetings 和 M365 Group calendars。
+- **留意：**Recap 不批准贷款或核实证据。它必须区分建议、附条件批准及释放保留的 SGD 7.0M。
+
+### 可选 C — Outlook Calendar Meeting Prep（`Prepare for your meeting with Copilot`）
+
+- **前置条件：**使用 Presenter 可访问的已安排且已预检的即将举行的 1:1 或内容丰富的演示会议。预检 Organizer 和 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。切勿向共享演示账号发送邀请；未发送的草稿不会触发 Insights。授课前，请核实 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings。
+- **说：**在 New Outlook 或 Outlook 网页版中打开已安排的会议事件，并检查顶部的 **Prepare for this meeting** Insights 卡片。
+- **留意：**覆盖 Overview、Tasks、Actions、Recap、Topics 及相关邮件/文档。**Show more** 可展开卡片其余内容；**suggested prompt（建议提示）** 可继续在聊天中通过 Copilot 准备会议。
+- **回退方案：**如果主动 Insights 不可用或未建立索引，活动事件中的直接 Copilot Chat prep（提示词 #25）是回退方案。明确说明 Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
 
 ## Existing Tenant Note
 
