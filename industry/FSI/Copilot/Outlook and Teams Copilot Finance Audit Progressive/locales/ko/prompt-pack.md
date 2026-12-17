@@ -68,6 +68,7 @@
 - **위치:** Outlook
 - **출처 / 스레드:** `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **상태:** **코칭만 수행 — 원본 이메일을 발송하거나 변경하지 않습니다.**
+- **UI 작업:** To/Cc를 비우고 거친 문장을 새 이메일 회신 초안에 붙여 넣어 선택한 뒤 인라인 Copilot 메뉴에서 **Get coaching**(또는 도구 모음 Copilot 아이콘 → **Coaching by Copilot**)을 클릭해 Tone, Reader Sentiment 및 Clarity를 확인하고 아래 프롬프트를 실행합니다.
 
 먼저 다음 거친 문장을 붙여 넣습니다.
 

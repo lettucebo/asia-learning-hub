@@ -96,13 +96,13 @@
 
 ### B. Copilot 教練
 
-刻意將以下粗略草稿貼入 **Coaching by Copilot**：
+先清空 **To/Cc**，刻意將以下粗略草稿貼到乾淨的 **Outlook 郵件回覆草稿**並反白選取文字：
 
 ```text
 財務團隊至今沒有證明任何事情，也一直浪費時間。Meridian 的藉口無法接受。我們現在需要推動完整的 25.0M，不要躲在未完成的佐證後面。若委員會不通過，就是在阻礙這段客戶關係。
 ```
 
-詢問 Copilot：
+從浮動 Copilot 選單點 **Get coaching**（或工具列 Copilot 圖示 → **Coaching by Copilot**）檢視 Tone、Reader Sentiment 與 Clarity 建議，再詢問 Copilot：
 
 ```text
 針對 Tone、Reader Sentiment 與 Clarity 教練此草稿。找出指責性措辭，並建議保持委員會事實、語氣中性且專業的重寫，絕不要承諾核准。不要寄送或變更來源郵件。

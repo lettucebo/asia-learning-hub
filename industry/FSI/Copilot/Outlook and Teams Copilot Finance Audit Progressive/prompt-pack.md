@@ -70,6 +70,7 @@ Make the draft concise and committee-ready. Add one explicit sentence for the SG
 - **Where:** Outlook
 - **Source / Thread:** `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **State:** **Coach only — do not send or alter the source email.**
+- **UI action:** Clear To/Cc, paste the rough text into a clean email reply draft, select it, and click **Get coaching** in the inline Copilot menu (or toolbar Copilot icon → **Coaching by Copilot**) to review Tone, Reader Sentiment and Clarity; then run the prompt below.
 
 Paste the following rough text first:
 

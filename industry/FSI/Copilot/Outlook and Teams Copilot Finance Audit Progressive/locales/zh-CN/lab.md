@@ -96,13 +96,13 @@
 
 ### B. 通过 Copilot 教练
 
-将以下生硬草稿刻意粘贴到 **Coaching by Copilot**：
+先清空 **To/Cc**，将以下生硬草稿刻意粘贴到干净的 **Outlook 邮件回复草稿**并选中文本：
 
 ```text
 财务团队什么都没有证明，只是在浪费时间。Meridian 的解释不可接受。我们现在就需要推动全额 25.0M 的方案，不能躲在未完成的证据背后。如果委员会说不，他们是在阻碍客户关系。
 ```
 
-请 Copilot：
+在浮动 Copilot 菜单点击 **Get coaching**（或工具栏 Copilot 图标 → **Coaching by Copilot**）查看 Tone、Reader Sentiment 和 Clarity 建议，再请 Copilot：
 
 ```text
 针对 Tone、Reader Sentiment 和 Clarity 教练此草稿。指出指责性措辞，并建议采用中性、专业的重写，保留委员会事实且绝不承诺批准。不要发送或更改源邮件。

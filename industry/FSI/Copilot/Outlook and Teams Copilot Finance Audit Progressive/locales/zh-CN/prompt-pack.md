@@ -70,6 +70,7 @@
 - **位置：**Outlook
 - **来源 / 邮件串：**`18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **状态：****仅教练 — 不发送或更改源邮件。**
+- **界面操作：** 先清空 To/Cc，将生硬文本粘贴到干净的邮件回复草稿并选中，在浮动 Copilot 菜单点击 **Get coaching**（或工具栏 Copilot 图标 → **Coaching by Copilot**）查看 Tone、Reader Sentiment 和 Clarity 建议，再运行下方提示词。
 
 首先粘贴以下生硬文本：
 

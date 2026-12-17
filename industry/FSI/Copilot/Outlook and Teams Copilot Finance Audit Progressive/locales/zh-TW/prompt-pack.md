@@ -67,6 +67,7 @@
 - **位置：** Outlook
 - **來源／討論串：** `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`
 - **狀態：** **僅教練 — 不要寄送或變更來源郵件。**
+- **介面操作：** 先清空 To/Cc，將粗略文字貼到乾淨的郵件回覆草稿並反白選取，於浮動 Copilot 選單點 **Get coaching**（或工具列 Copilot 圖示 → **Coaching by Copilot**）檢視 Tone、Reader Sentiment 與 Clarity 建議，再執行下方提示語。
 
 先貼上以下粗略文字：
 
