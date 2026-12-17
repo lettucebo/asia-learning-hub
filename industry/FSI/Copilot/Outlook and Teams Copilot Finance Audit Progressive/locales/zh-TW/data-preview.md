@@ -8,7 +8,7 @@
 > 本套件使用 Meridian Retail Group Pte. Ltd. 的虛構訓練資料。Copilot 提出建議，團隊負責驗證。本內容不是授信、稽核或法律建議。
 
 > [!NOTE]
-> `scenario.json` 是此套件的唯一權威事實來源（`instructor-guide.md`）。此唯讀預覽頁供簡報者與學員檢視 `data-files/m365-seed/` 資料集，不需建立 M365 租用戶。所有已建立種子的示範內容皆使用英文（`en-US`），並於下方逐字保留，以供 `lab.md` 引用及 Ground Truth 檢查。此套件的 3 個 Excel 工作簿（`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`）會在租用戶建立種子資料時由 `M365DataGenerator` 依 `scenario.json` 動態產生，不會儲存在磁碟上；僅 2 個 Word 文件存放於 `data-files/m365-seed/assets/`。來源：提交 `c37560d`；`Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`；`Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`。
+> `scenario.json` 是此套件的唯一權威事實來源（`instructor-guide.md`）。此唯讀預覽頁供簡報者與學員檢視 `data-files/m365-seed/` 資料集，不需建立 M365 租用戶。所有已建立種子的示範內容皆使用英文（`en-US`），並於下方逐字保留，以供 `lab.md` 引用及 Ground Truth 檢查。此套件的 3 個 Excel 工作簿（`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`）會在租用戶建立種子資料時由 `M365DataGenerator` 依 `scenario.json` 動態產生，不會儲存在磁碟上；僅 2 個 Word 文件存放於 `data-files/m365-seed/assets/`。來源：`data-files/m365-seed/scenario.json`；`Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`；`Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`。歷史回覆 `general-reply-01a`、`general-reply-01b` 與 `collateral-reply-02a` 已為時序一致性微調；不影響較早匯入租用戶的階段 4 與 Ground Truth。
 
 ## 1. 示範資料地圖及階段 1–5 對應
 
@@ -667,9 +667,11 @@ Relationship Lead, Commercial Coverage
 | 頻道 | 貼文數 | 回覆數 | 日期範圍 | 階段 4/5 焦點 |
 | --- | ---: | ---: | --- | --- |
 | General | 4 | 9 | 2026-12-08 – 2026-12-15 | 階段 5 — 在 `General` 中進行改寫與升級貼文練習。 |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | 階段 4 — 在 `Audit-and-Exceptions` 的 `2026-12-12 11:00 SGT` 進行對帳 Catch-Up。 |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | 階段 4 — 在 `Collateral-and-IT-Controls` 的 `2026-12-13 09:30 SGT` 檢視抵押品／存取時序。 |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | 階段 4A 以第 4 篇（最新）、Lee Gu 發佈的貼文為目標，開頭為 `"please reconcile all five exception groups..."`，時間為 `2026-12-12 11:00 SGT`。 |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | 階段 4B 以 `FIN_POST_SG02` ERP 存取時序為目標，第 4 篇（最新）由 Diego Siciliani 發佈，開頭為 `"close the FIN_POST_SG02 chronology..."`，時間為 `2026-12-13 09:30 SGT`；抵押品計算位於第 3 篇，由 Alex Wilber 發佈。 |
 
+> [!NOTE]
+> Teams 會保留精確的歷史 `createdDateTime`，並依本機時區換算；近期貼文（通常約一週內）可能只顯示星期與時間（例如 `Saturday 11:00 AM`；將游標停留可查看完整日期）。貼文內文中的日期（例如 `11 Dec 2026 at 23:48`）是分錄過帳日，不是 Teams貼文時間戳。Outlook 郵件會在建立種子時即時寄出並顯示建立種子時間；請依精確主旨定位。
 
 <!-- data:begin teams -->
 
@@ -706,7 +708,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 >
 > - The 11M plus December flash values will remain literal and source-linked in the covenant workbook.
 > - Any accepted journal change will require both the evidence package and an explicit recalculation date.
-> - The 17 Dec and 18 Dec ER-01 timestamps will not be silently normalized.
+> - Any conflicting evidence-request deadlines between audit emails and the SharePoint tracker will be logged rather than silently normalized.
 >
 > The workstream status will be Open until the underlying support is reviewed. Review [the covenant workbook](#asset-covenant-workbook) before confirming the next control step.
 
@@ -719,7 +721,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 > I will preserve the baseline and adjusted cases side by side rather than replacing the reported values.
 >
 > - ICR, current ratio, and DSO each require an independent threshold comparison.
-> - The five exception groups must reconcile to one exact exposure total.
+> - All pre-close exception groups identified before the committee must reconcile to one exact exposure total.
 > - Every committee conclusion must identify which evidence item could change it.
 >
 > The model remains a decision aid; unaccepted evidence will not reduce exposure. Review [the ratio schedule](#asset-covenant-workbook) before confirming the next control step.
@@ -1169,7 +1171,7 @@ Shared posting remediation must preserve historical attribution for the pre-clos
 >
 > I will extract the FIN_POST_SG02 authentication and posting logs without altering the historical account data.
 >
-> - The extraction window will cover the AP Supervisor departure through the 11 Dec late posting.
+> - The extraction window will cover the AP Supervisor departure through the 4 Dec and 7 Dec late-evening batches, and remain open for any later pre-close postings.
 > - Named-user replacement access will be configured separately from the evidence copy.
 > - Any missing log interval will be documented as an audit limitation.
 >

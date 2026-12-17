@@ -8,7 +8,7 @@
 > 이 패키지는 Meridian Retail Group Pte. Ltd.를 위한 가상 교육 데이터를 사용합니다. Copilot은 제안을 제공하며 팀이 검증합니다. 본 자료는 신용, 감사 또는 법률 자문이 아닙니다.
 
 > [!NOTE]
-> `scenario.json`은 이 패키지의 권위 있는 기준 자료입니다(`instructor-guide.md`). `data-files/m365-seed/`의 이 읽기 전용 미리보기에서는 Presenter와 학습자가 M365 테넌트를 시딩하지 않고도 데이터 세트를 검토할 수 있습니다. 시딩되는 모든 데모 콘텐츠는 영어(`en-US`)로 제공되며, `lab.md` 인용 및 Ground Truth 확인을 위해 아래에 원문 그대로 보존됩니다. 3개의 Excel 통합 문서(`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`)는 테넌트 시딩 시 `M365DataGenerator`가 `scenario.json`에서 생성하며 디스크에 저장되지 않습니다. 2개의 Word 문서만 `data-files/m365-seed/assets/` 아래에 실체 파일로 존재합니다. 출처: commit `c37560d`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`.
+> `scenario.json`은 이 패키지의 권위 있는 기준 자료입니다(`instructor-guide.md`). `data-files/m365-seed/`의 이 읽기 전용 미리보기에서는 Presenter와 학습자가 M365 테넌트를 시딩하지 않고도 데이터 세트를 검토할 수 있습니다. 시딩되는 모든 데모 콘텐츠는 영어(`en-US`)로 제공되며, `lab.md` 인용 및 Ground Truth 확인을 위해 아래에 원문 그대로 보존됩니다. 3개의 Excel 통합 문서(`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`)는 테넌트 시딩 시 `M365DataGenerator`가 `scenario.json`에서 생성하며 디스크에 저장되지 않습니다. 2개의 Word 문서만 `data-files/m365-seed/assets/` 아래에 실체 파일로 존재합니다. 출처: `data-files/m365-seed/scenario.json`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`. 이전 답글 `general-reply-01a`, `general-reply-01b`, `collateral-reply-02a`는 타임라인 일관성을 위해 미세 조정되었으며, 이전에 시딩한 테넌트의 Stage 4 및 Ground Truth에는 영향을 주지 않습니다.
 
 ## 1. 데모 데이터 맵 및 Stage 1–5 매핑
 
@@ -667,9 +667,12 @@ Relationship Lead, Commercial Coverage
 | 채널 | 게시물 | 답글 | 날짜 범위 | Stage 4/5 중점 |
 | --- | ---: | ---: | --- | --- |
 | General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5 — `General`에서 다시 작성 및 에스컬레이션 게시 연습 |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4 — `2026-12-12 11:00 SGT`에 `Audit-and-Exceptions`에서 조정 Catch-Up 진행 |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4 — `2026-12-13 09:30 SGT`에 `Collateral-and-IT-Controls`에서 담보/접근 권한 타임라인 검토 |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4A는 Lee Gu가 작성한 4번째 게시물(최신), 시작 문구 `"please reconcile all five exception groups..."`, `2026-12-12 11:00 SGT`를 대상으로 합니다. |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4B는 `FIN_POST_SG02` ERP 접근 타임라인을 대상으로 하며, Diego Siciliani가 작성한 4번째 게시물(최신), 시작 문구 `"close the FIN_POST_SG02 chronology..."`, `2026-12-13 09:30 SGT`입니다. 담보 계산은 Alex Wilber가 작성한 3번째 게시물에 있습니다. |
 
+
+> [!NOTE]
+> Teams는 기록상 정확한 `createdDateTime` 값을 보존하고 로컬 시간대로 변환하며, 최근 약 1주일 이내 게시물은 `Saturday 11:00 AM`처럼 요일과 시간만 표시될 수 있습니다. 전체 날짜는 타임스탬프를 가리키면 확인할 수 있습니다. 본문 날짜(예: `11 Dec 2026 at 23:48`)는 분개 게시일이며 Teams 게시 시각이 아닙니다. Outlook 이메일은 시딩 시점에 바로 발송되므로 시딩 시각이 표시되며 정확한 제목으로 찾아야 합니다.
 
 <!-- data:begin teams -->
 
@@ -706,7 +709,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 >
 > - The 11M plus December flash values will remain literal and source-linked in the covenant workbook.
 > - Any accepted journal change will require both the evidence package and an explicit recalculation date.
-> - The 17 Dec and 18 Dec ER-01 timestamps will not be silently normalized.
+> - Any conflicting evidence-request deadlines between audit emails and the SharePoint tracker will be logged rather than silently normalized.
 >
 > The workstream status will be Open until the underlying support is reviewed. Review [the covenant workbook](#asset-covenant-workbook) before confirming the next control step.
 
@@ -719,7 +722,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 > I will preserve the baseline and adjusted cases side by side rather than replacing the reported values.
 >
 > - ICR, current ratio, and DSO each require an independent threshold comparison.
-> - The five exception groups must reconcile to one exact exposure total.
+> - All pre-close exception groups identified before the committee must reconcile to one exact exposure total.
 > - Every committee conclusion must identify which evidence item could change it.
 >
 > The model remains a decision aid; unaccepted evidence will not reduce exposure. Review [the ratio schedule](#asset-covenant-workbook) before confirming the next control step.
@@ -1169,7 +1172,7 @@ Shared posting remediation must preserve historical attribution for the pre-clos
 >
 > I will extract the FIN_POST_SG02 authentication and posting logs without altering the historical account data.
 >
-> - The extraction window will cover the AP Supervisor departure through the 11 Dec late posting.
+> - The extraction window will cover the AP Supervisor departure through the 4 Dec and 7 Dec late-evening batches, and remain open for any later pre-close postings.
 > - Named-user replacement access will be configured separately from the evidence copy.
 > - Any missing log interval will be documented as an audit limitation.
 >

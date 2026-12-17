@@ -74,9 +74,9 @@
 
 ### 阶段 4 — Teams 频道 Catch-Up 与引用审计
 
-- **说：**打开于 12 Dec 2026, 11:00 SGT 发布的 `Audit-and-Exceptions` 对账讨论，以及于 13 Dec 2026, 09:30 SGT 发布的 `Collateral-and-IT-Controls` 报价品/访问时序讨论。只总结这些回复，不总结整个团队。
+- **说：**打开 `Audit-and-Exceptions` 第 4 条（最新），由 Lee Gu 发布（开头为 `"please reconcile all five exception groups..."`，`12 Dec 2026, 11:00 SGT`），以及 `Collateral-and-IT-Controls` 第 4 条（最新），由 Diego Siciliani 发布（`FIN_POST_SG02` ERP 访问年表，`13 Dec 2026, 09:30 SGT`；抵押品计算位于第 3 条，由 Alex Wilber 发布）。只 Catch Up 这些回复，不总结整个团队。
 - **问：**“哪些已确认，哪些仍是未经核实的口头主张，哪些没有责任人？”
-- **留意：**V0006 OldTech（`PCJ-2612-02`，SGD 450,000，ER-02 Partial）只有口头保证和重新启用申请，缺少完整 GRN/采购链佐证，不得据口头保证调低风险敞口。V0007 Harbour Legal（`PCJ-2612-03A/B`，SGD 200,000，ER-05 Open & Unassigned，Due TBD）缺少两张正式发票识别码、服务期间对应、委任范围及审批记录，不得结案。V0001 Pacific Freight（`PCJ-2612-05A-C`，SGD 74,850）须核查 PO/验收及是否规避双签门槛，不得仅据数据推断动机。确认共享账号 `FIN_POST_SG02` 已在 12 月 4、7、11 日夜间批次使用，但具名操作员归属及补救边界仍未解决。ER-04 和 ER-05 没有责任人。
+- **留意：**V0006 OldTech（`PCJ-2612-02`，SGD 450,000，ER-02 Partial）只有口头保证和重新启用申请，缺少完整 GRN/采购链佐证，不得据口头保证调低风险敞口。V0007 Harbour Legal（`PCJ-2612-03A/B`，SGD 200,000，ER-05 Open & Unassigned，Due TBD）缺少两张正式发票识别码、服务期间对应、委任范围及审批记录，不得结案。V0001 Pacific Freight（`PCJ-2612-05A-C`，SGD 74,850）须核查 PO/验收及是否规避双签门槛，不得仅据数据推断动机。确认共享账号 `FIN_POST_SG02` 已在 12 月 4、7、11 日夜间批次使用，但具名操作员归属及补救边界仍未解决。ER-04 和 ER-05 没有责任人。提醒学员，Teams 会将时间戳转换为本地时区，近期帖子可能只显示星期和时间（悬停在时间戳可查看完整日期），而 Outlook 显示预置时间；定位 Teams 帖子请按作者/开头，定位 Outlook 邮件请按精确主题。
 
 ### 阶段 5 — Teams Compose 重写与升级帖子
 

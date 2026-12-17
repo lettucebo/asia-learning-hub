@@ -8,7 +8,7 @@
 > This package uses fictional training data for Meridian Retail Group Pte. Ltd. Copilot proposes; the team verifies. It is not credit, audit or legal advice.
 
 > [!NOTE]
-> `scenario.json` is the authoritative source of truth for this package (`instructor-guide.md`). This read-only preview of `data-files/m365-seed/` lets presenters and learners inspect the dataset without seeding an M365 tenant. All seeded demo content is in English (`en-US`) and preserved verbatim below for `lab.md` citations and Ground Truth checks. The 3 Excel workbooks (`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`) are generated at tenant seeding by `M365DataGenerator` from `scenario.json`, not stored on disk; only the 2 Word documents exist under `data-files/m365-seed/assets/`. Source: commit `c37560d`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`.
+> `scenario.json` is the authoritative source of truth for this package (`instructor-guide.md`). This read-only preview of `data-files/m365-seed/` lets presenters and learners inspect the dataset without seeding an M365 tenant. All seeded demo content is in English (`en-US`) and preserved verbatim below for `lab.md` citations and Ground Truth checks. The 3 Excel workbooks (`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`) are generated at tenant seeding by `M365DataGenerator` from `scenario.json`, not stored on disk; only the 2 Word documents exist under `data-files/m365-seed/assets/`. Source: `data-files/m365-seed/scenario.json`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`. Historical replies `general-reply-01a`, `general-reply-01b`, and `collateral-reply-02a` were refined for timeline consistency; tenants seeded earlier may still show the previous wording of these replies, which does not affect Stage 4 or Ground Truth.
 
 ## 1. Demo Data Map & Stage 1–5 Mapping
 
@@ -667,9 +667,12 @@ Relationship Lead, Commercial Coverage
 | Channel | Posts | Replies | Date range | Stage 4/5 focus |
 | --- | ---: | ---: | --- | --- |
 | General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5 — rewrite/escalation in `General`. |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4 — reconciliation Catch-Up in `Audit-and-Exceptions` at `2026-12-12 11:00 SGT`. |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4 — collateral/access chronology in `Collateral-and-IT-Controls` at `2026-12-13 09:30 SGT`. |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4A targets Post 4 (latest) by Lee Gu, opening with `"please reconcile all five exception groups..."`, at `2026-12-12 11:00 SGT`. |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4B targets `FIN_POST_SG02` ERP access chronology, Post 4 (latest) by Diego Siciliani, opening with `"close the FIN_POST_SG02 chronology..."`, at `2026-12-13 09:30 SGT`; collateral calculation is in Post 3 by Alex Wilber. |
 
+
+> [!NOTE]
+> Teams preserves exact historical `createdDateTime` values, converts them to your local time zone, and for recent posts (typically within a week) may show only weekday and time (for example, `Saturday 11:00 AM`; hover for the full date). Dates inside post text (such as `11 Dec 2026 at 23:48`) are journal posting dates, not Teams post timestamps. Outlook emails are sent live during seeding and show the seeding timestamp — locate them by exact subject.
 
 <!-- data:begin teams -->
 
@@ -706,7 +709,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 >
 > - The 11M plus December flash values will remain literal and source-linked in the covenant workbook.
 > - Any accepted journal change will require both the evidence package and an explicit recalculation date.
-> - The 17 Dec and 18 Dec ER-01 timestamps will not be silently normalized.
+> - Any conflicting evidence-request deadlines between audit emails and the SharePoint tracker will be logged rather than silently normalized.
 >
 > The workstream status will be Open until the underlying support is reviewed. Review [the covenant workbook](#asset-covenant-workbook) before confirming the next control step.
 
@@ -719,7 +722,7 @@ The coordination record must support a reproducible committee conclusion on 18 D
 > I will preserve the baseline and adjusted cases side by side rather than replacing the reported values.
 >
 > - ICR, current ratio, and DSO each require an independent threshold comparison.
-> - The five exception groups must reconcile to one exact exposure total.
+> - All pre-close exception groups identified before the committee must reconcile to one exact exposure total.
 > - Every committee conclusion must identify which evidence item could change it.
 >
 > The model remains a decision aid; unaccepted evidence will not reduce exposure. Review [the ratio schedule](#asset-covenant-workbook) before confirming the next control step.
@@ -1169,7 +1172,7 @@ Shared posting remediation must preserve historical attribution for the pre-clos
 >
 > I will extract the FIN_POST_SG02 authentication and posting logs without altering the historical account data.
 >
-> - The extraction window will cover the AP Supervisor departure through the 11 Dec late posting.
+> - The extraction window will cover the AP Supervisor departure through the 4 Dec and 7 Dec late-evening batches, and remain open for any later pre-close postings.
 > - Named-user replacement access will be configured separately from the evidence copy.
 > - Any missing log interval will be documented as an audit limitation.
 >
