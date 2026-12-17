@@ -16,13 +16,19 @@
 
 ## 준비
 
+**5분 · 워크스페이스, Copilot 액세스 및 7-part prompt formula**
+
 1. 발표자와 학습자가 **New Outlook 또는 Outlook on the web**와 **Microsoft Teams**에서 M365 Copilot에 접근할 수 있는지 확인합니다.
 2. 제공된 `Meridian Credit & Audit Workspace`를 엽니다. SharePoint 파일, `Evidence Request Tracker`, `Credit Committee Decision Log` 및 세 개의 데이터 통합 문서가 접근 가능한지 확인합니다.
 3. 실습과 함께 [프롬프트 팩](./prompt-pack.md)을 열어 둡니다. 7개 요소 프롬프트 공식은 `Act as [role]. [Task] using [source/thread/channel]. Focus on [what matters]. Give me [format]. Keep it [length/tone/audience]. Show citations.`를 사용합니다.
 4. 세 가지 습관을 계속 적용합니다. **정확한 출처 검사 · 상태 레이블 유지 · 발표 전 검증**.
 
 > [!IMPORTANT]
-> 이 실습은 의도적으로 미발송 초안과 미게시 요약을 사용합니다. **Send 또는 Post를 누르지 말고, 이메일 회신과 미팅 초대는 초안(Save draft)으로만 저장하세요.**
+> 이 실습은 의도적으로 미발송 초안과 미게시 요약을 사용합니다.
+>
+> - 다중 참석자 이메일 회신과 미팅 초대(Stage 2, 3A, 3B 및 3C 슬롯 검색)는 공유 데모 계정에 **초안 저장 / 미리보기만 사용하고 절대 발송하지 않습니다**.
+> - 개인 0-attendee 캘린더 블록(3C Focus Time 및 3D Auto-Reschedule 테스트)은 발표자 본인의 주 캘린더에만 저장합니다. 초대를 보내지 않으며 수업 후 원하면 테스트 블록을 삭제합니다.
+> - Calendar Instructions(3D)는 Copilot confirmation card에서 멈추고 **Approve를 절대 클릭하지 않습니다**. Settings는 읽기 전용으로 확인합니다.
 
 ## Stage 1 — Outlook 스레드 요약 및 받은 편지함 분류
 
@@ -78,7 +84,7 @@
 
 ## Stage 2 — Copilot을 이용한 Outlook 초안 작성 및 코칭
 
-**10분 · 2026년 12월 18일 신용위원회 조율 이메일 스레드**
+**9분 · 2026년 12월 18일 신용위원회 조율 이메일 스레드**
 
 ### A. SharePoint 브리핑을 사용하는 Copilot 초안 작성
 
@@ -129,20 +135,25 @@
 
 </details>
 
-## Stage 3 — Copilot으로 일정 예약
+## Stage 3 — Outlook Calendar & Schedule with Copilot
 
-**6분 · New Outlook 또는 Outlook on the web → 2026년 12월 18일 신용위원회 조율 이메일 스레드**
+**10분 · 3A Email → 3B–3D 캘린더 워크플로 주요 흐름**
+
+기본 10분 진행은 **3A와 3B–3D에서 선택한 1~2개 하이라이트**로 구성합니다. 전체 3A–3D 순서는 한 번 리허설한 경우에만 실행합니다.
+3D를 선택할 경우 3C를 먼저 완료하거나 발표자 본인의 주 캘린더에 미리 생성하고 확인된 0-attendee 개인 Focus Time 블록을 사용합니다. Calendar Instructions는 단독으로 실행할 수 있습니다.
+
+### 3A. Email → Meeting Draft (`Schedule with Copilot`)
+
+3A는 **18 Dec Credit Committee Alignment** 이메일 스레드에서 시작하여 제목, 참석자 및 첨부 컨텍스트를 가져옵니다. 3B는 Outlook Calendar에서 직접 시작합니다.
 
 1. **New Outlook 또는 Outlook on the web**를 엽니다.
-2. **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** 이메일 스레드에서 **Schedule with Copilot**을 사용합니다. 미팅 작성기가 스레드를 읽을 수 없는 경우가 아니면 빈 캘린더 항목에서 시작하지 않습니다.
-   먼저 버튼을 클릭해 미팅 창을 열고, 해당 미팅 창의 Copilot 의제 지원 필드에 의제 최적화 프롬프트를 붙여 넣습니다.
-3. Copilot이 스레드 참가자, 제목 및 제안된 30분 사전조율 의제를 가져오도록 합니다.
-4. 제목, 참석자, 시간, ER-01~06 증빙 게이트 및 위원회 경계를 수동으로 확인합니다.
+2. **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** 이메일 스레드를 엽니다.
+3. **Schedule with Copilot**을 사용합니다. 먼저 클릭하여 미팅 창을 열고 해당 창의 Copilot 의제 지원 필드에 의제 프롬프트를 붙여 넣습니다.
 
 **주요 프롬프트**
 
 ```text
-18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge 스레드에서 신용위원장, 신용팀 리드, 재무 컨트롤러, 신용 애널리스트 및 관계 리드를 위한 30분 마감 전 조율 미팅 초안을 작성하세요. 약정 조정, 다섯 개 예외 그룹, ER-01부터 ER-06, ERP 및 담보 게이트, 보유된 SGD 7.0M과 조건부 SGD 18.0M 브리지를 다루는 의제를 구성하세요. 미팅을 승인하거나 위원회 승인 가능성을 약속하지 마세요.
+18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge 스레드에서 신용위원장, 신용팀 리드, 재무 컨트롤러, 신용 애널리스트 및 관계 리드를 위한 30분 마감 전 조율 미팅 초안을 작성하세요. 약정 조정, 다섯 개 예외 그룹, ER-01부터 ER-06, ERP 및 담보 게이트, 보유된 SGD 7.0M과 조건부 SGD 18.0M 브리지를 다루는 의제를 구성하세요. 미팅을 승인하거나 위원회 승인을 약속하지 마세요.
 ```
 
 **후속 질문**
@@ -151,30 +162,79 @@
 참석자, 마감일 및 담당자를 위해 위원회 스레드와 SharePoint Evidence Request Tracker만 사용하세요. ER-01 마감일 충돌과 ER-04 및 ER-05는 Unassigned로 표시하고 ER-06 공유 프로필 통제 게이트를 표시하세요. 위원회 기록과 시설 승인을 구분하세요.
 ```
 
-**상태 / 안전**
+제목, 참석자, 시간 및 ER-01~06 증빙 게이트를 수동으로 확인합니다.
 
-- **초안 저장 — 발송하지 않습니다.**
-- 공유 데모 계정에 미팅 초대를 보내거나 가상의 의사결정 공간을 예약하지 않습니다.
-- ER-01~06에 대해 각 마감일을 수동으로 확인합니다.
-  - ER-01: 트래커에는 18 Dec 2026, 12:00 SGT; 이메일 충돌은 17 Dec 2026, 17:00 SGT.
-  - ER-02: 17 Dec 2026, 15:00 SGT — Partial.
-  - ER-03: 17 Dec 2026, 17:00 SGT — Open.
-  - ER-04: 18 Dec 2026, 09:00 SGT — Blocked, Unassigned.
-  - ER-05: TBD — Open, Unassigned.
-  - ER-06: 17 Dec 2026, 12:00 SGT — Partial.
+- ER-01: 트래커에는 18 Dec 2026, 12:00 SGT, 이메일 충돌은 17 Dec 2026, 17:00 SGT.
+- ER-02: 17 Dec 2026, 15:00 SGT — Partial.
+- ER-03: 17 Dec 2026, 17:00 SGT — Open.
+- ER-04: 18 Dec 2026, 09:00 SGT — Blocked, Unassigned.
+- ER-05: TBD — Open, Unassigned.
+- ER-06: 17 Dec 2026, 12:00 SGT — Partial.
+
+**초안으로 저장 — 발송하지 않습니다.** 공유 데모 계정에 미팅 초대를 보내거나 가상의 의사결정 공간을 예약하지 않습니다.
+3A에서는 **Send 드롭다운 화살표 → Save as draft**를 사용하고 **Send**를 누르지 않습니다.
+
+### 3B. Calendar Event Form (`Auto draft an agenda` + `/` Context IQ & Tone/Length)
+
+시드된 캘린더 이벤트는 필요 없습니다. 기존 SharePoint 자산 `/Meridian_PreClose_Executive_Briefing.docx`를 사용합니다.
+
+1. New Outlook 또는 Outlook on the web에서 **Calendar → New event**를 엽니다.
+2. 먼저 미팅 제목과 데모 참석자를 입력합니다. **Auto draft an agenda**가 나타나려면 이 작업이 필요합니다.
+3. 이벤트 설명에서 **Alt+I** 또는 Copilot 아이콘으로 Copilot을 엽니다.
+4. **Auto draft an agenda**를 선택하고 `/`를 입력한 다음 `/Meridian_PreClose_Executive_Briefing.docx`를 선택합니다.
+5. 의제를 다듬고 **Adjust the tone or length**를 시연합니다. **Make it shorter**, **Make it longer** 또는 **Change Tone**을 사용할 수 있습니다.
+6. `< Previous` 및 `Next >`로 결과를 검토합니다. 선택한 의제 버전을 이벤트 설명에 삽입하려면 **Keep it**을 선택하고, 삽입하지 않으려면 **Discard**를 선택합니다.
+7. 초안을 유지하려면 **Send 드롭다운 화살표 → Save as draft**를 사용하고 **Send**를 누르지 않습니다. 폐기해도 됩니다.
+
+다중 참석자 초대는 항상 미리보기/초안 상태로 유지하고 공유 데모 계정에는 발송하지 않습니다.
+
+### 3C. Calendar의 Copilot Chat (`Chat-Assisted Scheduling` 및 Focus Time)
+
+Outlook Calendar에서 **Copilot Chat**을 엽니다.
+
+1. Meridian ER-01~06 검토용으로 발표자 본인의 주 캘린더에 **personal 45-minute Focus Time** 이벤트를 차단합니다. 이 블록에는 **0 attendees**가 있으며 초대는 발송되지 않습니다.
+2. Copilot으로 Lee Gu 및 Lidia Holloway와의 30분 슬롯을 무료/바쁨 상태에서 확인하고 ER-01 마감일 충돌을 조정합니다. 권장 슬롯은 미리보기만 사용하고 절대 발송하지 않습니다.
+
+0-attendee 블록은 발표자 본인의 주 캘린더에만 사용하고 공유 계정 참석자를 추가하지 않습니다.
+
+### 3D. Calendar Automation (`Automatically Reschedule` 및 `Calendar Instructions`)
+
+**Automatically Reschedule Events**
+
+Automatically Reschedule Events를 사용하려면 3C를 먼저 완료하거나 발표자 본인의 주 캘린더에 미리 생성하고 확인된 0-attendee 개인 Focus Time 블록을 사용합니다.
+
+1. 3C에서 저장한 개인 0-attendee Focus Time 블록 또는 발표자 본인의 주 캘린더에 사전 생성하고 확인된 0-attendee 개인 Focus Time 블록을 엽니다. 이벤트 시간은 5시간 이하인지 확인합니다.
+2. **If conflicts arise, let Copilot reschedule this event**를 켭니다.
+3. 열린 fallback 슬롯을 남긴 채 허용 요일/시간을 설정하고 **먼저 저장**합니다.
+4. 같은 시간에 예를 들어 `Urgent 18 Dec Pre-Close Prep` 같은 개인 **Busy** 이벤트를 추가합니다.
+5. Copilot이 Focus Time 블록을 자동으로 이동하고 해당 이동을 **Outlook Notifications pane**에 기록하는지 확인합니다.
+
+공식 범위는 개인 또는 1:1 이벤트이며 Busy/OOF 충돌만 지원하고 Tentative 충돌은 지원하지 않습니다. 원하면 수업 후 테스트 개인 블록을 삭제합니다.
+
+**Calendar Instructions**
+
+Calendar Instructions는 단독으로 실행할 수 있습니다.
+
+1. Copilot Chat에서 자연어 규칙을 입력합니다. 예: 자유일 때 Patti Fernandez의 Credit Committee 초대를 자동 수락하거나 제목이 `Weekly Status`인 미팅을 따릅니다.
+2. Copilot confirmation card에서 멈추고 **Approve를 절대 클릭하지 않습니다**.
+3. **Settings → Copilot → Calendar instructions**를 읽기 전용으로 확인합니다.
+
+규칙을 나중에 삭제해도 이미 트리거된 작업은 되돌릴 수 없습니다. 수업 전에 테넌트 롤아웃 가용성을 확인합니다.
 
 <details>
 <summary><strong>확인 예시 — Stage 3 기준 데이터</strong></summary>
 
 - **출처 스레드:** 주제 `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`.
-- **미팅 시간:** 30분.
-- **주요 참가자:** Patti Fernandez (Credit Chair), Lee Gu (Credit Lead), Lidia Holloway (Financial Controller), Pradeep Gupta (Credit Analyst), Megan Bowen (Relationship Lead). 발표자는 Engagement Coordinator로 유지합니다.
-- **의제:** 약정 재계산; 상위 5개 예외 항목; ER 소유권 및 마감일 조정; ERP/공유 프로필 게이트; 담보 haircut 및 차입 기반; 브리지 조건 및 보유 tranche.
+- **3A 미팅 시간:** 30분.
+- **주요 참가자:** Patti Fernandez (Credit Chair), Lee Gu (Credit Lead), Lidia Holloway (Financial Controller), Pradeep Gupta (Credit Analyst) 및 Megan Bowen (Relationship Lead). 발표자는 Engagement Coordinator로 유지합니다.
+- **의제:** 약정 재계산, 상위 5개 예외 항목, ER 소유권 및 마감일 조정, ERP/공유 프로필 게이트, 담보 haircut 및 차입 기반, 브리지 조건 및 보유 tranche.
 - **미발송 결과:** 참가자와 증빙 게이트가 수동으로 확인된 미팅 초안.
+- **3B 결과:** `/Meridian_PreClose_Executive_Briefing.docx`를 기반으로 저장 전용 또는 폐기 가능한 캘린더 의제이며 미팅 초대는 발송되지 않습니다.
+- **3C 결과:** 개인 45-minute 0-attendee Focus Time 블록과 Lee Gu 및 Lidia Holloway용 미리보기 전용 슬롯 권장.
+- **3D 결과:** 선택적 일정 변경 개인 블록과 confirmation-card-only Calendar Instructions이며 Approve 클릭은 없습니다.
 - **승인 주장 금지:** 위원회는 SGD 25.0M 갱신을 승인하는 것이 아니라 조건부 60일 SGD 18.0M 브리지를 검토합니다.
 
 </details>
-
 ## Stage 4 — Teams 채널 Catch-Up 및 인용 감사
 
 **10분 · 선별된 Teams 대화만**
@@ -250,7 +310,7 @@ Confirmed, Inferred, Assumed, Conflicting 또는 Unresolved를 사용하세요. 
 
 ## Stage 5 — Teams Compose 재작성 및 에스컬레이션 게시
 
-**8분 · `General` 채널**
+**7분 · `General` 채널**
 
 다음 의도적으로 지저분한 메모 세트를 Teams compose box에 붙여 넣습니다.
 
@@ -300,7 +360,7 @@ Inventory 28.9에서 unsigned in transit 2.3과 slow moving 4.1을 차감하면 
 
 ## Stage 6 — 간앱 종합 및 최종 검토
 
-**12분 · Teams의 M365 간앱 채팅에서 Copilot**
+**11분 · Teams의 M365 간앱 채팅에서 Copilot**
 
 Teams에서 M365용 **Copilot**을 열고 하나의 간앱 종합 프롬프트를 실행합니다. 다음을 모두 포함해야 합니다.
 
@@ -367,16 +427,18 @@ Teams에서 M365용 **Copilot**을 열고 하나의 간앱 종합 프롬프트�
 
 ## 선택 확장 A — 60초 Live Teams Meeting Copilot & Recap
 
-Stage 3에서 만든 미팅 초안을 열고 Live Transcription을 시작하여 60초 현장 리허설을 진행합니다. 캘린더 또는 미팅 채팅 가져오기를 기다릴 필요는 없습니다. 시작 전에 테넌트에서 Teams 전사와 Meeting Copilot이 허용되어 있는지 확인하세요.
+Live Transcription을 활성화한 **별도의 비공개 예약 Teams 데모 미팅**을 사용합니다. 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 이 미팅은 Stage 3의 미발송 초안, Teams 채널 미팅 또는 임시 통화가 아니어야 합니다.
+
+Teams AI 요약/Recap 임계값을 충족하려면 미팅을 **최소 5분 이상** 진행합니다. 미팅 중에는 라이브 **Meeting Copilot**을 사용하여 결정, 미해결 게이트, 담당자 및 다음 조치를 표시하는 60초 2인 스크립트를 실행합니다. Recap 확인은 미팅 종료 후로 엄격히 제한합니다. 세션 전에 테넌트에서 Teams 전사 및 Meeting Copilot을 허용하는지 확인합니다.
 
 ### 60초 2인 스크립트
 
 | 초 | 발표자 | 파트너 |
 | --- | --- | --- |
-| 0–15 | “Meeting Copilot에 이 미팅의 결정과 미해결 증빙 게이트를 표시하도록 요청하세요.” | “출력값을 그대로 수용하지 말고 각 항목을 ER 트래커와 대조하여 검증하세요.” |
-| 15–30 | “ER-01 마감일 충돌과 ER-04 및 ER-05의 담당자를 확인하세요.” | “Unassigned/TBD는 통제된 것이 아니라 미해결이라고 지적하세요.” |
+| 0–15 | “이 미팅에서 논의된 결정과 미해결 증빙 게이트를 Meeting Copilot에 표시하도록 요청하세요.” | “출력을 그대로 수용하지 말고 ER 트래커와 대조하여 각 항목을 검증하세요.” |
+| 15–30 | “ER-01 마감일 충돌과 ER-04 및 ER-05 담당자를 확인하도록 요청하세요.” | “Unassigned/TBD는 통제된 것이 아니라 미해결이라고 지적하세요.” |
 | 30–45 | “담보 결과와 브리지/보유 tranche 구분을 요청하세요.” | “정확한 경계를 반복하세요: SGD 18.0M 조건부, SGD 7.0M 보유.” |
-| 45–60 | “Recap에 담당자와 다음 조치 필드만 요청하세요.” | “승인 주장이나 전면 갱신 약속 없이 마무리하세요.” |
+| 45–60 | “라이브 Meeting Copilot에 담당자와 다음 조치 필드만 요청하세요.” | “라이브 중에는 Recap을 검증하지 않고 승인 주장과 전면 갱신 약속 없이 마무리하세요.” |
 
 ### Meeting Copilot / Recap 프롬프트
 
@@ -392,8 +454,36 @@ Stage 3에서 만든 미팅 초안을 열고 Live Transcription을 시작하여 
 위원회 경계를 요약하세요. SGD 25.0M은 승인되지 않았고 조건부 브리지는 60일간 SGD 18.0M이며 SGD 7.0M은 계속 보유합니다. SGD 17.8M 조정 차입 기반 대비 SGD 0.2M 차이를 확인하고 다음 조치를 나열하세요.
 ```
 
-**3. Intelligent Recap**
+**3. 미팅 후 — Intelligent Recap / Outlook Calendar Recap**
 
 ```text
 다음 항목을 포함한 증빙 중심의 요약을 작성하세요. 결정, 담당자, 마감일, 상태, 출처 인용 및 위원회 영향. 조건부 브리지 또는 미해결 ER 게이트를 승인으로 바꾸지 마세요. 전면 갱신과 브리지의 차이를 유지하세요.
 ```
+
+미팅이 종료되고 recap 아티팩트가 준비되면 다음을 실행합니다.
+
+1. **Teams Intelligent Recap**을 확인합니다.
+2. New Outlook 또는 Outlook on the web에서 Outlook Calendar의 같은 과거 이벤트를 엽니다.
+3. Calendar에서 직접 미팅 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 포함한 **Meeting Recap in Outlook Calendar**를 확인합니다.
+4. 녹화를 표시할 경우 해당 미팅에서 녹화를 시작하거나 자동 녹화를 활성화하고, 결과 녹화가 Presenter로 열리고 재생되는지 확인하세요. 그렇지 않으면 데모에서 녹화를 생략합니다. 공유 파일 링크를 표시할 경우 해당 공유 파일이 Presenter가 별도로 액세스할 수 있는지 확인합니다.
+5. 검증 범위는 이 Teams 미팅으로만 제한합니다. 공식 제외 대상은 Teams가 아닌 미팅, 임시 통화, Teams 채널 미팅 및 M365 그룹 캘린더입니다.
+
+## 선택 확장 C — Outlook Calendar Meeting Prep (`Prepare for your meeting with Copilot`)
+
+**사전 요구 사항**
+
+- Presenter가 액세스할 수 있는 **이미 예약되어 사전 점검된 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅**을 사용합니다.
+- 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다.
+- 공유 데모 계정에는 초대를 보내지 않습니다. 미발송 초안은 Insights를 트리거하지 않습니다.
+- 수업 전에 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**를 확인합니다.
+
+**워크스루**
+
+1. New Outlook 또는 Outlook on the web에서 예약된 미팅 이벤트를 엽니다.
+2. 상단의 **Prepare for this meeting** Insights 카드를 확인합니다.
+3. Overview, Tasks, Actions, Recap, Topics 및 관련 이메일/문서를 검토합니다.
+4. 카드 나머지 내용을 펼치려면 **Show more**를 클릭하고, Copilot과 채팅에서 계속 준비하려면 **suggested prompt(추천 프롬프트)**를 선택합니다.
+
+**Fallback**
+
+사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 **Copilot Chat prep**을 사용하는 방법은 **fallback**입니다. 이 fallback에만 Prompt #25를 사용합니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아닙니다.

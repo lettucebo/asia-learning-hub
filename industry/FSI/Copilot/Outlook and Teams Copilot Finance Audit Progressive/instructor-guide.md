@@ -12,21 +12,25 @@
 - Confirm the four Outlook threads contain 18 emails and that the revenue-reversal thread displays the expected `Summary by Copilot` citations.
 - Run one prompt from the [Prompt pack](./prompt-pack.md) before the session and keep a successful Copilot result open as fallback.
 - Rehearse the ER-01 deadline conflict, the five exception groups and the full-renewal versus bridge wording.
-- Leave all send, post and meeting invite actions disabled in the main 60-minute path.
+- Leave all send, post and meeting invite actions disabled in the main 60-minute path. Multi-attendee email replies and meeting invitations (Stages 2, 3A, 3B and 3C slot search) are Save draft / preview only — never send to shared demo accounts.
+- Personal 0-attendee calendar blocks (3C Focus Time and 3D Auto-Reschedule test) are saved only on the Presenter's own primary calendar, with no invites sent; delete test blocks after class if desired.
+- Calendar Instructions (3D) stop at the Copilot confirmation card — never click Approve — and Settings is read-only. Confirm tenant rollout availability before class.
+- For Optional A and Optional C, preflight that both the private scheduled Teams demo meeting and the already-scheduled upcoming meeting use only authorized, non-shared demo identities for organizer and attendees; never reuse a meeting that includes shared demo accounts.
+- For Optional C, verify Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings and have an already scheduled, preflighted upcoming 1:1 or content-rich demo meeting available.
 
 ## Suggested 60-minute run of show
 
 | Time | Duration | Phase | Focus |
 | --- | --- | --- | --- |
-| 0–6 min | 6 min | Preparation | Welcome, Meridian pre-close story, Outlook/Teams/SharePoint access check and 7-part prompt formula. |
-| 6–14 min | 8 min | Stage 1 | Revenue-reversal Summary by Copilot, 18-email triage and Top 5/ER-01 ground truth. |
-| 14–24 min | 10 min | Stage 2 | `/`-referenced executive briefing draft and Coaching by Copilot for a blunt draft. |
-| 24–30 min | 6 min | Stage 3 | Schedule with Copilot; save a 30-minute draft and manually verify ER-01–06. |
-| 30–40 min | 10 min | Stage 4 | Selected Catch-Up discussions in `Audit-and-Exceptions` and `Collateral-and-IT-Controls`; citation audit. |
-| 40–48 min | 8 min | Stage 5 | Rewrite and adjust messy notes in `General`; retain the unsent baseline. |
-| 48–60 min | 12 min | Stage 6 | Teams M365 cross-app synthesis, 18 Dec Pre-Read & Action Matrix and final review. |
+| 0–5 min | 5 min | Preparation | Welcome, Meridian pre-close story, Outlook/Teams/SharePoint access check and 7-part prompt formula. |
+| 5–13 min | 8 min | Stage 1 | Revenue-reversal Summary by Copilot, 18-email triage and Top 5/ER-01 ground truth. |
+| 13–22 min | 9 min | Stage 2 | `/`-referenced executive briefing draft and Coaching by Copilot for a blunt draft. |
+| 22–32 min | 10 min | Stage 3 | 3A meeting draft plus selected 3B–3D calendar agenda, Focus Time, slot and automation highlights. |
+| 32–42 min | 10 min | Stage 4 | Selected Catch-Up discussions in `Audit-and-Exceptions` and `Collateral-and-IT-Controls`; citation audit. |
+| 42–49 min | 7 min | Stage 5 | Rewrite and adjust messy notes in `General`; retain the unsent baseline. |
+| 49–60 min | 11 min | Stage 6 | Teams M365 cross-app synthesis, 18 Dec Pre-Read & Action Matrix and final review. |
 
-Optional A and B are spare-time or take-home extensions. Do not let them overrun the 60-minute core path.
+Optional A, B and C are spare-time/take-home extensions outside the 60-minute core path. Do not let them overrun the core path.
 
 ## The Meridian pre-close story — 1-minute script
 
@@ -53,7 +57,7 @@ Optional A and B are spare-time or take-home extensions. Do not let them overrun
 
 - **Say:** This is a standalone pre-close review, not the full-year Excel workbook. The source of truth is `scenario.json`; the Presenter's role is to compare Copilot output with exact emails, Teams replies and SharePoint items.
 - **Ask:** “Can everyone open New Outlook or Outlook on the web, Teams and the Meridian Credit & Audit Workspace?”
-- **Watch for:** Confirm the presenter has not accidentally modified existing accounts. Keep Send/Post disabled and test a Copilot result without changing the tenant baseline.
+- **Watch for:** Confirm the presenter has not accidentally modified existing accounts. Keep Send/Post disabled and test a Copilot result without changing the tenant baseline. Keep shared-account replies and invitations in draft/preview state.
 
 ### Stage 1 — Outlook Thread Summary & Inbox Triage
 
@@ -67,11 +71,15 @@ Optional A and B are spare-time or take-home extensions. Do not let them overrun
 - **Ask:** “How would you rewrite an accusatory note so it asks for evidence and preserves the decision boundary?”
 - **Watch for:** The intentionally blunt draft must be used only to demonstrate Tone, Reader Sentiment and Clarity. Keep a Save-draft state and verify the coached rewrite includes the SGD 0.2M borrowing-base gap.
 
-### Stage 3 — Schedule with Copilot
+### Stage 3 — Outlook Calendar & Schedule with Copilot
 
-- **Say:** Use New Outlook or Outlook on the web. Start from the 18 Dec Credit Committee Alignment email thread and let Schedule with Copilot create a 30-minute draft from the existing subject and participants.
-- **Ask:** “What is the exact agenda, and which ER-01–06 items are Open, Partial, Blocked or Unassigned?”
-- **Watch for:** Save draft only. Reconcile ER-01's conflicting due timestamp before stating a meeting owner. Do not send an invitation from a shared demo account.
+- **Say:** Default to 3A plus 1–2 selected 3B–3D highlights in 10 minutes; run all 3A–3D once rehearsed only if the sequence is stable. If selecting 3D, require 3C first or a pre-created, verified 0-attendee personal Focus Time block on the Presenter's own primary calendar; Calendar Instructions can stand alone.
+- **3A — Email → Meeting Draft:** Start from the 18 Dec Credit Committee Alignment email thread. Schedule with Copilot creates the 30-minute draft from the subject, attendees and thread context. Manually reconcile ER-01–06. Use the **Send dropdown arrow → Save as draft**; never press **Send**.
+- **3B — Calendar Event Form:** Start directly in Calendar → New event. Enter the meeting title and demo attendees first, because that is required for Auto draft an agenda to appear. Open the description Copilot, select Auto draft an agenda, type `/` to select `/Meridian_PreClose_Executive_Briefing.docx`, refine it and show tone/length controls. Select **Keep it** to insert the chosen agenda version into the event description, or **Discard**. To preserve the draft, use the **Send dropdown arrow → Save as draft**; never press **Send**.
+- **3C — Copilot Chat in Calendar:** Block a 45-minute personal Focus Time event with 0 attendees on the Presenter's own primary calendar to review ER-01–06. Then preview a 30-minute slot with Lee Gu and Lidia Holloway for the ER-01 conflict; never send.
+- **3D — Calendar Automation:** Automatically Reschedule Events requires completing 3C first or pre-creating and verifying a 0-attendee personal Focus Time block on the Presenter's own primary calendar. On that block, enable Automatically Reschedule Events and Busy/OOF conflict handling for personal or 1:1 scope, set acceptable days/times with an open fallback slot, save first and demonstrate the move against a conflicting personal Busy event. Verify the move and its log in the **Outlook Notifications pane**. Calendar Instructions can stand alone; stop at the confirmation card and never Approve; inspect Settings read-only.
+- **Ask:** “Which 3A–3D actions stayed draft/preview, and which personal-calendar action stayed on the Presenter's primary calendar?”
+- **Watch for:** Reconcile ER-01's conflicting due timestamp before stating a meeting owner. Do not send a shared-account invitation or add invites to 3C/3D personal blocks. Official Auto-Reschedule scope does not include Tentative conflicts and is personal/1:1 only; Busy/OOF conflicts are the supported cases.
 
 ### Stage 4 — Teams Channel Catch-Up & Citation Audit
 
@@ -93,10 +101,18 @@ Optional A and B are spare-time or take-home extensions. Do not let them overrun
 
 ### Optional A — Live Teams Meeting Copilot & Recap
 
-- **Say:** Open the meeting draft created in Stage 3 and start Live Transcription. Run a 60-second two-person script and keep Meeting Copilot and Recap evidence-led. This does not wait for calendar or meeting-chat import.
-- **Watch for:** Confirm the tenant allows Teams meeting transcription and Meeting Copilot before the session.
-- **Ask:** “What can the model confirm now, and what should it hold for follow-up?”
-- **Watch for:** A Recap does not approve a facility or verify evidence. It must distinguish a recommendation, a conditional approval and release of the held SGD 7.0M.
+- **Say:** Use a separate private, scheduled Teams demo meeting with Live Transcription enabled and lasting at least 5 minutes for the Teams AI summary/Recap threshold. Preflight the organizer and all attendees as authorized, non-shared demo identities; never reuse a meeting that includes shared demo accounts. It is not the unsent Stage 3 draft, a Teams channel meeting or an ad-hoc call. Run the 60-second two-person script with live Meeting Copilot to surface decisions, open gates, owners and next actions, and keep Recap verification strictly post-meeting.
+- **Watch for:** Confirm the tenant allows Teams meeting transcription and Meeting Copilot before the session. Do not ask for Recap verification as a live meeting action.
+- **Ask:** “What owner or next-action field can Meeting Copilot confirm from live evidence, and what remains unresolved?”
+- **Post-meeting:** After the meeting ends and recap artifacts are ready, verify Teams Intelligent Recap. Preflight Recording enabled and shared files accessible to the Presenter before class if showing the recording or shared-file links. Then open the same past event in Outlook Calendar (New Outlook or Outlook on the web) and view Meeting Recap in Outlook Calendar for summary, transcript, recording and shared file links. Exclusions: non-Teams meetings, ad-hoc calls, Teams channel meetings and M365 Group calendars.
+- **Watch for:** Recap does not approve a facility or verify evidence. It must distinguish a recommendation, a conditional approval and release of the held SGD 7.0M.
+
+### Optional C — Outlook Calendar Meeting Prep (`Prepare for your meeting with Copilot`)
+
+- **Prerequisites:** Use an already scheduled, preflighted upcoming 1:1 or content-rich demo meeting that the Presenter can access. Preflight the organizer and attendees as authorized, non-shared demo identities only; never reuse a meeting that includes shared demo accounts. Never send invitations to shared demo accounts; unsent drafts do not trigger Insights. Verify Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings before class.
+- **Say:** Open the scheduled meeting event in New Outlook or Outlook on the web and inspect the top **Prepare for this meeting** Insights card.
+- **Watch for:** Cover Overview, Tasks, Actions, Recap, Topics and related emails/docs. **Show more** expands the rest of the card; a **suggested prompt** continues preparing with Copilot in chat.
+- **Fallback:** If proactive Insights are unavailable or unindexed, direct Copilot Chat prep from the event (Prompt #25) is a fallback. Clearly state that the Chat fallback is not evidence that the proactive Calendar Insights card works.
 
 ## Existing Tenant Note
 

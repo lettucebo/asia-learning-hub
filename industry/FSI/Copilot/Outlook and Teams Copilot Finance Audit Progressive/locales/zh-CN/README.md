@@ -28,12 +28,13 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 
 - 在保留来源引用与未解决截止时间的同时，总结并分流 Outlook 邮件串。
 - 草拟并指导专业的委员会通信及升级沟通，但不绕过人工复核。
+- 展示仅保存草稿的日历草拟、个人 Focus Time、时间槽预览及日历自动化，不发送邀请或批准操作指令。
 - 使用 Teams Catch Up 和引用检查，区分已确认事实、未经核实的发言及缺失的责任归属。
 - 将四条 Outlook 邮件串、三个 Teams 频道及提供的 SharePoint 资产综合为可追溯的预读材料与行动矩阵。
 
 ## 演示步骤
 
-**准备 6 分钟** → **阶段 1 Outlook 摘要与分流 8 分钟** → **阶段 2 Outlook 草拟与 Copilot 教练 10 分钟** → **阶段 3 使用 Copilot 安排会议 6 分钟** → **阶段 4 Teams Catch-Up 与引用审计 10 分钟** → **阶段 5 Teams 重写与升级帖子 8 分钟** → **阶段 6 跨应用综合与最终复核 12 分钟**
+**准备 5 分钟** → **阶段 1 Outlook 摘要与分流 8 分钟** → **阶段 2 Outlook 草拟与 Copilot 教练 9 分钟** → **阶段 3 — 使用 Copilot 安排 Outlook 日历与会议：10 分钟** → **阶段 4 Teams Catch-Up 与引用审计 10 分钟** → **阶段 5 Teams 重写与升级帖子 7 分钟** → **阶段 6 跨应用综合与最终复核 11 分钟**
 
 ### 60 分钟主线
 
@@ -41,26 +42,30 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 
 | 阶段 | 时间 | 展示内容 |
 | --- | ---: | --- |
-| 准备 | 6 分钟 | 打开 New Outlook 或 Outlook 网页版及 Teams；确认访问权限、提供的来源及 7 部分提示公式。 |
+| 准备 | 5 分钟 | 打开 New Outlook 或 Outlook 网页版及 Teams；确认访问权限、提供的来源及 7 部分提示公式。 |
 | 阶段 1 — Outlook 邮件串摘要与收件箱分流 | 8 分钟 | 总结收入冲回邮件串，然后在四条 Outlook 邮件串中交叉追踪近期所有 Meridian 收盘前复核邮件。 |
-| 阶段 2 — Outlook 草拟与 Copilot 教练 | 10 分钟 | 使用 `/` 引用执行简报，草拟委员会回复，并对刻意写得生硬的草稿进行教练。 |
-| 阶段 3 — 使用 Copilot 安排会议 | 6 分钟 | 从信贷委员会邮件串保存一份 30 分钟的预对齐会议草稿；由人工核实参会者与证据闸门。 |
+| 阶段 2 — Outlook 草拟与 Copilot 教练 | 9 分钟 | 使用 `/` 引用执行简报，草拟委员会回复，并对刻意写得生硬的草稿进行教练。 |
+| 阶段 3 — 使用 Copilot 安排 Outlook 日历与会议 | 10 分钟 | 使用 3A–3D 亮点草拟仅保存的 30 分钟对齐会议、议程或个人日历操作、时间槽预览及可选自动化。 |
 | 阶段 4 — Teams 频道 Catch-Up 与引用审计 | 10 分钟 | 打开两个 Teams 频道中选定的多回复讨论，并核实引用，而不是总结整个工作区。 |
-| 阶段 5 — Teams Compose 重写与升级帖子 | 8 分钟 | 在 Teams Compose 框中重写杂乱的升级说明，并保持基线不变。 |
-| 阶段 6 — 跨应用综合与最终复核 | 12 分钟 | 将四条 Outlook 邮件串、三个 Teams 频道及提供的 SharePoint 资产综合为委员会预读材料与行动矩阵。 |
-| **合计** | **60 分钟** | **6 + 8 + 10 + 6 + 10 + 8 + 12 = 60 分钟。** |
+| 阶段 5 — Teams Compose 重写与升级帖子 | 7 分钟 | 在 Teams Compose 框中重写杂乱的升级说明，并保持基线不变。 |
+| 阶段 6 — 跨应用综合与最终复核 | 11 分钟 | 将四条 Outlook 邮件串、三个 Teams 频道及提供的 SharePoint 资产综合为委员会预读材料与行动矩阵。 |
+| **合计** | **60 分钟** | **5 + 8 + 9 + 10 + 10 + 7 + 11 = 60 分钟。** |
+
+**阶段 3 子部分：****3A** Email → Meeting Draft；**3B** Calendar Event Form 议程与 Context IQ；**3C** 个人 Focus Time 与仅预览时间槽搜索；**3D** Auto-Reschedule 与仅确认卡的 Calendar Instructions。
 
 ## 可选扩展
 
 ### 可选 A — 实时 Teams Meeting Copilot 与 Intelligent Recap
 
-将阶段 3 的会议与一段 60 秒、两人轮演的脚本配对：
+使用启用了 Live Transcription 的**另一场私人、已安排的 Teams 演示会议**。预检会议 Organizer 和所有 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。不得使用阶段 3 未发送的草稿、Teams 频道会议或临时通话。
 
-1. **主讲人：**请 Meeting Copilot 展示目前讨论过的决策、未关闭闸门及责任人。
-2. **搭档：**回答后续问题，例如“哪些内容已确认、哪些未经核实、哪些没有责任人？”
-3. **双方：**以过渡桥的边界收尾：建议附条件的 SGD 18.0M 60 天过渡桥，保留 SGD 7.0M 暂不释放，并不要将 SGD 25.0M 全额续贷表述为已获批准。
+会议时长必须**至少 5 分钟**，才可满足 Teams AI summary/Recap 阈值。
 
-打开阶段 3 创建的会议，启用实时转录（Live Transcription），进行 60 秒双人排练。本场景不会等待日历或会议聊天记录导入。授课前请确认租户允许 Teams 会议转录及 Meeting Copilot。
+会议期间，运行 60 秒双人脚本，使用实时 **Meeting Copilot** 展示决策、未关闭闸门、责任人及下一步行动——不要在实时会议中核实 Recap。只在会议结束后核实 Recap。
+
+会议结束且 Recap 产物已就绪后，核实 **Teams Intelligent Recap**。授课前启用 **Recording（录制）**，并确认共享文件均可供 Presenter 访问。随后在 New Outlook 或 Outlook 网页版中打开 Outlook Calendar 中的**同一场过去事件**，查看 **Meeting Recap in Outlook Calendar**，包括会议摘要、转录、Recording 和共享文件链接。官方排除范围包括非 Teams 会议、临时通话、Teams 频道会议及 M365 Group 日历。
+
+授课前请确认租户允许 Teams 会议转录及 Meeting Copilot。
 
 ### 可选 B — 可选的自助租户预置（`M365DataGenerator`）
 
@@ -90,13 +95,21 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 
    使用 Existing binding。不要向 Persona 条目添加 `profile` 或 `managerRef`，也不要修改或替换现有租户账号。运行成功后，在 Presenter UI 中核实实际邮件、Teams、SharePoint、工作簿及清单的回读；仅有预置结果不足以证明 Copilot UI 已可使用。
 
+### 可选 C — Outlook Calendar Meeting Prep（`Prepare for your meeting with Copilot`）
+
+前置条件：使用 Presenter 可访问的**已安排且已预检的即将举行的 1:1 或内容丰富的演示会议**。预检 Organizer 和 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。切勿向共享演示账号发送邀请；未发送的草稿不会触发 Insights。授课前，请核实 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**。
+
+在 New Outlook 或 Outlook 网页版中打开已安排的会议事件。检查顶部的 **Prepare for this meeting** Insights 卡片，包括 Overview、Tasks、Actions、Recap、Topics 及相关邮件/文档。点击 **Show more** 可展开其余 Insights 卡片内容；选择 **suggested prompt（建议提示）** 可继续在聊天中通过 Copilot 准备会议。
+
+回退方案：当主动 Insights 不可用或未建立索引时，可直接使用活动事件中的 Copilot Chat 准备会议（提示词 #25）。请明确标记其为**回退方案**；Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
+
 ## 演示成果
 
 结束时，主讲人/团队应产出：
 
 - 带引用的 Outlook 收件箱/邮件串摘要，包含前五大收盘前异常、准确的契约比率比较及 ER-01 截止时间冲突。
 - 一份未发送、经过教练的委员会回复草稿，保留附条件的 SGD 18.0M 过渡桥，并保留其余 SGD 7.0M 暂不释放。
-- 一份仅保存草稿的会议草稿，并人工核实参会者、主题及证据闸门。
+- 一份仅保存草稿的会议或日历草稿，并人工核实参会者、主题及证据闸门；另包含个人 0-attendee Focus Time 区块、仅预览的时间槽检查，以及可选的自动重新安排或仅确认卡的 Calendar Instructions。
 - 一份经过引用审计的 Teams Catch-Up，区分已确认事实、未经核实的发言及缺失责任人。
 - 一份已重写但未发送的 Teams 升级摘要，包含状态标签及具名后续行动。
 - 一份基于提供的 Outlook、Teams 和 SharePoint 来源的一页式 12 月 18 日信用委员会预读及行动矩阵。

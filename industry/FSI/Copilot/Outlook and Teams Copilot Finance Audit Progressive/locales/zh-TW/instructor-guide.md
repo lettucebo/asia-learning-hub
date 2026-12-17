@@ -12,21 +12,25 @@
 - 確認四條 Outlook 討論串共有 18封郵件，且營收沖銷討論串顯示預期的 `Summary by Copilot` 引用。
 - 課前先執行[提示語包](./prompt-pack.md)中的一個提示語，並保留一份成功的 Copilot 結果作為備援。
 - 演練 ER-01 期限衝突、五組例外及完整續約與過橋融資的用語。
-- 在 60 分鐘主線中保持所有寄送、發佈及會議邀請動作停用。
+- 在 60 分鐘主線中保持所有寄送、發佈及會議邀請動作停用。多位參與者的郵件回覆及會議邀請（階段 2、3A、3B 及 3C 時段搜尋）僅可 Save draft / preview，絕不寄送給共用示範帳戶。
+- 個人 0-attendee 行事曆區塊（3C Focus Time 與 3D Auto-Reschedule 測試）僅儲存於簡報者自己的主要行事曆，不寄送邀請；課後可視情況刪除測試區塊。
+- Calendar Instructions（3D）停在 Copilot confirmation card — 絕不按 Approve；Settings 唯讀檢視。授課前確認租用戶已推出此功能。
+- 選修 A 與選修 C：課前預檢私人、已排程 Teams 示範會議及即將到來的已排程會議，確認 organizer 與所有 attendees 僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。
+- 選修 C：課前驗證 **Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**，並準備一場已排程、已完成前置檢查、簡報者可存取的即將到來 1:1 或內容豐富的示範會議。
 
 ## 建議的 60 分鐘流程
 
 | 時間 | 時長 | 階段 | 重點 |
 | --- | --- | --- | --- |
-| 0–6 分鐘 | 6 分鐘 | 準備 | 歡迎學員、說明 Meridian 關帳前情境、檢查 Outlook／Teams／SharePoint 存取權，以及 7-part prompt formula。 |
-| 6–14 分鐘 | 8 分鐘 | 階段 1 | 營收沖銷的 Summary by Copilot、18 封郵件分流及 Top 5／ER-01 Ground Truth。 |
-| 14–24 分鐘 | 10 分鐘 | 階段 2 | 以 `/` 參照執行長簡報草稿，以及針對生硬草稿使用 Coaching by Copilot。 |
-| 24–30 分鐘 | 6 分鐘 | 階段 3 | Schedule with Copilot；儲存 30 分鐘草稿並人工驗證 ER-01–06。 |
-| 30–40 分鐘 | 10 分鐘 | 階段 4 | 在 `Audit-and-Exceptions` 與 `Collateral-and-IT-Controls` 中選定 Catch-Up 討論；執行引用稽核。 |
-| 40–48 分鐘 | 8 分鐘 | 階段 5 | 在 `General` 中重寫並調整零散備註；保留未寄出的基準。 |
-| 48–60 分鐘 | 12 分鐘 | 階段 6 | Teams M365 跨應用程式統整、18 Dec 預讀與行動矩陣及最終複核。 |
+| 0–5 min | 5 min | 準備 | 歡迎學員、說明 Meridian 關帳前情境、檢查 Outlook／Teams／SharePoint 存取權，以及 7-part prompt formula。 |
+| 5–13 min | 8 min | 階段 1 | 營收沖銷的 Summary by Copilot、18 封郵件分流及 Top 5／ER-01 Ground Truth。 |
+| 13–22 min | 9 min | 階段 2 | 以 `/` 參照執行長簡報草稿，以及針對生硬草稿使用 Coaching by Copilot。 |
+| 22–32 min | 10 min | 階段 3 | 3A 會議草稿，加上選定的 3B–3D 行事曆議程、Focus Time、時段及自動化重點。 |
+| 32–42 min | 10 min | 階段 4 | 在 `Audit-and-Exceptions` 與 `Collateral-and-IT-Controls` 中選定 Catch-Up 討論；執行引用稽核。 |
+| 42–49 min | 7 min | 階段 5 | 在 `General` 中重寫並調整零散備註；保留未寄出的基準。 |
+| 49–60 min | 11 min | 階段 6 | Teams M365 跨應用程式統整、18 Dec 預讀與行動矩陣及最終複核。 |
 
-選修 A 與 B 可作為預留時間或課後延伸；不要讓它們超出 60 分鐘核心流程。
+選修 A、B 與 C 是核心 60 分鐘路徑之外的預留時間／課後延伸；不要讓它們超出核心流程。
 
 ## Meridian 關帳前情境 — 1 分鐘腳本
 
@@ -67,12 +71,15 @@
 - **問：**「你會如何重寫指責性的備註，使其要求取得佐證並保留決策邊界？」
 - **注意：**刻意生硬的草稿只用於示範 Tone、Reader Sentiment 與 Clarity。保持 Save-draft 狀態，並確認教練後的重寫包含 SGD 0.2M 借款基礎缺口。
 
-### 階段 3 — 使用 Copilot 安排會議
+### 階段 3 — Outlook 行事曆與 Schedule with Copilot
 
-- **說：**使用 New Outlook 或 Outlook on the web。從 18 Dec Credit Committee Alignment 郵件討論串啟動，讓 Schedule with Copilot 根據既有主旨及參與者建立 30 分鐘草稿。
-- **問：**「確切議程為何，以及 ER-01–06 哪些項目是 Open、Partial、Blocked 或 Unassigned？」
-- **注意：**僅儲存草稿。在聲明會議負責人前，先調和 ER-01 的截止時間衝突。不要從共用示範帳戶寄送邀請。
-
+- **說：**預設在 10 分鐘內完成 3A 加 1–2 個選定的 3B–3D 重點；只有序列穩定且已演練時，才執行完整的 3A–3D。若選擇 3D，需先完成 3C，或預先建立並驗證簡報者自己主要行事曆上的 0-attendee 個人 Focus Time 區塊；Calendar Instructions 可以獨立執行。
+- **3A — Email → Meeting Draft：**從 18 Dec Credit Committee Alignment 郵件討論串啟動。Schedule with Copilot 會根據主旨、參與者及討論串脈絡建立 30 分鐘草稿。人工調和 ER-01–06。使用 **Send 下拉箭頭 → Save as draft**；絕不按 **Send**。
+- **3B — Calendar Event Form：**直接從 Calendar → New event 啟動。先輸入會議標題及示範參與者，因為這是讓 Auto draft an agenda 顯示的必要步驟。在描述欄位開啟 Copilot、選取 Auto draft an agenda、輸入 `/` 以選擇 `/Meridian_PreClose_Executive_Briefing.docx`、調整議程並示範 tone/length 控制。選取 **Keep it**，將選定的議程版本插入事件描述；若不需要則選取 **Discard**。要保留草稿，使用 **Send 下拉箭頭 → Save as draft**；絕不按 **Send**。
+- **3C — Copilot Chat in Calendar：**在簡報者自己的主要行事曆封鎖個人 45 分鐘、0-attendee Focus Time，複核 ER-01–06。接著僅預覽 Lee Gu 與 Lidia Holloway 的 30 分鐘時段，以處理 ER-01 衝突；絕不寄送。
+- **3D — Calendar Automation：**Automatically Reschedule Events 需先完成 3C，或預先建立並驗證簡報者自己主要行事曆上的 0-attendee 個人 Focus Time 區塊。於該區塊啟用 Automatically Reschedule Events，並針對個人或 1:1 範圍處理 Busy/OOF 衝突。設定可接受的日期／時間、保留一個開放的 fallback slot，先完成儲存，再針對衝突的個人 Busy 事件示範移動。到 **Outlook Notifications pane** 驗證移動與紀錄。Calendar Instructions 可以獨立執行；停在 confirmation card 且絕不按 Approve；Settings 唯讀檢視。
+- **問：**「哪些 3A–3D 動作停留在 draft/preview，哪些個人行事曆動作停留在簡報者自己的主要行事曆？」
+- **注意：**聲明會議負責人前，先調和 ER-01 衝突的截止時間。不要寄送共用帳戶邀請，也不要在 3C/3D 個人區塊中加入參與者。官方 Auto-Reschedule 範圍不包含 Tentative 衝突，只適用個人/1:1；支援案例為 Busy/OOF 衝突。
 ### 階段 4 — Teams 頻道 Catch-Up 與引用稽核
 
 - **說：**開啟 2026 年 12 月 12 日 11:00 SGT 發佈於 `Audit-and-Exceptions` 的調和討論，以及 2026 年 12 月 13 日 09:30 SGT 發佈於 `Collateral-and-IT-Controls` 的抵押品／存取年表。只 Catch Up 選定的回覆，不要摘要整個 Team。
@@ -91,13 +98,20 @@
 - **問：**「哪項矛盾會改變委員會決策，哪個缺失負責人會讓閘門無法關閉？」
 - **注意：**保留 SGD 25.0M 與 SGD 18.0M 的區別、SGD 17.8M 基礎及 SGD 0.2M 缺口、精確的 PCJ 總額及 ER-01 的兩個時間戳記。每個未解決列都必須包含負責人、期限及下一步行動。
 
-### 選修 A — Teams 即時會議 Copilot 與 Recap
+### 選修 A — 即時 Teams Meeting Copilot 與 Intelligent Recap
 
-- **說：**開啟階段 3 建立的會議草稿並啟動 Live Transcription。執行 60 秒雙人腳本，並讓 Meeting Copilot 與 Recap 保持以佐證為核心。本項不會等待行事曆或會議聊天匯入。
-- **注意：**課前確認租用戶允許 Teams meeting transcription 與 Meeting Copilot。
-- **問：**「模型現在能確認什麼，哪些應保留到後續追蹤？」
-- **注意：**Recap 不會核准授信額度，也不會驗證佐證。它必須區分建議、有條件核准及釋出保留的 SGD 7.0M。
+- **說：**使用獨立的私人、已排程 Teams 示範會議，並啟用 Live Transcription，會議持續至少 5 分鐘以符合 Teams AI summary/Recap 門檻。課前預檢 organizer 與所有 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。不得使用階段 3 的未寄草稿、Teams 頻道會議或 ad-hoc call。執行 60 秒雙人腳本，使用即時 Meeting Copilot 找出決策、未完成閘門、負責人及下一步行動，並嚴格在會議後驗證 Recap。
+- **注意：**課前確認租用戶允許 Teams meeting transcription 與 Meeting Copilot。不要把 Recap 驗證當成即時會議動作。
+- **問：**「Meeting Copilot 可以從即時佐證確認哪些負責人或下一步行動欄位，哪些仍未解決？」
+- **會議後：**會議結束且 recap 產物準備就緒後，驗證 Teams Intelligent Recap。課前啟用 Recording（錄影），並確認共用檔案簡報者可存取，才示範錄影或共用檔案連結。接著在 Outlook 行事曆（New Outlook 或 Outlook on the web）開啟同一場過去會議，檢視 Meeting Recap in Outlook Calendar 的摘要、逐字稿、錄影及共用檔案連結。排除範圍包括非 Teams 會議、ad-hoc call、Teams 頻道會議及 M365 Group 行事曆。
+- **注意：**Recap 不核准授信額度，也不驗證佐證。它必須區分建議、有條件核准及釋出保留的 SGD 7.0M。
 
+### 選修 C — Outlook 行事曆會議準備（`Prepare for your meeting with Copilot`）
+
+- **前置條件：**使用一場已排程、已完成前置檢查、簡報者可存取的即將到來 1:1 或內容豐富的示範會議。課前預檢 organizer 與 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。絕對不要寄送邀請給共用示範帳戶；未寄出的草稿不會觸發 Insights。課前驗證 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings。
+- **說：**在 New Outlook 或 Outlook on the web 中開啟已排程會議事件，並檢視頂端的 **Prepare for this meeting** Insights 卡片。
+- **注意：**涵蓋 Overview、Tasks、Actions、Recap、Topics 及相關郵件／文件；點擊 **Show more** 展開卡片其餘內容，或選取 **suggested prompt（建議提示語）**，在聊天中繼續準備。
+- **Fallback：**若主動式 Insights 無法使用或未建立索引，直接從會議事件使用 Copilot Chat 準備（Prompt #25）作為 fallback。清楚說明 Chat fallback 不代表主動式行事曆 Insights 卡片可正常運作。
 ## 現有租用戶備註
 
 提供的 `personas.json` 使用 `accountSource: Existing`。簡報者與學員身分已綁定租用戶；本套件不建立或取代這些帳戶。

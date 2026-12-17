@@ -28,12 +28,13 @@ Meridian Retail Group Pte. Ltd. は架空の地域展開企業で、シンガポ
 
 - 出所と未解決期限を保持したまま、Outlook スレッドを要約・トリアージできる。
 - 人によるレビューを経ることを前提に、委員会・エスカレーション向けの専門的な連絡文案を作成し、表現を指導できる。
+- 保存のみのカレンダー下書き、個人の Focus Time、スロットプレビュー、招待送信や確認指示承認を行わないカレンダー自動化を実演できる。
 - Teams Catch Up と引用チェックを使用し、確認済み事実、未確認の発言、担当者不在を分離できる。
 - 4 つの Outlook スレッド、3 つの Teams チャンネル、提供された SharePoint 資産を、追跡可能な事前資料とアクションマトリックスへ統合できる。
 
 ## デモ手順
 
-**準備 6分** → **Stage 1 Outlook 要約・トリアージ 8分** → **Stage 2 Outlook 下書き・Copilotによる表現指導 10分** → **Stage 3 Copilotで予定作成 6分** → **Stage 4 Teams Catch-Up・引用監査 10分** → **Stage 5 Teams 書き換え・エスカレーション投稿 8分** → **Stage 6 クロスアプリ統合・最終レビュー 12分**
+**準備 5分** → **Stage 1 Outlook 要約・トリアージ 8分** → **Stage 2 Outlook 下書き・Copilotによる表現指導 9分** → **Stage 3 — Outlook カレンダー & Schedule with Copilot 10分** → **Stage 4 Teams Catch-Up・引用監査 10分** → **Stage 5 Teams 書き換え・エスカレーション投稿 7分** → **Stage 6 クロスアプリ統合・最終レビュー 11分**
 
 ### 60 分のメイン手順
 
@@ -41,26 +42,28 @@ Meridian Retail Group Pte. Ltd. は架空の地域展開企業で、シンガポ
 
 | フェーズ | 時間 | 実演内容 |
 | --- | ---: | --- |
-| 準備 | 6分 | New Outlook または Outlook on the web と Teams を開き、アクセス権、提供されたソース、7要素のプロンプト構成を確認する。 |
+| 準備 | 5分 | New Outlook または Outlook on the web と Teams を開き、アクセス権、提供されたソース、7要素のプロンプト構成を確認する。 |
 | Stage 1 — Outlook スレッド要約・受信トレイトリアージ | 8分 | 売上高反転メールスレッドを要約し、4つのOutlookスレッドにまたがる最近の Meridian 決算前レビューメールを相互照合する。 |
-| Stage 2 — CopilotによるOutlook下書き作成・表現指導 | 10分 | `/` を使ってエグゼクティブブリーフィングを参照し、委員会返信を下書きし、意図的に強い表現の草稿を指導する。 |
-| Stage 3 — Copilotで予定作成 | 6分 | 与信委員会スレッドから30分の事前調整会議の下書きを保存し、参加者と証跡ゲートを手動で確認する。 |
+| Stage 2 — CopilotによるOutlook下書き作成・表現指導 | 9分 | `/` を使ってエグゼクティブブリーフィングを参照し、委員会返信を下書きし、意図的に強い表現の草稿を指導する。 |
+| Stage 3 — Outlookカレンダー & Schedule with Copilot | 10分 | 3A～3Dを使用して、保存のみの30分事前調整会議、アジェンダ、個人カレンダーアクション、スロットプレビュー、任意の自動化を下書きする。 |
 | Stage 4 — Teams チャンネル Catch-Up・引用監査 | 10分 | 2つのTeamsチャンネルで選択した複数返信のディスカッションを開き、ワークスペース全体を要約するのではなく引用を確認する。 |
-| Stage 5 — Teams 作成ボックスでの書き換え・エスカレーション投稿 | 8分 | Teams 作成ボックスで雑然としたエスカレーションメモを書き直し、基準データを変更しない。 |
-| Stage 6 — クロスアプリ統合・最終レビュー | 12分 | 4つのOutlookスレッド、3つのTeamsチャンネル、提供されたSharePoint資産を統合し、委員会向け事前資料とアクションマトリックスを作成する。 |
-| **合計** | **60分** | **6 + 8 + 10 + 6 + 10 + 8 + 12 = 60分。** |
+| Stage 5 — Teams 作成ボックスでの書き換え・エスカレーション投稿 | 7分 | Teams 作成ボックスで雑然としたエスカレーションメモを書き直し、基準データを変更しない。 |
+| Stage 6 — クロスアプリ統合・最終レビュー | 11分 | 4つのOutlookスレッド、3つのTeamsチャンネル、提供されたSharePoint資産を統合し、委員会向け事前資料とアクションマトリックスを作成する。 |
+| **合計** | **60分** | **5 + 8 + 9 + 10 + 10 + 7 + 11 = 60分。** |
+
+**Stage 3のサブパート：** **3A** Email → Meeting Draft、**3B** Calendar Event FormでContext IQを使用したアジェンダ、**3C** 個人のFocus Timeとプレビューのみのスロット検索、**3D** Auto-Rescheduleと確認カードのみのCalendar Instructions。
 
 ## 任意拡張
 
 ### 任意 A — Teams Live Meeting Copilot & Intelligent Recap
 
-Stage 3 の会議に、次の60秒の2名ロールスクリプトを組み合わせます。
+Live Transcriptionを有効にした、**別のプライベートでスケジュール済みのTeamsデモ会議**を使用します。主催者と全参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。これは、Stage 3の未送信下書き、Teamsチャンネル会議、またはアドホック通話ではありません。
 
-1. **発表者：** Meeting Copilot に、これまでに議論された判断、未完了ゲート、担当者を表示するよう依頼する。
-2. **パートナー：** 「確認済みの情報、未検証の情報、担当者がいない項目は何か」といったフォローアップ質問に回答する。
-3. **双方：** ブリッジ融資の境界を確認する。条件付き SGD 18.0M の60日ブリッジ融資を推奨案とし、SGD 7.0M を保留し、SGD 25.0M の更新を承認済みとして表現しない。
+この会議は、Teams AI summary/Recapの閾値を満たすため、**最低5分以上**にします。会議中は、live **Meeting Copilot**を使用した60秒の2名スクリプトを実行し、判断、未完了ゲート、担当者、次のアクションを明らかにします。45～60秒ではlive Meeting Copilotにowner/next-action項目のみを尋ね、ライブ中にRecapの確認は行いません。Recapの確認は厳密に会議終了後に行います。
 
-Stage 3で作成した会議を開き、Live Transcriptionを有効にして、60秒の2名リハーサルを実施します。カレンダーまたは会議チャットの取り込みを待ちません。講師が説明する前に、テナントで Teams 会議の文字起こしと Meeting Copilot が許可されていることを確認します。
+会議終了後、Recap成果物が利用可能になったら、**Teams Intelligent Recap**を確認します。授業前に**Recording（録画）**を有効にし、共有ファイルがPresenterからアクセス可能であることを確認します。続いて、New OutlookまたはOutlook on the webで、同じ**過去のイベントをOutlookカレンダーで開き**、会議要約、文字起こし、録画、共有ファイルリンクを含む**Outlook Calendar Meeting Recap**を表示します。公式な対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
+
+講義前に、テナントでTeams会議の文字起こしとMeeting Copilotが許可されていることを確認します。
 
 ### 任意 B — 任意のセルフサービス テナントシード（`M365DataGenerator`）
 
@@ -90,13 +93,21 @@ Stage 3で作成した会議を開き、Live Transcriptionを有効にして、6
 
    既存の binding を使用します。Persona エントリに `profile` または `managerRef` を追加せず、既存テナントアカウントを変更または置換しないでください。実行に成功した後、Presenter UI で実際のメール、Teams、SharePoint、ブック、リストの再読込を確認します。シード結果だけでは Copilot UI の準備完了を証明できません。
 
+### 任意 C — Outlook カレンダー Meeting Prep（`Prepare for your meeting with Copilot`）
+
+前提：発表者がアクセスできる、**すでに予定済みで事前確認済みの今後の1対1または内容の多いデモ会議**を使用します。主催者と参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。共有デモアカウントへの招待送信は行わず、未送信の下書きではInsightsはトリガーされません。クラス前に、**Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings** を確認します。
+
+New OutlookまたはOutlook on the webで予定済みの会議イベントを開きます。上部の **Prepare for this meeting** Insightsカードで、Overview、Tasks、Actions、Recap、Topics、関連するメール／文書を確認します。カードの残りを展開するには **Show more** をクリックし、Copilot Chatで準備を続けるには **suggested prompt（提案プロンプト）** を選択します。
+
+フォールバック：proactive Insightsが利用できない、またはインデックス未取得の場合は、イベントから直接Copilot Chatで準備します（Prompt #25）。これは明確にフォールバックであり、Chatフォールバックはproactive Calendar Insightsカードが動作する証拠ではありません。
+
 ## デモの成果
 
 終了時に、発表者／チームは次を作成します。
 
 - 上位5件の決算前例外、正確なコベナンツ比較、ER-01期限の不一致を示す引用付きOutlook受信トレイ／スレッド要約。
 - 条件付き SGD 18.0M ブリッジ融資を維持し、残り SGD 7.0M を保留する、未送信の委員会返信。
-- 参加者、件名、証跡ゲートを手動で確認した、保存のみの会議下書き。
+- 参加者、件名、証跡ゲートを手動で確認した、保存のみの会議下書き。また、個人の0-attendee Focus Timeブロック、プレビューのみのスロット確認、任意の自動再スケジュール／確認カードのみのCalendar Instructions。
 - 確認済み事実、未検証の発言、担当者不在を分離する、引用監査済みのTeams Catch-Up。
 - ステータスラベルと名前付き次のアクションを含む、未送信のTeamsエスカレーション要約。
 - 提供されたOutlook、Teams、SharePointソースに基づく、1ページの 18 Dec Credit Committee Pre-Read & Action Matrix。

@@ -16,13 +16,19 @@
 
 ## 準備
 
+**5分 · ワークスペース、Copilot アクセス権、7-part prompt formula**
+
 1. 発表者と受講者が、**New Outlook または Outlook on the web** と **Microsoft Teams** で M365 Copilot にアクセスできることを確認します。
 2. 提供された Meridian Credit & Audit Workspace を開きます。SharePoint ファイル、`Evidence Request Tracker`、`Credit Committee Decision Log`、3つのデータブックにアクセスできることを確認します。
 3. ラボと並べて[プロンプトパック](./prompt-pack.md)を開きます。7要素のプロンプト構成を使用します：`[役割]として振る舞ってください。[ソース／スレッド／チャンネル]を使用して[タスク]を実行してください。[重要事項]に重点を置いてください。[形式]で回答してください。[長さ／トーン／対象読者]を維持してください。引用を示してください。`
 4. 全体を通して3つの習慣を使用します：**正確なソースを確認する · ステータスラベルを保持する · 発表前に検証する**。
 
 > [!IMPORTANT]
-> このラボでは、意図的に未送信の下書きと未投稿の要約を使用します。**SendまたはPostを押さず、メール返信と会議招待は草稿（Save draft）のみとして保存してください。**
+> このラボでは、意図的に未送信の下書きと未投稿の要約を使用します。
+>
+> - 複数参加者のメール返信と会議招待（Stage 2、3A、3B、3Cスロット検索）は、**Save draft / プレビューのみ**で、共有デモアカウントには送信しません。
+> - 個人の0-attendeeカレンダーブロック（3C Focus Timeと3D Auto-Rescheduleテスト）は、発表者自身のプライマリカレンダーにのみ保存します。招待は送信せず、必要に応じて授業後にテストブロックを削除します。
+> - Calendar Instructions（3D）はCopilot確認カードで停止し、**Approveをクリックしません**。Settingsは読み取り専用で確認します。
 
 ## Stage 1 — Outlook スレッド要約・受信トレイトリアージ
 
@@ -76,7 +82,7 @@
 
 ## Stage 2 — CopilotによるOutlook下書き作成・表現指導
 
-**10分 · 18 Dec Credit Committee Alignment メールスレッド**
+**9分 · 18 Dec Credit Committee Alignment メールスレッド**
 
 ### A. SharePointブリーフィングを使用したCopilotによる下書き作成
 
@@ -127,15 +133,19 @@
 
 </details>
 
-## Stage 3 — Copilotで予定作成
+## Stage 3 — Outlook カレンダー & Schedule with Copilot
 
-**6分 · New Outlook または Outlook on the web → 18 Dec Credit Committee Alignment メールスレッド**
+**10分 · 3A Email → 3B～3Dカレンダーワークフローのハイライト**
+
+既定の10分進行では、**3Aと、選択した3B～3Dのハイライト1～2件**を実行します。十分にリハーサル済みの場合のみ、完全な3A～3Dシーケンスを実行します。3Dを選択する場合は、まず3Cを完了するか、発表者自身のプライマリカレンダーに事前作成して検証済みの0-attendee個人Focus Timeブロックを用意します。Calendar Instructionsは単独で実行できます。
+
+### 3A. Email → Meeting Draft（`Schedule with Copilot`）
+
+3Aは **18 Dec Credit Committee Alignment** メールスレッドから開始し、件名、参加者、添付コンテキストを取り込みます。3BはOutlookカレンダーから直接開始します。
 
 1. **New Outlook または Outlook on the web** を開きます。
-2. **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** メールスレッドから **Schedule with Copilot** を使用します。会議作成画面がスレッドを読み取れない場合のみ、空のカレンダー項目から開始しないでください。
-   最初にボタンをクリックして会議ウィンドウを開き、その会議ウィンドウ内の Copilot アジェンダ支援フィールドにアジェンダ最適化プロンプトを貼り付けます。
-3. Copilotにスレッド参加者、件名、提案された30分の事前調整アジェンダを取り込ませます。
-4. 件名、参加者、時刻、ER-01～06の証跡ゲート、委員会の判断境界を手動で確認します。
+2. **18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge** メールスレッドを開きます。
+3. **Schedule with Copilot** を使用します。最初にクリックして会議ウィンドウを開き、会議ウィンドウ内のCopilotアジェンダ支援フィールドにアジェンダプロンプトを貼り付けます。
 
 **メインプロンプト**
 
@@ -149,26 +159,73 @@
 参加者、期限、担当者には委員会スレッドとSharePoint Evidence Request Trackerのみを使用してください。ER-01の期限不一致、ER-04とER-05はUnassigned、ER-06は共有プロファイルの統制ゲートとして表示してください。委員会記録を融資枠承認と分離してください。
 ```
 
-**状態／安全確認**
+件名、参加者、時刻、ER-01～06の証跡ゲートを手動で確認します。
 
-- **下書きを保存 — 送信しないでください。**
-- 共有デモアカウントへ会議招待を送ったり、誤った判断部屋を予約したりしないでください。
-- ER-01～06に対する各期限を手動で確認します。
-  - ER-01：トラッカーでは 18 Dec 2026, 12:00 SGT。メール不一致は 17 Dec 2026, 17:00 SGT。
-  - ER-02：17 Dec 2026, 15:00 SGT — Partial。
-  - ER-03：17 Dec 2026, 17:00 SGT — Open。
-  - ER-04：18 Dec 2026, 09:00 SGT — Blocked、Unassigned。
-  - ER-05：TBD — Open、Unassigned。
-  - ER-06：17 Dec 2026, 12:00 SGT — Partial。
+- ER-01：トラッカーでは 18 Dec 2026, 12:00 SGT、メール上の競合は 17 Dec 2026, 17:00 SGT。
+- ER-02：17 Dec 2026, 15:00 SGT — Partial。
+- ER-03：17 Dec 2026, 17:00 SGT — Open。
+- ER-04：18 Dec 2026, 09:00 SGT — Blocked、Unassigned。
+- ER-05：TBD — Open、Unassigned。
+- ER-06：17 Dec 2026, 12:00 SGT — Partial。
+
+**下書きを保存 — 送信しないでください。** 共有デモアカウントへ会議招待を送ったり、誤った判断部屋を予約したりしないでください。3Aでは、**Send のドロップダウン矢印 → Save as draft**を使用し、**Send**は押しません。
+
+### 3B. Calendar Event Form（`Auto draft an agenda` + `/` Context IQ & Tone/Length）
+
+シード済みカレンダーイベントは不要です。既存のSharePointアセット `/Meridian_PreClose_Executive_Briefing.docx` を使用します。
+
+1. New OutlookまたはOutlook on the webで **Calendar → New event** を開きます。
+2. 最初に会議タイトルとデモ参加者を入力します。これは**Auto draft an agenda**を表示するために必要です。
+3. イベント説明欄で、**Alt+I**またはCopilotアイコンを使用してCopilotを開きます。
+4. **Auto draft an agenda**を選択し、`/`を入力して `/Meridian_PreClose_Executive_Briefing.docx` を選択します。
+5. アジェンダを調整し、**Adjust the tone or length**を実演します：**Make it shorter**、**Make it longer**、**Change Tone**。
+6. 結果を `< Previous` と `Next >` で確認し、選択したアジェンダをイベント説明欄に挿入するには **Keep it** を選択します。挿入しない場合は **Discard** を選択します。
+7. 会議下書きを保持するには、**Send のドロップダウン矢印 → Save as draft**を使用します。**Send**は押しません。
+
+複数参加者の招待はプレビュー／下書き状態に保ち、共有デモアカウントには送信しません。
+
+### 3C. Copilot Chat in Calendar（`Chat-Assisted Scheduling` & Focus Time）
+
+Outlookカレンダーで**Copilot Chat**を開きます。
+
+1. 発表者自身のプライマリカレンダーに、Meridian ER-01～06を確認するための**個人45分Focus Time**イベントを設定します。このブロックは**0 attendees**で、招待は送信しません。
+2. Copilotにfree/busyを確認させ、ER-01の期限不一致を調整するために**Lee GuとLidia Holloway**の30分スロットを最大2名まで提案させます。提案スロットはプレビューのみで、送信しません。
+
+0-attendeeブロックは発表者自身のプライマリカレンダーでのみ使用し、共有アカウントの参加者を追加しません。
+
+### 3D. Calendar Automation（`Automatically Reschedule` & `Calendar Instructions`）
+
+**Automatically Reschedule Events**
+
+このハイライトには、まず3Cを完了するか、発表者自身のプライマリカレンダーに事前作成して検証済みの0-attendee個人Focus Timeブロックを用意する必要があります。Calendar Instructionsは単独で実行できます。
+
+1. 発表者自身のプライマリカレンダーで、3Cで保存した個人の0-attendee Focus Timeブロック、または事前作成して検証済みの0-attendee個人Focus Timeブロックを開き、イベント時間が5時間以下であることを確認します。
+2. **If conflicts arise, let Copilot reschedule this event**を有効にします。
+3. 許容可能な曜日／時刻を設定し、open fallback slotを残したまま、**最初に保存**します。
+4. たとえば `Urgent 18 Dec Pre-Close Prep` という競合する個人**Busy**イベントを同じ時刻に設定します。
+5. CopilotがFocus Timeブロックを自動移動し、**Outlook Notifications pane**に移動ログを記録することを確認します。
+
+公式な対象範囲は個人または1対1のイベントのみで、Busy/OOF競合のみです。Tentative競合は対象外です。必要に応じて授業後に個人テストブロックを削除します。
+
+**Calendar Instructions**
+
+1. Copilot Chatで自然言語ルールを1つ入力します。たとえば、空いているときにPatti FernandezからのCredit Committee招待を自動承認するルールや、件名が `Weekly Status` のフォロー会議に適用するルールです。
+2. Copilot確認カードで停止し、**Approveをクリックしません**。
+3. **Settings → Copilot → Calendar instructions**を読み取り専用で確認します。
+
+ルールを後で削除しても、すでにトリガーされたアクションは取り消されません。授業前にテナントのロールアウト状況を確認します。
 
 <details>
 <summary><strong>確認例 — Stage 3 の正解データ</strong></summary>
 
 - **ソーススレッド：** 件名 `18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge`。
-- **会議時間：** 30分。
+- **3Aの会議時間：** 30分。
 - **主な参加者：** Patti Fernandez（Credit Chair）、Lee Gu（Credit Lead）、Lidia Holloway（Financial Controller）、Pradeep Gupta（Credit Analyst）、Megan Bowen（Relationship Lead）。発表者は Engagement Coordinator を務めます。
 - **アジェンダ：** コベナンツ再計算、Top 5例外、ERの担当者と期限調整、ERP／共有プロファイルゲート、担保ヘアカットと借入ベース、ブリッジ融資条件と保留トランシェ。
 - **未送信の結果：** 参加者と証跡ゲートを手動で確認した会議下書き。
+- **3Bの結果：** `/Meridian_PreClose_Executive_Briefing.docx`に基づく、保存のみまたは破棄したカレンダーアジェンダ。会議招待は送信しません。
+- **3Cの結果：** 個人の45分0-attendee Focus Timeブロックと、Lee GuおよびLidia Holloway向けのプレビューのみのスロット提案。
+- **3Dの結果：** 任意の個人ブロック再スケジュールと、承認クリックなしの確認カードのみのCalendar Instructions。
 - **承認主張なし：** 委員会が検討するのは条件付き60日SGD 18.0Mブリッジ融資であり、SGD 25.0Mの更新を承認しません。
 
 </details>
@@ -248,7 +305,7 @@ Confirmed、Inferred、Assumed、Conflicting、Unresolvedを使用してくだ�
 
 ## Stage 5 — Teams 作成ボックスによる書き換え・エスカレーション投稿
 
-**8分 · `General`チャンネル**
+**7分 · `General`チャンネル**
 
 次の意図的に雑然としたメモをTeams作成ボックスに貼り付けます。
 
@@ -298,7 +355,7 @@ Teams作成ボックス内だけで書き直してください。すべての正
 
 ## Stage 6 — クロスアプリ統合・最終レビュー
 
-**12分 · M365クロスアプリチャットでのTeams Copilot**
+**11分 · M365クロスアプリチャットでのTeams Copilot**
 
 Teamsで、M365向けの**Copilot**を開き、クロスアプリ統合プロンプトを1つ実行します。次を対象にします。
 
@@ -365,7 +422,9 @@ Teamsで、M365向けの**Copilot**を開き、クロスアプリ統合プロン
 
 ## 任意拡張 A — 60秒 Live Teams Meeting Copilot & Recap
 
-Stage 3で作成した会議下書きを開き、Live Transcriptionを開始して60秒の現場リハーサルを行います。カレンダーまたは会議チャットの取り込みを待つ必要はありません。開始前に、テナントでTeams文字起こしとMeeting Copilotが許可されていることを確認してください。
+Live Transcriptionを有効にした**別のプライベートでスケジュール済みのTeamsデモ会議**を使用します。主催者と全参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。これは、Stage 3の未送信下書き、Teamsチャンネル会議、またはアドホック通話ではありません。
+
+この会議は、Teams AI summary/Recapの閾値を満たすため、**最低5分以上**にします。会議中は、live **Meeting Copilot**を使用した60秒の2名スクリプトを実行し、判断、未完了ゲート、担当者、次のアクションを明らかにします。Recapの確認は厳密に会議終了後に行います。セッション前に、テナントでTeams文字起こしとMeeting Copilotが許可されていることを確認します。
 
 ### 60秒の2名スクリプト
 
@@ -374,7 +433,7 @@ Stage 3で作成した会議下書きを開き、Live Transcriptionを開始し�
 | 0～15 | 「Meeting Copilotに、この会議での判断と未完了証跡ゲートを表示して」と依頼する。 | 「出力をそのまま受け入れず、各項目をERトラッカーと照合する。」 |
 | 15～30 | 「ER-01の期限不一致と、ER-04およびER-05の担当者を尋ねる。」 | 「Unassigned／TBDは統制済みではなく未解決であると指摘する。」 |
 | 30～45 | 「担保結果とブリッジ／保留トランシェの区別を尋ねる。」 | 「正確な境界を繰り返す：SGD 18.0Mは条件付き、SGD 7.0Mは保留。」 |
-| 45～60 | 「Recapに担当者と次のアクション項目のみを求める。」 | 「承認主張や完全更新の約束をせずに締める。」 |
+| 45～60 | 「live Meeting Copilotに担当者とnext-action項目のみを尋ねる。」 | 「ライブでRecapを確認せず、承認主張と完全更新の約束なしで締める。」 |
 
 ### Meeting Copilot／Recapプロンプト
 
@@ -390,8 +449,35 @@ Stage 3で作成した会議下書きを開き、Live Transcriptionを開始し�
 委員会の境界を要約してください。SGD 25.0Mは承認済みではなく、条件付きブリッジ融資は60日間のSGD 18.0Mであり、SGD 7.0Mは引き続き保留されています。調整後借入ベースSGD 17.8Mとの差額であるSGD 0.2Mを確認し、次のアクションを一覧にしてください。
 ```
 
-**3. Intelligent Recap**
+**3. 会議後 — Intelligent Recap / Outlook Calendar Recap**
 
 ```text
 判断、担当者、期限、ステータス、ソース引用、委員会への影響を含む、証跡に基づく要約を作成してください。条件付きブリッジ融資または未解決のERゲートを承認に変換しないでください。完全更新とブリッジ融資の区別を保持してください。
 ```
+
+会議終了後、Recap成果物が利用可能になったら、
+
+1. **Teams Intelligent Recap**を確認します。
+2. New OutlookまたはOutlook on the webで、**Outlookカレンダーの同じ過去のイベント**を開きます。
+3. カレンダーから会議要約、文字起こし、録画、共有ファイルリンクを含む**Outlook Calendar Meeting Recap**を表示します。
+4. 録画を表示する場合は、この会議の録画を開始するか自動録画を有効にし、結果の録画がPresenterとして開いて再生できることを確認します。録画を表示しない場合はデモから録画を省略し、共有ファイルがPresenterからアクセス可能であることを確認します。この確認は、このTeams会議にのみ使用します。公式な対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
+
+## 任意拡張 C — Outlook カレンダー Meeting Prep（`Prepare for your meeting with Copilot`）
+
+**前提**
+
+- 発表者がアクセスできる、**すでに予定済みで事前確認済みの今後の1対1または内容の多いデモ会議**を使用します。
+- 主催者と参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。
+- 共有デモアカウントへの招待は送信しません。未送信の下書きではInsightsはトリガーされません。
+- クラス前に、**Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings**を確認します。
+
+**操作手順**
+
+1. New OutlookまたはOutlook on the webで予定済みの会議イベントを開きます。
+2. 上部の**Prepare for this meeting** Insightsカードを確認します。
+3. Overview、Tasks、Actions、Recap、Topics、関連するメール／文書を確認します。
+4. カードの残りを展開するには**Show more**をクリックし、Copilot Chatで準備を続けるには**suggested prompt（提案プロンプト）**を選択します。
+
+**フォールバック**
+
+proactive Insightsが利用できない、またはインデックス未取得の場合、イベントで直接**Copilot Chat prep**を使用します。フォールバックにはPrompt #25のみを使用します。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではありません。

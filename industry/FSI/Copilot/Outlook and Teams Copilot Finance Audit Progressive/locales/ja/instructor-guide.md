@@ -13,20 +13,25 @@
 - セッション前に[プロンプトパック](./prompt-pack.md)からプロンプトを1つ実行し、正常なCopilot結果をフォールバック用に開いたままにします。
 - ER-01の期限不一致、5つの例外グループ、完全更新とブリッジ融資の表現をリハーサルします。
 - メインの60分手順では、すべての送信、投稿、会議招待アクションを無効のままにします。
+- 複数参加者のメール返信と会議招待（Stage 2、3A、3B、3Cスロット検索）は、**Save draft／プレビューのみ**で、共有デモアカウントには送信しません。
+- 個人の0-attendeeカレンダーブロック（3C Focus Timeと3D Auto-Rescheduleテスト）は、発表者自身のプライマリカレンダーにのみ保存し、招待は送信しません。必要に応じて授業後にテストブロックを削除します。
+- Calendar Instructions（3D）はCopilot確認カードで停止し、**Approveをクリックしません**。Settingsは読み取り専用で確認し、授業前にテナントのロールアウト状況を確認します。
+- 任意Aと任意Cでは、プライベートなスケジュール済みTeamsデモ会議と、すでにスケジュール済みの今後の会議のいずれも、主催者と参加者に承認済みの非共有デモIDのみを使用するよう事前確認します。共有デモアカウントを含む会議は再利用しません。
+- 任意Cでは、Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settingsを確認し、予定済みで事前確認済みの今後の1対1または内容の多いデモ会議を用意します。
 
 ## 推奨する60分の進行表
 
 | 時間 | 所要時間 | フェーズ | 重点 |
 | --- | --- | --- | --- |
-| 0～6分 | 6分 | 準備 | 歓迎、Meridian決算前ストーリー、Outlook／Teams／SharePointアクセス確認、7要素のプロンプト構成。 |
-| 6～14分 | 8分 | Stage 1 | 売上高反転のSummary by Copilot、18通のメールトリアージ、Top 5／ER-01正解データ。 |
-| 14～24分 | 10分 | Stage 2 | `/`参照エグゼクティブブリーフィング下書きと、強い表現の草稿に対するCoaching by Copilot。 |
-| 24～30分 | 6分 | Stage 3 | Schedule with Copilot。30分の下書きを保存し、ER-01～06を手動で確認する。 |
-| 30～40分 | 10分 | Stage 4 | `Audit-and-Exceptions`と`Collateral-and-IT-Controls`で選択したCatch-Upディスカッション、引用監査。 |
-| 40～48分 | 8分 | Stage 5 | `General`で雑然としたメモを書き換えて調整し、未送信の基準を維持する。 |
-| 48～60分 | 12分 | Stage 6 | Teams M365クロスアプリ統合、12月18日事前資料・アクションマトリックス、最終レビュー。 |
+| 0～5分 | 5分 | 準備 | 歓迎、Meridian決算前ストーリー、Outlook／Teams／SharePointアクセス確認、7要素のプロンプト構成。 |
+| 5～13分 | 8分 | Stage 1 | 売上高反転のSummary by Copilot、18通のメールトリアージ、Top 5／ER-01正解データ。 |
+| 13～22分 | 9分 | Stage 2 | `/`参照エグゼクティブブリーフィング下書きと、強い表現の草稿に対するCoaching by Copilot。 |
+| 22～32分 | 10分 | Stage 3 | 3A meeting draftと、選択した3B～3Dカレンダーアジェンダ、Focus Time、スロット、自動化ハイライト。 |
+| 32～42分 | 10分 | Stage 4 | `Audit-and-Exceptions`と`Collateral-and-IT-Controls`で選択したCatch-Upディスカッション、引用監査。 |
+| 42～49分 | 7分 | Stage 5 | `General`で雑然としたメモを書き換えて調整し、未送信の基準を維持する。 |
+| 49～60分 | 11分 | Stage 6 | Teams M365クロスアプリ統合、12月18日事前資料・アクションマトリックス、最終レビュー。 |
 
-任意 A と B は余剰時間または持ち帰り課題として使用します。60分のコア手順を延長しないでください。
+任意 A、B、C は余剰時間または持ち帰り課題として60分コア手順の外で使用します。コア手順を超過させないでください。
 
 ## Meridian の決算前ストーリー — 1分の台本
 
@@ -54,6 +59,7 @@
 - **説明：** これは完全なFYのExcelブックではなく、単独の決算前レビューです。正解ソースは `scenario.json`で、発表者はCopilot出力を正確なメール、Teams返信、SharePoint項目と比較します。
 - **質問：** 「全員が New Outlook または Outlook on the web、Teams、Meridian Credit & Audit Workspaceを開けますか。」
 - **注意：** 発表者が既存アカウントを誤って変更していないことを確認します。Send／Postを無効にしたまま、テナント基準を変更せずにCopilot結果をテストします。
+- **注意：** 共有アカウントの返信と招待は下書き／プレビュー状態に保ちます。
 
 ### Stage 1 — Outlook スレッド要約・受信トレイトリアージ
 
@@ -67,11 +73,15 @@
 - **質問：** 「非難的なメモを、証跡を求めつつ判断境界を保持する表現へどう書き換えますか。」
 - **注意：** 意図的に強い草稿は、Tone、Reader Sentiment、Clarityを示すためだけに使用します。下書き保存状態を維持し、指導後の書き換えにSGD 0.2Mの借入ベース差を含めて確認します。
 
-### Stage 3 — Copilotで予定作成
+### Stage 3 — Outlook カレンダー & Schedule with Copilot
 
-- **説明：** New Outlook または Outlook on the web を使用します。12月18日の委員会調整メールスレッドから開始し、Schedule with Copilotで既存の件名と参加者を使用して30分の下書きを作成します。
-- **質問：** 「正確なアジェンダは何で、ER-01～06のうちどれがOpen、Partial、Blocked、Unassignedですか。」
-- **注意：** 下書き保存のみ行います。会議オーナーを示す前に、ER-01の競合する期限タイムスタンプを照合します。共有デモアカウントから招待を送信しないでください。
+- **説明：** 既定では10分で3Aと選択した3B～3Dハイライト1～2件を実行します。シーケンスが安定している場合のみ、リハーサル済みの完全な3A～3Dを実行します。3Dを選択する場合は、まず3Cを完了するか、発表者自身のプライマリカレンダーに事前作成して検証済みの0-attendee個人Focus Timeブロックを用意します。Calendar Instructionsは単独で実行できます。
+- **3A — Email → Meeting Draft：** 18 Dec Credit Committee Alignmentメールスレッドから開始します。Schedule with Copilotが件名、参加者、スレッドコンテキストから30分の下書きを作成します。ER-01～06を手動で照合し、下書きとして保存するだけにします。**Send のドロップダウン矢印 → Save as draft**を使用し、**Send**は押しません。
+- **3B — Calendar Event Form：** Calendar → New eventから直接開始します。最初に会議タイトルとデモ参加者を入力します。これはAuto draft an agendaを表示するために必要です。説明欄のCopilotを開き、Auto draft an agendaを選択し、`/`で `/Meridian_PreClose_Executive_Briefing.docx` を選択して調整します。tone/lengthコントロールを表示します。選択したアジェンダをイベント説明欄に挿入するには **Keep it** を選択し、挿入しない場合は **Discard** を選択します。下書きを保持するには、**Send のドロップダウン矢印 → Save as draft**を使用し、**Send**は押しません。
+- **3C — Copilot Chat in Calendar：** 発表者自身のプライマリカレンダーで、ER-01～06を確認するための45分0-attendee個人Focus Timeイベントを設定します。続いてER-01の競合を調整するLee GuとLidia Hollowayの30分スロットをプレビューします。送信しません。
+- **3D — Calendar Automation：** Automatically Reschedule Eventsには、まず3Cを完了するか、発表者自身のプライマリカレンダーに事前作成して検証済みの0-attendee個人Focus Timeブロックが必要です。発表者自身のプライマリカレンダーで、3Cで保存したブロック、または事前作成して検証済みの0-attendee個人Focus Timeブロックを開き、Automatically Reschedule EventsとBusy/OOF競合処理を個人または1対1の範囲で有効にし、許容曜日／時刻とopen fallback slotを設定し、保存してから競合する個人Busyイベントに対して移動を実演します。移動とログを**Outlook Notifications pane**で確認します。Calendar Instructionsは単独で実行でき、確認カードで停止し、Approveをクリックしません。Settingsは読み取り専用で確認します。
+- **質問：** 「どの3A～3Dアクションが下書き／プレビューのまま、どの個人カレンダーアクションが発表者のプライマリカレンダーに留まりましたか。」
+- **注意：** 会議オーナーを示す前に、ER-01の競合する期限タイムスタンプを照合します。共有アカウント招待を送信したり、3C/3Dの個人ブロックに招待を追加したりしません。公式なAuto-Reschedule対象にTentative競合は含まれず、個人/1対1のみです。Busy/OOF競合が対象です。
 
 ### Stage 4 — Teams チャンネルCatch-Up・引用監査
 
@@ -93,10 +103,18 @@
 
 ### 任意 A — Live Teams Meeting Copilot & Recap
 
-- **説明：** Stage 3で作成した会議下書きを開き、Live Transcriptionを開始します。60秒の2名スクリプトを実行し、Meeting CopilotとRecapを証跡に基づく形に保ちます。カレンダーまたは会議チャット取り込みを待ちません。
-- **注意：** セッション前に、テナントでTeams会議文字起こしとMeeting Copilotが許可されていることを確認します。
-- **質問：** 「モデルが現在確認できることは何で、フォローアップに回すべきことは何ですか。」
+- **説明：** Live Transcriptionを有効にした別のプライベートでスケジュール済みのTeamsデモ会議を使用します。主催者と全参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。これは、Stage 3の未送信下書き、Teamsチャンネル会議、アドホック通話ではありません。会議はTeams AI summary/Recapの閾値を満たすため最低5分以上にします。60秒の2名スクリプトをlive Meeting Copilotで実行し、判断、未完了ゲート、担当者、次のアクションを明らかにします。45～60秒ではowner/next-action項目のみを尋ね、ライブ中にRecapを確認しません。Recapの確認は厳密に会議終了後に行います。
+- **注意：** セッション前に、テナントでTeams会議文字起こしとMeeting Copilotが許可されていることを確認します。ライブ会議アクションとしてRecapの確認を依頼しません。
+- **質問：** 「live Meeting Copilotがlive証跡から確認できる担当者またはnext-action項目は何で、どれが未解決のままですか。」
+- **会議後：** 会議終了後、Recap成果物が利用可能になったらTeams Intelligent Recapを確認します。録画または共有ファイルリンクを表示する場合は、授業前に**Recording（録画）**を有効にし、共有ファイルがPresenterからアクセス可能であることを確認します。続いて、New OutlookまたはOutlook on the webで、同じ過去のイベントをOutlookカレンダーに開き、会議要約、文字起こし、録画、共有ファイルリンクを含むMeeting Recapを表示します。対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
 - **注意：** Recapは融資枠を承認したり、証跡を検証したりしません。推奨案、条件付き承認、保留SGD 7.0Mの解放を区別する必要があります。
+
+### 任意 C — Outlook カレンダー Meeting Prep（`Prepare for your meeting with Copilot`）
+
+- **前提：** 発表者がアクセスできる、すでに予定済みで事前確認済みの今後の1対1または内容の多いデモ会議を使用します。主催者と参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。共有デモアカウントへの招待送信は行わず、未送信の下書きではInsightsはトリガーされません。授業前に、Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settingsを確認します。
+- **説明：** New OutlookまたはOutlook on the webで予定済みの会議イベントを開き、上部の**Prepare for this meeting** Insightsカードを確認します。
+- **注意：** Overview、Tasks、Actions、Recap、Topics、関連するメール／文書を確認します。カードの残りを展開するには**Show more**を使用し、Copilot Chatで準備を続けるには**suggested prompt（提案プロンプト）**を選択します。
+- **フォールバック：** proactive Insightsが利用できない、またはインデックス未取得の場合、イベントから直接Copilot Chatで準備します（Prompt #25）。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではないことを明確にします。
 
 ## 既存テナントに関する注記
 
