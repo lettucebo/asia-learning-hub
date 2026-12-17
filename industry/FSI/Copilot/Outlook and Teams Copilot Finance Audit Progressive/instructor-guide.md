@@ -24,7 +24,6 @@
 | 24–30 min | 6 min | Stage 3 | Schedule with Copilot; save a 30-minute draft and manually verify ER-01–06. |
 | 30–40 min | 10 min | Stage 4 | Selected Catch-Up discussions in `Audit-and-Exceptions` and `Collateral-and-IT-Controls`; citation audit. |
 | 40–48 min | 8 min | Stage 5 | Rewrite and adjust messy notes in `General`; retain the unsent baseline. |
-| 48–60 min | 12 min | Stage 6 | Teams M365 cross-app synthesis, 18 Dec Pre-Read & Action Matrix and final review. |
 
 Optional A and B are spare-time or take-home extensions. Do not let them overrun the 60-minute core path.
 
@@ -84,12 +83,6 @@ Optional A and B are spare-time or take-home extensions. Do not let them overrun
 - **Say:** Paste the messy notes only into the `General` channel compose box. Use Copilot Rewrite and Adjust → Concise/Professional, but do not replace the baseline by posting.
 - **Ask:** “Which rewrite keeps every amount and status label but avoids turning a Partial or Blocked evidence gate into readiness?”
 - **Watch for:** The rewrite must include exact ER owners/due dates and the conditional SGD 18.0M bridge. It must not use a readiness promise or a full-renewal announcement.
-
-### Stage 6 — Cross-App Synthesis & Final Review
-
-- **Say:** Use Teams M365 Copilot chat across four Outlook threads, three Teams channels and the SharePoint documents, workbooks and Lists. Produce one 18 Dec Pre-Read & Action Matrix.
-- **Ask:** “Which contradiction changes a committee decision, and which missing owner prevents a gate from closing?”
-- **Watch for:** Preserve the SGD 25.0M versus SGD 18.0M distinction, the SGD 17.8M base and SGD 0.2M gap, exact PCJ totals and both ER-01 timestamps. Require owner, due date and next action on every unresolved row.
 
 ### Optional A — Live Teams Meeting Copilot & Recap
 

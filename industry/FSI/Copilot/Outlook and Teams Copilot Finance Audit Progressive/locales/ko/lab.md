@@ -8,7 +8,7 @@
 | --- | --- |
 | 소요 시간 | 핵심 경로 **60분** |
 | 주요 애플리케이션 | New Outlook 또는 Outlook on the web; Microsoft Teams; 동일 M365 테넌트의 SharePoint |
-| 대상 | 간앱 신용, 재무 및 감사 데모를 진행하는 MTT |
+| 대상 | Outlook 및 Teams 신용, 재무 및 감사 데모를 진행하는 MTT |
 | 교육 라이선스 | 가상 데모 데이터로, 교육용으로만 사용 |
 
 > [!WARNING]
@@ -295,73 +295,6 @@ Inventory 28.9에서 unsigned in transit 2.3과 slow moving 4.1을 차감하면 
 | ER-05 | `… 미해결` / `Open`; Unassigned; 마감일 TBD. |
 | ER-06 | `… 미해결` / `Partial`; Diego Siciliani; 17 Dec 2026, 12:00 SGT. |
 | 시설 | `✓ 확인됨` 기준선: 전면 SGD 25.0M은 승인되지 않았습니다. 조건부 SGD 18.0M 60일 브리지를 권고하며 SGD 7.0M을 보유합니다. |
-
-</details>
-
-## Stage 6 — 간앱 종합 및 최종 검토
-
-**12분 · Teams의 M365 간앱 채팅에서 Copilot**
-
-Teams에서 M365용 **Copilot**을 열고 하나의 간앱 종합 프롬프트를 실행합니다. 다음을 모두 포함해야 합니다.
-
-- 네 개의 Outlook 스레드: 매출 취소 검토, 공급업체/지급 예외, 담보 및 ERP 접근, 2026년 12월 18일 위원회 조율.
-- 세 개의 Teams 채널: `General`, `Audit-and-Exceptions`, `Collateral-and-IT-Controls`.
-- SharePoint: `Meridian_PreClose_Executive_Briefing.docx`, `Meridian_IT_Access_and_Collateral_Review_Notes.docx`, `Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`, `Evidence Request Tracker`, `Credit Committee Decision Log`.
-
-**주요 프롬프트**
-
-```text
-신용위원회 서기로서 행동하세요. 네 개의 Outlook 스레드, 세 개의 Teams 채널 및 나열된 SharePoint 브리핑, 통합 문서와 목록 전체에서 모든 간채널 모순과 미해결 항목을 식별하세요. 1페이지 분량의 18 Dec Credit Committee Pre-Read & Action Matrix를 작성하세요. 각 행에 상태 레이블, 정확한 출처 인용, 노출액 또는 비율, 담당자, 마감일, 다음 조치 및 위원회 영향을 표시하세요. 전면 SGD 25.0M 갱신과 조건부 SGD 18.0M 60일 브리지를 구분하세요. 브리지가 승인되거나 준비되었다고 표현하지 마세요.
-```
-
-**후속 질문**
-
-```text
-위원회 의사결정 종속성 순서대로 페이지를 구성하세요. 약정, 다섯 개 예외 그룹, ER-01~06, ERP 통제 게이트, 담보 한도 및 보유 tranche 순입니다. PCJ와 ER 합계를 정확히 조정하세요. 마지막 열을 “Release / Hold / Escalate”로 만들고 17 Dec 2026, 17:00 SGT 대 18 Dec 2026, 12:00 SGT의 ER-01 충돌을 포함하세요. 각 인용을 정확한 이메일, Teams 게시물/답글 또는 SharePoint 항목으로 연결하세요.
-```
-
-**상태 / 안전**
-
-- 결과는 시설 승인서가 아니라 사전검토 자료 및 조치 매트릭스입니다.
-- `⇄ 상충됨`에는 충돌하는 두 타임스탬프 또는 입장 모두 포함해야 합니다.
-- `… 미해결`에는 담당자와 마감일을 포함해야 하며 “TBD”는 담당자가 아닙니다.
-- 최종 출력은 아래 정답과 대조하여 검토해야 합니다.
-
-<details>
-<summary><strong>확인 예시 — Stage 6 기준 데이터</strong></summary>
-
-**위원회 핵심**
-
-- **조건:** 2026년 12월 18일 사실만으로는 전면 SGD 25.0M 갱신이 승인되지 않았습니다.
-- **권장 통제 자세:** ER-01부터 ER-06 종료를 기다려 **60일 SGD 18.0M 브리지**를 검토하고 **SGD 7.0M을 보유**합니다.
-- **담보:** 조정 적격 차입 기반은 **SGD 17.8M**이며 브리지 한도는 이를 SGD 0.2M 초과합니다.
-- **상위 5개:** 합계 **SGD 2,074,750**입니다. 개별 그룹을 상계, 반올림 또는 대체하지 않습니다.
-
-| 위원회 종속 항목 | 상태 | 기준 데이터 | 다음 조치 |
-| --- | --- | --- | --- |
-| ICR | `⇄ 상충됨` / `✓ 확인됨` 지표 | 기준 3.2x → 조정 2.4x; 소프트 트리거 2.75x | Lidia Holloway와 Pradeep Gupta가 ER-01을 검증하고 lock 전에 재계산합니다. |
-| Current Ratio | `⇄ 상충됨` / `✓ 확인됨` 지표 | 기준 1.31x → 조정 1.19x; 최소 기준 1.25x | Lidia Holloway가 위원회 전에 운전자본을 조정합니다. |
-| DSO | `⇄ 상충됨` / `✓ 확인됨` 지표 | 58 → 63일; 최대 60일 | Lidia Holloway가 매출채권과 연체 처리를 검증합니다. |
-| PCJ-2612-01 | `… 미해결` | SGD 1,250,000; 2026년 12월 11일 23:48; ER-01 Open | 취소 지원 자료를 확보하고 마감일 충돌을 조정합니다. |
-| PCJ-2612-02 | `… 미해결` | SGD 450,000; 2026년 12월 9일 19:40; ER-02 Partial | Isaiah Langer가 재활성화 및 GRN 증빙을 완료합니다. |
-| PCJ-2612-03A/B | `… 미해결` | SGD 200,000; 2026년 12월 4일 23:01/23:03; ER-05 Open, Unassigned | 담당자를 지정하고 인보이스와 범위 확인 자료를 확보합니다. |
-| PCJ-2612-04 | `… 미해결` | SGD 99,900; 2026년 12월 7일 22:55; ER-03 Open | Lidia Holloway가 이사회 공개 자료와 금리 벤치마크를 확보합니다. |
-| PCJ-2612-05A-C | `… 미해결` | SGD 74,850; 2026년 12월 10일 21:10/21:12/21:14 | 통제 담당자가 연계 지침과 이중 승인 경로를 테스트합니다. |
-| ER-04 | `… 미해결` / `Blocked` | SGD 6.4M 재고 haircut; Unassigned; 마감 2026년 12월 18일 09:00 SGT | 담당자를 지정하고 aging 및 서명된 MY/TH 재고 실사표를 확보합니다. |
-| ERP / ER-06 | `… 미해결` / `Partial` | 지연된 권한 철회 및 `FIN_POST_SG02`; Diego Siciliani; 마감 2026년 12월 17일 12:00 SGT | 인증, 게시 및 이름 있는 운영자 증빙을 확보하고 통제 게이트를 유지합니다. |
-
-**ER 상태 요약**
-
-- ER-01: Open — Lidia Holloway — 트래커 마감 2026년 12월 18일 12:00 SGT; 이메일 충돌은 2026년 12월 17일 17:00 SGT.
-- ER-02: Partial — Isaiah Langer — 2026년 12월 17일 15:00 SGT.
-- ER-03: Open — Lidia Holloway — 2026년 12월 17일 17:00 SGT.
-- ER-04: Blocked — Unassigned — 2026년 12월 18일 09:00 SGT.
-- ER-05: Open — Unassigned — 마감 TBD.
-- ER-06: Partial — Diego Siciliani — 2026년 12월 17일 12:00 SGT.
-
-**위원회 산출물**
-
-페이지에는 권고, 조건부 승인 경계 및 보유 SGD 7.0M tranche에 대한 별도 해제 의사결정이 포함되어야 합니다. 브리지가 준비되었다거나 전면 시설이 승인되었다고 말하지 않습니다.
 
 </details>
 

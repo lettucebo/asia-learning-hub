@@ -10,15 +10,15 @@
 > [!NOTE]
 > `scenario.json` is the authoritative source of truth for this package (`instructor-guide.md`). This read-only preview of `data-files/m365-seed/` lets presenters and learners inspect the dataset without seeding an M365 tenant. All seeded demo content is in English (`en-US`) and preserved verbatim below for `lab.md` citations and Ground Truth checks. The 3 Excel workbooks (`Meridian_Covenant_Impact_Analysis.xlsx`, `Meridian_Exception_Exposure_Schedule.xlsx`, `Meridian_Collateral_Borrowing_Base.xlsx`) are generated at tenant seeding by `M365DataGenerator` from `scenario.json`, not stored on disk; only the 2 Word documents exist under `data-files/m365-seed/assets/`. Source: commit `c37560d`; `Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`; `Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`.
 
-## 1. Demo Data Map & Stage 1–6 Mapping
+## 1. Demo Data Map & Stage 1–5 Mapping
 
 | Workload | Exact dataset count | Lab Stage mapping | Jump |
 | --- | --- | --- | --- |
-| Personas & Roles | 11 Personas + Presenter | Preparation and Stages 1–6 | [Personas & roles](#sec-personas) |
-| Outlook | 4 threads, 18 emails | Stages 1–3 and 6 | [Outlook](#sec-outlook) |
-| Microsoft Teams | 3 channels, 12 posts, 26 replies | Stages 4–6 | [Microsoft Teams](#sec-teams) |
-| SharePoint Lists & Workbooks | 2 lists (6 ER rows + 5 decision rows), 3 workbooks (6 sheets, 33 data rows) | Lists: Stages 3 and 6 (Evidence Request Tracker in 3 & 6; Decision Log in 6); Workbooks: Stages 1–2 follow-ups and 6 | [SharePoint workspace](#sec-sharepoint) |
-| SharePoint Word Documents | 2 Word documents (`.docx`) | Stages 2 and 6 | [Word briefings](#sec-documents) |
+| Personas & Roles | 11 Personas + Presenter | Preparation and Stages 1–5 | [Personas & roles](#sec-personas) |
+| Outlook | 4 threads, 18 emails | Stages 1–3 | [Outlook](#sec-outlook) |
+| Microsoft Teams | 3 channels, 12 posts, 26 replies | Stages 4–5 | [Microsoft Teams](#sec-teams) |
+| SharePoint Lists & Workbooks | 2 lists (6 ER rows + 5 decision rows), 3 workbooks (6 sheets, 33 data rows) | Lists: Stage 3, Stage 4 & Optional A (Evidence Request Tracker; Decision Log as Preparation/reference); Workbooks: Stages 1–2 follow-ups & Stage 4 | [SharePoint workspace](#sec-sharepoint) |
+| SharePoint Word Documents | 2 Word documents (`.docx`) | Stage 2 (Executive Briefing; IT/Collateral Notes as reference) | [Word briefings](#sec-documents) |
 
 | Storyline | Exact key facts |
 | --- | --- |
@@ -57,10 +57,10 @@ Presenter acts as **Engagement Coordinator** (not mapped to the 11 personas). Pe
 
 | Thread # | Subject (verbatim) | Emails | Initiating role | Referenced asset filename(s) | Lab Stage |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1 and 6 |
-| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1 and 6 |
-| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stages 1 and 6 |
-| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1–3 and 6 |
+| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stage 1 |
+| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | Stage 1 |
+| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | Stages 1–3 |
 
 
 <!-- data:begin outlook -->
@@ -666,9 +666,9 @@ Relationship Lead, Commercial Coverage
 
 | Channel | Posts | Replies | Date range | Stage 4/5 focus |
 | --- | ---: | ---: | --- | --- |
-| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stages 5 and 6 — rewrite/escalation in Stage 5 plus cross-app synthesis in Stage 6, using `General`. |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stages 4 and 6 — reconciliation Catch-Up in `Audit-and-Exceptions` at `2026-12-12 11:00 SGT`, cited in Stage 6 cross-app synthesis. |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stages 4 and 6 — collateral/access chronology in `Collateral-and-IT-Controls` at `2026-12-13 09:30 SGT`, cited in Stage 6 cross-app synthesis. |
+| General | 4 | 9 | 2026-12-08 – 2026-12-15 | Stage 5 — rewrite/escalation in `General`. |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | Stage 4 — reconciliation Catch-Up in `Audit-and-Exceptions` at `2026-12-12 11:00 SGT`. |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | Stage 4 — collateral/access chronology in `Collateral-and-IT-Controls` at `2026-12-13 09:30 SGT`. |
 
 
 <!-- data:begin teams -->

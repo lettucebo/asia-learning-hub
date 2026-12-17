@@ -182,29 +182,7 @@
 將重寫內容調整為 Concise，然後調整為 Professional。為授信、財務及稽核受眾製作高層次委員會摘要。保留精確的 ER 負責人、期限與狀態標籤；將 SGD 25.0M renewal 與 conditional SGD 18.0M 60-day bridge 及 held SGD 7.0M tranche 分開處理。
 ```
 
-## 16. 階段 6 — M365 Copilot 跨應用程式統整
-
-- **位置：** Teams — M365 Copilot cross-app chat
-- **來源／Outlook：** 四組討論串：營收沖銷複核、供應商／付款例外、抵押品與 ERP 存取，以及 18 Dec 委員會對齊
-- **來源／Teams：** `General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`
-- **來源／SharePoint：** 執行長簡報、IT／抵押品備註、債務保障比率工作簿、例外工作簿、抵押品工作簿、`Evidence Request Tracker`、`Credit Committee Decision Log`
-- **狀態：** **僅聊天結果 — 不執行會議、郵件或貼文動作。**
-
-```text
-扮演授信委員會秘書。跨越四條 Outlook 討論串、三個 Teams 頻道，以及所列的 SharePoint 簡報、工作簿與清單，找出每項跨頻道矛盾及每個未解決項目。製作一頁式 18 Dec Credit Committee Pre-Read & Action Matrix。每一列顯示 Status Label、精確來源引用、曝險或比率、負責人、期限、下一步行動及委員會影響。將完整的 SGD 25.0M renewal 與 conditional SGD 18.0M 60-day bridge 分開處理。不要將過橋融資呈現為已核准或已就緒。
-```
-
-## 17. 階段 6 — 預讀資料追問
-
-- **位置：** Teams — M365 Copilot cross-app chat
-- **來源／全部：** 四條 Outlook 討論串、三個 Teams 頻道及 SharePoint 佐證
-- **狀態：** **僅複核輸出 — 不執行寄送／發佈／排程動作。**
-
-```text
-依委員會決策相依性排列此頁：covenant、five exception groups、ER-01–06、ERP control gate、collateral capacity 與 held tranche。精確調和 PCJ 與 ER 總額。建立最終欄位“Release / Hold / Escalate”，並納入 17 Dec 2026, 17:00 SGT 與 18 Dec 2026, 12:00 SGT 的 ER-01 衝突。將每項引用連結至精確的郵件、Teams post/reply 或 SharePoint item。
-```
-
-## 18. 選修 A — 會議期間使用 Meeting Copilot
+## 16. 選修 A — 會議期間使用 Meeting Copilot
 
 - **位置：** 已啟用 Meeting Copilot 的即時 Teams meeting
 - **來源／會議：** 行事曆、逐字稿及會議聊天
@@ -214,7 +192,7 @@
 列出目前討論過的決策、未完成的佐證閘門、負責人及期限。區分已確認事實與未驗證口頭內容，並將 ER-04 與 ER-05 註記為 Unassigned。引用會議佐證及 SharePoint ER tracker。
 ```
 
-## 19. 選修 A — 會議追問
+## 17. 選修 A — 會議追問
 
 - **位置：** 即時 Teams meeting
 - **來源／會議：** 會議聊天及支援用 SharePoint 來源
@@ -224,7 +202,7 @@
 摘要委員會邊界：SGD 25.0M 尚未放行，有條件過橋融資為 60 天的 SGD 18.0M，且 SGD 7.0M 保持保留。確認 SGD 0.2M 與 SGD 17.8M 調整後借款基礎之間的差距，並列出下一步行動。
 ```
 
-## 20. 選修 A — Intelligent Recap
+## 18. 選修 A — Intelligent Recap
 
 - **位置：** Teams Intelligent Recap
 - **來源／會議：** 出席者、逐字稿、會議聊天及連結的 SharePoint 佐證

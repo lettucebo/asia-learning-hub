@@ -10,15 +10,15 @@
 > [!NOTE]
 > `scenario.json` 是此套件的唯一權威事實來源（`instructor-guide.md`）。此唯讀預覽頁供簡報者與學員檢視 `data-files/m365-seed/` 資料集，不需建立 M365 租用戶。所有已建立種子的示範內容皆使用英文（`en-US`），並於下方逐字保留，以供 `lab.md` 引用及 Ground Truth 檢查。此套件的 3 個 Excel 工作簿（`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`）會在租用戶建立種子資料時由 `M365DataGenerator` 依 `scenario.json` 動態產生，不會儲存在磁碟上；僅 2 個 Word 文件存放於 `data-files/m365-seed/assets/`。來源：提交 `c37560d`；`Meridian_PreClose_Executive_Briefing.docx` SHA-256 `41dd968c3d287271ffe923d297ab0e716f3276500d0e863d66acb89b3675e86c`；`Meridian_IT_Access_and_Collateral_Review_Notes.docx` SHA-256 `fc9e6de18765ecfe807b646bad423e9d6bfde382f5e8e33f15f5b2d94ef2ef0e`。
 
-## 1. 示範資料地圖及階段 1–6 對應
+## 1. 示範資料地圖及階段 1–5 對應
 
 | 工作負載 | 精確資料筆數 | 實驗手冊階段對應 | 跳轉 |
 | --- | --- | --- | --- |
-| Personas 與角色 | 11 位人物角色 + 簡報者 | 準備及階段 1–6 | [人物角色與角色設定](#sec-personas) |
-| Outlook | 4 個討論串、18封郵件 | 階段 1–3 與 6 | [Outlook](#sec-outlook) |
-| Microsoft Teams | 3 個頻道、12 則貼文、26 則回覆 | 階段 4–6 | [Microsoft Teams](#sec-teams) |
-| SharePoint 清單與工作簿 | 2 個清單（6 筆 ER 列 + 5 筆決策列）、3 個工作簿（6 個工作表、33 筆資料列） | 清單：階段 3 與 6（Evidence Request Tracker 用於階段 3 與 6；Credit Committee Decision Log 用於階段 6）；工作簿：階段 1–2 追問與階段 6 | [SharePoint 工作區](#sec-sharepoint) |
-| SharePoint Word 文件 | 2 個 Word 文件（`.docx`） | 階段 2 和 6 | [Word 簡報](#sec-documents) |
+| Personas 與角色 | 11 位人物角色 + 簡報者 | 準備及階段 1–5 | [人物角色與角色設定](#sec-personas) |
+| Outlook | 4 個討論串、18封郵件 | 階段 1–3 | [Outlook](#sec-outlook) |
+| Microsoft Teams | 3 個頻道、12 則貼文、26 則回覆 | 階段 4–5 | [Microsoft Teams](#sec-teams) |
+| SharePoint 清單與工作簿 | 2 個清單（6 筆 ER 列 + 5 筆決策列）、3 個工作簿（6 個工作表、33 筆資料列） | 清單：階段 3、階段 4 與選修 A（Evidence Request Tracker；Credit Committee Decision Log 供準備與參考）；工作簿：階段 1–2 追問與階段 4 | [SharePoint 工作區](#sec-sharepoint) |
+| SharePoint Word 文件 | 2 個 Word 文件（`.docx`） | 階段 2（執行長簡報；IT 存取與抵押品備註供參考） | [Word 簡報](#sec-documents) |
 
 | 主線劇情 | 精確關鍵事實 |
 | --- | --- |
@@ -57,10 +57,10 @@
 
 | 討論串編號 | 主旨（逐字） | 郵件數 | 發起角色 | 引用的資產檔名 | 實驗階段 |
 | --- | --- | ---: | --- | --- | --- |
-| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 階段 1 與 6 |
-| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 階段 1 與 6 |
-| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | 階段 1 與 6 |
-| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 階段 1–3 與 6 |
+| 1 | Meridian Retail Pre-Close Review: SGD 1.25M Revenue Reversal & ICR Covenant Impact | 5 | CreditAnalyst | [Meridian_Covenant_Impact_Analysis.xlsx](#asset-covenant-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 階段 1 |
+| 2 | Meridian Retail Pre-Close Exceptions: Dormant Vendor, Related-Party & Split Disbursements | 5 | OpsRiskLead | [Meridian_Exception_Exposure_Schedule.xlsx](#asset-exception-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 階段 1 |
+| 3 | Meridian Retail Collateral Haircut & ERP Privileged Access Findings | 4 | ITControlsLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_IT_Access_and_Collateral_Review_Notes.docx](#asset-it-collateral-notes) | 階段 1 |
+| 4 | 18 Dec Credit Committee Alignment: Meridian SGD 25.0M Facility Renewal vs SGD 18.0M Bridge | 4 | RelationshipLead | [Meridian_Collateral_Borrowing_Base.xlsx](#asset-collateral-workbook); [Meridian_PreClose_Executive_Briefing.docx](#asset-executive-briefing) | 階段 1–3 |
 
 
 <!-- data:begin outlook -->
@@ -666,9 +666,9 @@ Relationship Lead, Commercial Coverage
 
 | 頻道 | 貼文數 | 回覆數 | 日期範圍 | 階段 4/5 焦點 |
 | --- | ---: | ---: | --- | --- |
-| General | 4 | 9 | 2026-12-08 – 2026-12-15 | 階段 5 與 6 — 在 `General` 中進行改寫與升級貼文練習。 |
-| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | 階段 4 與 6 — 在 `Audit-and-Exceptions` 的 `2026-12-12 11:00 SGT`進行對帳 Catch-Up。 |
-| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | 階段 4 與 6 — 在 `Collateral-and-IT-Controls` 的 `2026-12-13 09:30 SGT`檢視抵押品／存取時序。 |
+| General | 4 | 9 | 2026-12-08 – 2026-12-15 | 階段 5 — 在 `General` 中進行改寫與升級貼文練習。 |
+| Audit-and-Exceptions | 4 | 9 | 2026-12-08 – 2026-12-12 | 階段 4 — 在 `Audit-and-Exceptions` 的 `2026-12-12 11:00 SGT` 進行對帳 Catch-Up。 |
+| Collateral-and-IT-Controls | 4 | 8 | 2026-12-08 – 2026-12-13 | 階段 4 — 在 `Collateral-and-IT-Controls` 的 `2026-12-13 09:30 SGT` 檢視抵押品／存取時序。 |
 
 
 <!-- data:begin teams -->

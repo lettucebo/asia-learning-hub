@@ -8,7 +8,7 @@
 | --- | --- |
 | 所要時間 | メイン手順 **60 分** |
 | メインアプリケーション | New Outlook または Outlook on the web、Microsoft Teams、同じ M365 テナント内の SharePoint |
-| 対象 | クロスアプリの与信、財務、監査デモを進行する MTT |
+| 対象 | Outlook および Teams での与信、財務、監査デモを進行する MTT |
 | 研修ライセンス | 架空のデモデータ。研修用途のみ |
 
 > [!WARNING]
@@ -293,73 +293,6 @@ Teams作成ボックス内だけで書き直してください。すべての正
 | ER-05 | `… Unresolved` / `Open`。Unassigned。期限TBD。 |
 | ER-06 | `… Unresolved` / `Partial`。Diego Siciliani。17 Dec 2026, 12:00 SGT。 |
 | Facility | `✓ Confirmed`基準：完全なSGD 25.0Mは承認済みでない。条件付きSGD 18.0M、60日ブリッジ融資を推奨案とする。SGD 7.0Mを保留。 |
-
-</details>
-
-## Stage 6 — クロスアプリ統合・最終レビュー
-
-**12分 · M365クロスアプリチャットでのTeams Copilot**
-
-Teamsで、M365向けの**Copilot**を開き、クロスアプリ統合プロンプトを1つ実行します。次を対象にします。
-
-- 4つのOutlookスレッド：売上高反転レビュー、ベンダー／支払例外、担保およびERPアクセス、18 Dec委員会調整。
-- 3つのTeamsチャンネル：`General`、`Audit-and-Exceptions`、`Collateral-and-IT-Controls`。
-- SharePoint：`Meridian_PreClose_Executive_Briefing.docx`、`Meridian_IT_Access_and_Collateral_Review_Notes.docx`、`Meridian_Covenant_Impact_Analysis.xlsx`、`Meridian_Exception_Exposure_Schedule.xlsx`、`Meridian_Collateral_Borrowing_Base.xlsx`、`Evidence Request Tracker`、`Credit Committee Decision Log`。
-
-**メインプロンプト**
-
-```text
-与信委員会の書記として行動してください。4つのOutlookスレッド、3つのTeamsチャンネル、記載されたSharePointブリーフィング、ブック、リスト全体を通して、クロスチャンネルの不一致と未解決項目をすべて特定してください。1ページの18 Dec Credit Committee Pre-Read & Action Matrixを作成してください。各行にStatus Label、正確なソース引用、エクスポージャーまたは比率、担当者、期限、次のアクション、委員会への影響を示してください。完全なSGD 25.0M更新を、条件付きSGD 18.0Mの60日ブリッジ融資とは分けてください。ブリッジ融資を承認済みまたは準備完了として提示しないでください。
-```
-
-**フォローアップ**
-
-```text
-ページを委員会判断の依存関係順に並べてください：コベナンツ、5つの例外グループ、ER-01～06、ERP統制ゲート、担保枠、保留トランシェ。PCJとERの合計を正確に照合してください。最終列を「Release / Hold / Escalate」とし、ER-01の不一致である17 Dec 2026, 17:00 SGT対18 Dec 2026, 12:00 SGTを含めてください。各引用を正確なメール、Teams投稿／返信、SharePoint項目にリンクしてください。
-```
-
-**状態／安全確認**
-
-- 結果は事前資料とアクションマトリックスであり、融資枠承認ではありません。
-- `⇄ Conflicting`には、競合する両方のタイムスタンプまたは判断を含める必要があります。
-- `… Unresolved`には担当者と期限を含める必要があります。`TBD`は担当者ではありません。
-- 最終結果は、以下の回答キーと照合して確認します。
-
-<details>
-<summary><strong>確認例 — Stage 6 の正解データ</strong></summary>
-
-**委員会の結論見出し**
-
-- **条件：** 12月18日の事実に基づき、完全なSGD 25.0M更新は承認されていません。
-- **推奨する統制された姿勢：** ER-01からER-06までの完了を条件に、**60日SGD 18.0Mブリッジ融資**を検討し、**SGD 7.0Mを保留**します。
-- **担保：** 調整後適格借入ベースは**SGD 17.8M**で、ブリッジ融資上限はそれを SGD 0.2M 上回っています。
-- **Top 5：** 合計**SGD 2,074,750**。個別グループを相殺、丸め、置換しないでください。
-
-| 委員会依存項目 | 状態 | 正解データ | 次のアクション |
-| --- | --- | --- | --- |
-| ICR | `⇄ Conflicting` / `✓ Confirmed` 指標 | 3.2x baseline → 2.4x adjusted；2.75x soft trigger | Lidia Holloway + Pradeep GuptaがER-01を検証し、確定前に再計算する。 |
-| Current Ratio | `⇄ Conflicting` / `✓ Confirmed` 指標 | 1.31x baseline → 1.19x adjusted；1.25x minimum | Lidia Hollowayが委員会前に運転資本を照合する。 |
-| DSO | `⇄ Conflicting` / `✓ Confirmed` 指標 | 58 → 63 days；60-day maximum | Lidia Hollowayが売掛債権と延滞処理を検証する。 |
-| PCJ-2612-01 | `… Unresolved` | SGD 1,250,000；11 Dec 2026, 23:48；ER-01 Open | 反転支援証跡を取得し、期限不一致を照合する。 |
-| PCJ-2612-02 | `… Unresolved` | SGD 450,000；9 Dec 2026, 19:40；ER-02 Partial | Isaiah Langerが再有効化とGRN証跡を完了する。 |
-| PCJ-2612-03A/B | `… Unresolved` | SGD 200,000；4 Dec 2026, 23:01/23:03；ER-05 Open、Unassigned | 担当者を割り当て、請求書とスコープ確認を取得する。 |
-| PCJ-2612-04 | `… Unresolved` | SGD 99,900；7 Dec 2026, 22:55；ER-03 Open | Lidia Hollowayが取締役会開示とレートベンチマークを取得する。 |
-| PCJ-2612-05A-C | `… Unresolved` | SGD 74,850；10 Dec 2026, 21:10/21:12/21:14 | 統制担当者がリンクされた指示と二重承認ルートをテストする。 |
-| ER-04 | `… Unresolved` / `Blocked` | SGD 6.4M inventory haircuts；Unassigned；期限 18 Dec 2026, 09:00 SGT | 担当者を割り当て、エイジングと署名済みMY／TH棚卸表を取得する。 |
-| ERP / ER-06 | `… Unresolved` / `Partial` | 失効遅延と`FIN_POST_SG02`；Diego Siciliani；期限 17 Dec 2026, 12:00 SGT | 認証、記帳、名義オペレーターの証跡を取得し、統制ゲートを保持する。 |
-
-**ERステータス要約**
-
-- ER-01：Open — Lidia Holloway — トラッカーでは 18 Dec 2026, 12:00 SGT。メール不一致は 17 Dec 2026, 17:00 SGT。
-- ER-02：Partial — Isaiah Langer — 17 Dec 2026, 15:00 SGT。
-- ER-03：Open — Lidia Holloway — 17 Dec 2026, 17:00 SGT。
-- ER-04：Blocked — Unassigned — 18 Dec 2026, 09:00 SGT。
-- ER-05：Open — Unassigned — 期限TBD。
-- ER-06：Partial — Diego Siciliani — 17 Dec 2026, 12:00 SGT。
-
-**委員会出力**
-
-ページには、推奨案、条件付き承認境界、保留SGD 7.0Mトランシェの個別の解放判断を含める必要があります。ブリッジ融資が準備完了であるとか、完全な融資枠が承認済みであるとは述べないでください。
 
 </details>
 
