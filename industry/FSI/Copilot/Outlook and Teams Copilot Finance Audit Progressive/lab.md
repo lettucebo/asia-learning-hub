@@ -358,47 +358,170 @@ A concise professional rewrite should include:
 
 </details>
 
-## Optional extension A — 60-second Live Teams Meeting Copilot & Recap
+## Optional extension A — 3-Phase Teams Meeting Copilot, Facilitator & Intelligent Recap (15–20 min)
 
-Use a **separate private, scheduled Teams demo meeting** with Live Transcription enabled. Preflight the organizer and all attendees as authorized, non-shared demo identities; never reuse a meeting that includes shared demo accounts. It is not the unsent Stage 3 draft, a Teams channel meeting or an ad-hoc call.
+### Prerequisites & platform rules
 
-The meeting must last **at least 5 minutes** for the Teams AI summary/Recap threshold. During the meeting, run the 60-second two-person script with live **Meeting Copilot** to surface decisions, open gates, owners and next actions. Keep Recap verification strictly post-meeting. Before the session, confirm that the tenant allows Teams transcription and Meeting Copilot.
+- Create a **separate scheduled Teams meeting**; do not send or repurpose the unsent Stage 3 Outlook draft. Keep the Stage 3 draft saved and untouched.
+- Use only approved internal Presenter/Partner/demo test accounts. Schedule the meeting in the same tenant as the pre-processed Recap and generated Word minutes.
+- Facilitator and Live Transcription require the **exact spoken language** used in the meeting to be selected. A mismatch prevents AI notes from generating. Route 1 live delivery and the Route 2 zero-tool solo read-aloud fallback must select the exact language actually spoken; only use **English** for the English script or bundled English `optional-a-audio` tracks (`recap-5m30s` / `live-90s`). Confirm Teams transcription/recording, Facilitator, Loop experiences and Microsoft 365 Copilot are enabled; enable Teams Public Preview only when demonstrating `[Public Preview]` items.
+- Recording/Live Transcription, shared Loop Notes, meeting Q&A, timers, absent-participant mentions and Word generation are `[GA]`. Planner task sync and PowerPoint generation are `[Public Preview]`. Verify tenant policy before describing tenant-dependent items.
+- Facilitator is for scheduled meetings only, not 1:1/group chat calls, channel meetings, external meetings or `Meet now`.
+- Facilitator requires one spoken language per meeting. Agenda auto-extraction needs at least one non-organizer attendee and an invite/notes sensitivity label that is not encrypted. Solo mode seeds the agenda in meeting chat.
+- Graph meeting recording/transcript resources are read-only callRecording/callTranscript data, not an upload or CDX-seeding interface.
+- Live AI notes are not automatically collected in Purview eDiscovery and do not inherit copy/paste block or watermark settings.
 
-### 60-second two-person script
+### Phase 1 — Before the Meeting (3–5 min)
 
-| Seconds | Presenter | Partner |
+**Schedule and prepare**
+
+1. Use **Teams Calendar → New → Teams meeting** and name it `Meridian 18 Dec Pre-Close Credit Alignment — Facilitator Demo`.
+2. **Route 1 — Live rehearsal:** invite the approved Presenter and Partner test account; optionally invite an approved absent test account, share `Meridian_PreClose_Executive_Briefing.docx` and `Meridian_IT_Access_and_Collateral_Review_Notes.docx`, then **Send**.
+   **Route 2 — Solo:** save an organizer-only meeting with no external or unapproved recipient.
+3. Open the dedicated meeting's **Meeting Options → Copilot and other AI**:
+
+   - Set **Allow Copilot and Facilitator** to **During and after the meeting**.
+   - Set **Facilitator** to **On**.
+   - Select **Apply**; then **Save/Send** the live-route invite or **Save** the organizer-only event.
+
+**Draft the 6-minute agenda**
+
+In New Outlook or Outlook on the web, enter the dedicated meeting title and approved attendees, open Copilot in the meeting description, choose **Auto draft an agenda**, and use Context IQ `/` to reference `/Meridian_PreClose_Executive_Briefing.docx` and `/Meridian_IT_Access_and_Collateral_Review_Notes.docx` with **Prompt 21**.
+
+Or paste this 4-topic, 6-minute agenda directly into Teams Calendar or collaborative Meeting Notes:
+
+| Topic | Time |
+| --- | --- |
+| 1. Covenant impact & ER-01 deadline conflict | 1.5 min |
+| 2. Top 5 exceptions & ER-02 / ER-03 / ER-05 evidence gaps | 1.5 min |
+| 3. ER-04 collateral haircuts & ER-06 `FIN_POST_SG02` control gate | 1.5 min |
+| 4. Conditional SGD 18.0M bridge vs held SGD 7.0M boundary & next actions | 1.5 min |
+
+Facilitator auto-extracts the agenda once at least one non-organizer joins and the invite/notes do not carry an encrypted sensitivity label. Route 2 is organizer-only, so after joining send `@Facilitator, here's the agenda: ...` with the four topics above.
+
+**Prepare**
+
+- Open **Prepare for this meeting** and inspect the brief and suggested prompts.
+- Open the Teams **Meet** app to review pre-reads, RSVPs and meeting chat.
+- Run **Prompt 20** in `Prepare for this meeting` or M365 Copilot Chat, using the two Meridian DOCX pre-read files as sources. Meeting-chat Copilot reads meeting chat text only: sharing or attaching a DOCX in meeting chat does not make the DOCX contents readable by Meeting Copilot or Recap Copilot. Meeting chat messages from up to 24 hours before the meeting are included once meeting transcription starts. For the standalone Outlook Calendar proactive Insights walkthrough, see Optional C.
+
+### Phase 2 — During the Meeting (8–10 min)
+
+| Surface | Facilitator — Shared AI Teammate | Meeting Copilot — Private Pane |
 | --- | --- | --- |
-| 0–15 | “Ask Meeting Copilot to show decisions and open evidence gates from this meeting.” | “Do not accept its output; verify each item against the ER tracker.” |
-| 15–30 | “Prompt for the ER-01 deadline conflict and the owners of ER-04 and ER-05.” | “Call out that Unassigned/TBD is unresolved, not controlled.” |
-| 30–45 | “Ask for the collateral result and the bridge/held-tranche distinction.” | “Repeat the exact boundary: SGD 18.0M conditional, SGD 7.0M held.” |
-| 45–60 | “Ask live Meeting Copilot for owner and next-action fields only.” | “Do not verify Recap live; close with no approval claim and no promise of full renewal.” |
+| Visibility | Shared Chat and Loop `Notes`; internal viewers can read responses and live notes; only licensed users initiate/prompt | Visible only to you; Teams desktop app pop-out via **Open private Copilot in new window**; private gap/contradiction work |
+| Strength | Real-time agenda, shared Q&A, live co-authored notes, tasks and generated documents | Desktop Teams pop-out or, for Route 2A in a Teams web/Edge meeting window, the **inline Copilot pane on the right**; late-join catch-up after >5 min; Open in Word (>1,300 chars) or Excel (tables) |
+| Boundary | Shared evidence and public actions; not a private advisory pane | Live transcript and meeting chat only (including up to 24h pre-meeting chat once transcribed); no direct access to shared DOCX or SharePoint files |
 
-### Meeting Copilot / Recap prompts
+**Delivery Route Selector**
 
-**1. During the meeting**
+#### Route 1 — Two-Person / Multi-Person Live Rehearsal (5.5–6 min)
 
-```text
-List the decisions, open evidence gates, owners and due dates discussed so far. Separate confirmed facts from unverified speech and mark ER-04 and ER-05 as Unassigned. Cite meeting evidence and the SharePoint ER tracker.
-```
+Recommended for Facilitator agenda tracking and true speaker markers. Presenter and Partner use the ready-to-read 4-block dialogue below; add one optional approved invited-but-absent account to demonstrate automatic absent-person `@mention`.
+Before starting, select in Facilitator/Live Transcription the exact language actually spoken by the Presenter and Partner. When using the English script, select **English**; if delivering localized dialogue in another language, select that exact spoken language. A mismatch prevents AI notes from generating.
 
-**2. Follow-up during the meeting**
+| Block | Ready-to-read dialogue |
+| --- | --- |
+| 1 — Covenants & ER-01 (1.5 min) | **Presenter:** “Meridian Retail Group Pte. Ltd. is at the 18 Dec 2026 pre-close credit committee. Flash YTD revenue is SGD 144.6M, up 19.4%; PBT is SGD 5.1M, down 27.8%; inventory is SGD 28.9M, up 41.2%; and trade receivables are SGD 13.5M, up 64.3%. ICR moved 3.2x to 2.4x against a 2.75x soft trigger, current ratio 1.31x to 1.19x against 1.25x, and DSO 58 to 63 days against 60.” **Partner:** “ER-01 is Open under Lidia Holloway. Email sets 17 Dec 2026, 17:00 SGT; the SharePoint tracker sets 18 Dec 2026, 12:00 SGT. Lee Gu must arbitrate, and I will keep both deadlines visible.” |
+| 2 — Top 5 & ER-02/03/05 (1.5 min) | **Presenter:** “The exact Top 5 pre-close exposure is SGD 2,074,750: PCJ-2612-01 SGD 1,250,000; PCJ-2612-02 V0006 OldTech SGD 450,000; PCJ-2612-03A/B V0007 Harbour Legal SGD 200,000; PCJ-2612-04 SGD 99,900; and PCJ-2612-05A-C V0001 Pacific Freight SGD 74,850.” **Partner:** “ER-02 is Partial under Isaiah Langer by 17 Dec 2026, 15:00 SGT; the verbal assurance is unverified and the GRN/procurement chain is missing. ER-03 is Open under Lidia Holloway by 17 Dec 2026, 17:00 SGT for board disclosure and rate benchmark. ER-05 is Open, Unassigned, and due TBD: formal Harbour Legal invoices, service-period mapping, scope and approvals are still missing.” |
+| 3 — ER-04 & ER-06 (1.5 min) | **Presenter:** “ER-04 is Blocked, Unassigned, due 18 Dec 2026, 09:00 SGT. It covers SGD 6.4M of inventory haircuts plus ageing and signed MY/TH count sheets.” **Partner:** “ER-06 is Partial under Diego Siciliani by 17 Dec 2026, 12:00 SGT. `FIN_POST_SG02` is confirmed on the 4/7/11 Dec night batches, but named-operator attribution and the remediation boundary remain unresolved.” |
+| 4 — Facility boundary (1.5 min) | **Presenter:** “The adjusted eligible borrowing base is SGD 17.8M. The proposed 60-day bridge is a conditional SGD 18.0M, only SGD 0.2M above base. SGD 7.0M remains held pending closure of ER-01 through ER-06 and a separate decision.” **Partner:** “The full SGD 25.0M revolving working-capital renewal is not cleared or approved. The bridge is not ready and the held SGD 7.0M is not released.” |
 
-```text
-Summarise the committee boundary: SGD 25.0M is not cleared, the conditional bridge is SGD 18.0M for 60 days, and SGD 7.0M remains held. Confirm the SGD 0.2M gap to the SGD 17.8M adjusted borrowing base and list next actions.
-```
+Pacing: keep Recording and Live Transcription active for at least 5.5–6 minutes. Use each 1.5-minute block for the presenter/partner exchange plus a 15–20 second Facilitator timer/checkmark pause and a concise partner restatement of the next evidence gate. For the optional absent account, say its exact approved Teams display name aloud 2–3 times in the transcript and optionally echo it in chat; this gives Facilitator enough matching transcript text to create the automatic absent-person `@mention`.
 
-**3. Post-meeting — Intelligent Recap / Outlook Calendar Recap**
+Start Recording and Live Transcription; let Facilitator extract the agenda, check each topic and co-author live Loop Notes.
 
-```text
-Create an evidence-led recap with: decision, owner, due date, status, source citation and committee impact. Do not convert a conditional bridge or unresolved ER gate into an approval. Preserve the full renewal versus bridge distinction.
-```
+#### Route 2 — Solo Presenter Route
 
-After the meeting ends and recap artifacts are ready:
+Follow [the optional-a-audio README](./data-files/optional-a-audio/README.md):
 
-1. Verify **Teams Intelligent Recap**.
-2. Open the same **past event in Outlook Calendar** in New Outlook or Outlook on the web.
-3. View **Meeting Recap in Outlook Calendar** for the meeting summary, transcript, recording and shared file links directly from Calendar.
-4. If showing a recording, start recording or enable automatic recording for that meeting and verify the resulting recording opens and plays as the Presenter; otherwise omit the recording from the demo. Verify shared files are accessible to the Presenter. Use the verification only for this Teams meeting. Official exclusions are non-Teams meetings, ad-hoc calls, Teams channel meetings and M365 Group calendars.
+- Use `recap-5m30s.wav` with `Start-TeamsAudioWindow.ps1` in Edge, camera OFF, or `recap-5m30s.mp3` by phone/second device or optional VB-Cable.
+- Set Teams Noise suppression to Low/Off, join a fresh organizer-only scheduled meeting, enable Recording and Live Transcription, and seed 4-topic agenda using `@Facilitator` in chat. Select the exact language actually spoken: use **English** for the English script or bundled English `optional-a-audio` tracks (`recap-5m30s` / `live-90s`); for the zero-tool solo read-aloud fallback in another language, select that exact spoken language.
+- Verify **Meeting opening cue** and **Meeting closing cue** appear in that order in Live Transcription.
+- Keep the actual recorded meeting at least five minutes for the Intelligent Recap AI summary (AI notes and follow-up tasks); `recap-5m30s.wav` includes a 30-second silent lead-in for Edge startup so you can start Recording and Live Transcription before the opening cue. `recap-5m30s` is synthesized through one microphone, so Teams shows one speaker; name and role cues drive the notes and the spoken dialogue cannot reproduce real multi-person timeline markers. Route 1 demonstrates true markers.
+- `live-90s.mp3/.wav` is only a quick 1-minute `Meet now` private Meeting Copilot fallback. `Meet now` does not support Facilitator, and `live-90s` is under the 5-minute minimum required for an Intelligent Recap AI summary. This is not a claim that `Meet now` can never have transcript-based Intelligent Recap; the 90-second demo payload itself is too short for the AI summary.
+- **Zero-tool full-length solo read-aloud fallback:** with no TTS or Edge scripts, hold an organizer-only scheduled Teams meeting with Facilitator, Recording and Live Transcription enabled, and read all 4 blocks of the Route 1 script aloud over **5.5–6 minutes**. State each speaker name and role prefix before the dialogue. Select **English** for the English script; for localized Route 1 dialogue in another language, select the exact language actually spoken. This read-aloud meeting can support the full 5-minute AI-summary experience without synthetic audio.
+
+**Hands-on desktop Facilitator walkthrough**
+
+1. **Enable and verify `[GA]`:** Turn on Facilitator, confirm/select the exact spoken language in the in-meeting Facilitator language prompt or transcription settings (for Route 1 or the zero-tool Route 2 solo read-aloud fallback in another language, select that exact spoken language; use **English** for the English script or bundled English tracks `recap-5m30s` / `live-90s`), then start Recording and Live Transcription. Confirm the **Notes** icon switches to the AI-generated notes icon. A mismatched language selection prevents AI notes from generating.
+2. **Agenda detection, stage timer, topic checkmarks and reminders `[GA]`:** Verify Facilitator detects the 4 topics and shows 1.5-minute blocks with topic checkmarks on stage. Point out midway, wrap-up and overrun reminders. Run `@Facilitator, add a timer for 2 minutes`; pause/reset/stop as needed and show the standalone countdown.
+3. **Live co-authored Loop Notes `[GA]`:** Use the **Notes** tab to show decisions, open questions, insights and follow-up tasks populate. Edit one note; explain that the live `.loop` file is stored in the initiator's OneDrive `Meetings` folder.
+4. **Shared `@Facilitator` Q&A `[GA]`:** Run **Prompt 22** for meeting/shared-file synthesis and **Prompt 23** for a web-grounded benchmark separated from Meridian facts.
+5. **Absent participant `@mention` `[GA]`:** Route 1 mentions the absent approved account multiple times; Facilitator can automatically `@mention` the invited person. Route 2 explains this behavior but cannot create a real absent-person marker.
+6. **Planner task capture `[Public Preview]`:** Show tasks in Notes and use **Accept to sync** to Planner. Run **Prompt 24a** to create, assign or query tasks in the meeting Planner plan.
+7. **Document/deck generation:** Run **Prompt 24b-1** for a Word document `[GA]`; document creation can take several minutes and may ask for clarification in **Ask Facilitator**. Use **Prompt 24b-2** only for the optional PowerPoint deck `[Public Preview]`. Trigger Word generation in Phase 2 and inspect or use a pre-generated same-tenant copy in Phase 3.
+8. **Loop file deprecation:** State that Loop **file** generation via `@Facilitator` was discontinued July 31, 2026. Live Loop **Notes** remain `[GA]` and unaffected.
+9. **Private Meeting Copilot pane `[GA]`:** In the Teams desktop app, open the pane and use **Open private Copilot in new window** to pop it out. Run **Prompt 25** there. In Route 2A, when the meeting is opened in Teams web/Edge (for example via `Start-TeamsAudioWindow.ps1`), use the **inline Copilot pane on the right side** of the meeting window instead; that pane has no desktop pop-out control. Contrast private gap checking with shared Facilitator answers, and manually compare Meeting Copilot output with the two DOCX pre-reads and SharePoint tracker. Late-join catch-up appears after more than 5 minutes. Use Open in Word for more than 1,300 characters or Open in Excel for tables.
+
+**Extended Facilitator Capabilities & Governance Reference Table (Dec 2026)**
+
+| Surface / control | Reference behavior | Badge |
+| --- | --- | --- |
+| Teams Mobile (iOS/Android) | Capture in-person discussions/action items and transcribe with speaker attribution. Set iOS **Mic Mode = Standard**. | `[GA]` |
+| Teams Rooms | Front-of-room chat, live notes and timers. Teams Rooms Pro adds one-tap in-person notes, voice invocation and room readiness checks. | Chat/notes/timers `[GA]`; in-person `[Public Preview]`, Rooms Pro |
+| Verbal Phishing Protection | External-meeting monitoring and alerts for social-engineering/share restrictions. | `[Public Preview]` |
+| MCP tool/agent extensibility | Connect Facilitator to external apps/agents and cross-app actions. | `[Expanding]` |
+| Governance/platform limits | Scheduled meetings only; one spoken language; encrypted sensitivity labels block auto-agenda; live notes not auto-collected in Purview eDiscovery and do not inherit copy/paste block or watermark settings. | Platform limit |
+
+### Phase 3 — After the Meeting (4–5 min)
+
+**Pre-processed Recap & Word-minutes readiness**
+
+Cloud processing for a ≥5-minute transcribed meeting and `@Facilitator` Word document generation can take several minutes. The demo keeps **Recording + Live Transcription** enabled together for the full Recap experience: video playback, Speakers timeline bars, Topics & Chapters, and Video recap (which requires ≥10 minutes recorded and transcribed). The post-meeting Intelligent Recap AI summary (AI notes and follow-up tasks) requires a transcribed meeting lasting 5 minutes or longer in a supported language. Before a live 15–20-minute run, pre-record a same-tenant meeting and keep one already-processed Recap and pre-generated Word minutes ready for Phase 3. Do not block a timed demo while waiting for cloud processing.
+
+1. **Recap & Meeting Recaps `[GA]`:** Open **Recap** from meeting chat/calendar or pinned **Meeting Recaps** in the Teams sidebar (last 30 days). Review **Speakers**, **Topics & Chapters**, and personalized timeline markers for `@` mentions, join/leave and screen share.
+   - Route 1: real multi-person recordings demonstrate distinct speaker bars and personalized markers.
+   - Route 2: single-mic synthetic playback appears as one speaker; use spoken names/roles to explain notes and tasks.
+   - Personalized name-mention (`@`) markers require the spoken name in the transcript to match an attendee's Teams display name and require recording or transcription. **Speakers** bars distinguish actual separate Teams participants, not role labels inferred from one synthetic voice.
+
+2. **AI summary, Live Notes & Custom summary `[GA]`:** Compare the post-meeting AI summary (≥5 transcribed minutes) with Facilitator's live co-authored Loop Notes. In `Recap` → `Custom summary` → `Create template`, use **Prompt 26** to build `FSI Credit Committee Minutes` with Decision Boundary, Covenant Impact, Top 5 Exceptions, ER-01–06 Owner Matrix and Held Tranche Conditions, then **Preview** → **Save and Apply**.
+
+3. **Recap Copilot, evidence reconciliation & exports `[GA]`:** Run **Prompt 27** in Recap/Meeting Chat Copilot. It can read the recorded meeting transcript and meeting chat, including up to 24 hours of pre-meeting chat after transcription. It does not directly read the shared Meridian DOCX pre-reads or SharePoint evidence; manually cross-check owners, statuses and dates against the two DOCX pre-reads and SharePoint `Evidence Request Tracker`; show **Open in Word** (>1,300 chars) or **Open in Excel** (tables). If showing a recording, start recording or enable automatic recording for that meeting and verify the resulting recording opens and plays as the Presenter; otherwise omit the recording from the demo. Verify shared files are accessible to the Presenter. After the Teams recap artifacts are ready, open the same **past event in Outlook Calendar** (New Outlook or Outlook on the web) to view **Meeting Recap in Outlook Calendar**, including the meeting summary, transcript, recording and shared file links directly from Calendar. Official exclusions include non-Teams meetings, ad-hoc calls, Teams channel meetings and M365 Group calendars.
+
+4. **Formal minutes, deck, Planner sync & email:** Inspect the Phase 2 Word minutes or run **Prompt 28** with `@Facilitator` post-meeting for formal Word Meeting Minutes `[GA]` or an executive PowerPoint deck `[Public Preview]`. Accept the Notes task sync to Planner `[Public Preview]`. In `Recap` → `Share` → `Share to email` `[GA]`, demonstrate an Outlook recap email draft, then **Save draft only — do not send**.
+
+**Reference-only Recap variants**
+
+- **Audio recap `[Public Preview]`:** podcast-style summary for up to 8 scheduled meetings, stored 60 days in OneDrive.
+- **Video recap `[GA]`:** requires a ≥10-minute recorded and transcribed meeting.
+- **Intelligent recap without saving a transcript:** reference-only; use **Allow Copilot and Facilitator = Only during the meeting** with no saved recording/transcript. This differs from this demo's **During and after the meeting** setting.
+- **Meeting memory `[Preview / TAP]`:** reference-only; verify tenant access before mentioning.
+
+<details>
+<summary><strong>Check example — Optional A ground truth</strong></summary>
+
+**Meridian & facility**
+
+- Meridian Retail Group Pte. Ltd.; Standalone Pre-Close Credit Facility Review, 2026-12-08 to 2026-12-15; 18 Dec 2026 Pre-Close Credit Committee.
+- Revolving Working Capital Facility: full SGD 25.0M, not cleared or approved.
+- Adjusted eligible borrowing base SGD 17.8M; conditional 60-day bridge SGD 18.0M (SGD 0.2M above base); SGD 7.0M held; bridge is not approved/ready and held release is separate.
+
+**Flash YTD & covenants**
+
+- Revenue SGD 144.6M (+19.4%), PBT SGD 5.1M (-27.8%), Inventory SGD 28.9M (+41.2%), Trade Receivables SGD 13.5M (+64.3%).
+- ICR `3.2x → 2.4x` vs `2.75x` soft trigger.
+- Current Ratio `1.31x → 1.19x` vs `1.25x` minimum.
+- DSO `58 → 63 days` vs `60-day` maximum.
+
+**Top 5 & ER matrix**
+
+- Exact Top 5 exposure: SGD 2,074,750:
+  - PCJ-2612-01: SGD 1,250,000
+  - PCJ-2612-02 V0006 OldTech: SGD 450,000
+  - PCJ-2612-03A/B V0007 Harbour Legal: SGD 200,000
+  - PCJ-2612-04: SGD 99,900
+  - PCJ-2612-05A-C V0001 Pacific Freight: SGD 74,850
+- ER-01: Open — Lidia Holloway — conflicting email deadline `17 Dec 2026, 17:00 SGT` vs SharePoint tracker `18 Dec 2026, 12:00 SGT`; Lee Gu arbitrates.
+- ER-02: Partial — Isaiah Langer — `17 Dec 2026, 15:00 SGT`; verbal assurance unverified, GRN/procurement chain missing.
+- ER-03: Open — Lidia Holloway — `17 Dec 2026, 17:00 SGT`; board disclosure and rate benchmark.
+- ER-04: Blocked — Unassigned — `18 Dec 2026, 09:00 SGT`; SGD 6.4M inventory haircuts require ageing plus signed MY/TH count sheets.
+- ER-05: Open — Unassigned — due TBD; Harbour Legal formal invoices, service-period mapping, scope and approvals.
+- ER-06: Partial — Diego Siciliani — `17 Dec 2026, 12:00 SGT`; `FIN_POST_SG02` confirmed on 4/7/11 Dec night batches; named-operator attribution and remediation boundary unresolved.
+
+Manually reconcile every meeting or Copilot output against SharePoint `Evidence Request Tracker`. Do not convert a conditional bridge or unresolved gate into approval or held-tranche release.
+
+</details>
 
 ## Optional extension C — Outlook Calendar Meeting Prep (`Prepare for your meeting with Copilot`)
 
@@ -418,4 +541,4 @@ After the meeting ends and recap artifacts are ready:
 
 **Fallback**
 
-Direct **Copilot Chat prep** on the event is a **fallback** when proactive Insights are unavailable or unindexed. Use Prompt #23 only for this fallback. The Chat fallback is not evidence that the proactive Calendar Insights card works.
+Direct **Copilot Chat prep** on the event is a **fallback** when proactive Insights are unavailable or unindexed. Use Prompt #29 only for this fallback. The Chat fallback is not evidence that the proactive Calendar Insights card works.

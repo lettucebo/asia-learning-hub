@@ -30,6 +30,7 @@
 | 44–52 分钟 | 8 分钟 | 阶段 5 | 在 `General` 中重写并调整杂乱说明；保留未发送基线。 |
 
 可选 A、B 和 C 位于 52 分钟核心流程外。不要让它们超出核心流程。
+可选 A 是独立的 15–20 分钟 3 阶段模块（会议前/会议中/会议后）；课程前应预处理一份同租户 Recap，并预先生成 Word minutes。
 
 ## Meridian 收盘前故事 — 1 分钟脚本
 
@@ -92,20 +93,29 @@
 - **问：**“哪份重写保留了每笔金额和状态标签，同时避免将 Partial 或 Blocked 证据闸门转换为就绪状态？”
 - **留意：**重写必须包含确切的 ER 责任人/截止日期及附条件 SGD 18.0M 过渡桥。不得使用就绪承诺或全额续贷公告。
 
-### 可选 A — 实时 Teams Meeting Copilot 与 Recap
+### 可选 A — 3 阶段 Teams Meeting Copilot、Facilitator 与 Intelligent Recap（15–20 分钟）
 
-- **说：**使用启用了 Live Transcription 的另一场私人、已安排的 Teams 演示会议，会议时长至少 5 分钟，满足 Teams AI summary/Recap 阈值。预检 Organizer 和所有 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。不得使用阶段 3 未发送的草稿、Teams 频道会议或临时通话。运行 60 秒双人脚本，使用 live Meeting Copilot 展示决策、未关闭闸门、责任人及下一步行动，并严格在会议结束后核实 Recap。
-- **留意：**授课前确认租户允许 Teams meeting transcription 和 Meeting Copilot，并核实 Recording 已启用、共享文件可供 Presenter 访问（仅在展示 Recording 或共享文件链接时）。不要在实时会议中请求核实 Recap。
-- **问：**“Meeting Copilot 可从实时证据确认哪些 owner 或 next-action 字段，哪些事项仍未解决？”
-- **会议后：**会议结束且 recap artifacts 已就绪后，核实 Teams Intelligent Recap。授课前预检 Recording 已启用且共享文件可供 Presenter 访问（仅在展示 Recording 或共享文件链接时）。随后在 New Outlook 或 Outlook 网页版中打开 Outlook Calendar 中的同一场过去事件，查看 Meeting Recap in Outlook Calendar 的会议摘要、转录、录制及共享文件链接。排除范围包括 non-Teams meetings、ad-hoc calls、Teams channel meetings 和 M365 Group calendars。
-- **留意：**Recap 不批准贷款或核实证据。它必须区分建议、附条件批准及释放保留的 SGD 7.0M。
-
+- **说：**演示完整的排定会议流程：阶段 1 准备专用会议与 6 分钟议程，阶段 2 对比共享 Facilitator 与私有 Meeting Copilot，阶段 3 复核预处理的 Recap、Custom Summary、正式 Word minutes、Planner sync 与 email draft。保持 Stage 3 的 Outlook 草稿已保存且未发送。有关独立的 Outlook Calendar proactive Insights 演示，请参阅可选 C。
+- **课程前与 Fresh-CDX 准备：**
+  - 保留独立的实时路由 1 与路由 2 会议，或重置专用会议以进行全新排练。确认 Loop、Teams recording/transcription、Facilitator 与适用的 Microsoft 365 Copilot license；仅在 Planner/PowerPoint 演示时启用 Teams Public Preview。
+  - 路由 1：仅邀请获批准的 Presenter/Partner test accounts，以及可选的获批准但受邀缺席账号。**Send** 邀请，分享两份预读 DOCX 文件，并确认至少一位非组织者加入，以便议程可自动提取。选择 Presenter/Partner 实际使用的语言；朗读英文脚本时选择 **English**，朗读简体中文对话时选择 **简体中文（实际口语）**。Recording/Live Transcription 至少保持启用 5.5–6 分钟，并配合计时对话；在转录中大声说出缺席账号的确切 Teams display name 2–3 次，以获得匹配的 transcript/`@` evidence。
+  - 路由 2：保存仅组织者可见的排定会议；仅在使用英文脚本或随附英文 `optional-a-audio` 轨道（`recap-5m30s`/`live-90s`）时选择 **English**；零工具单人朗读后备方案若朗读简体中文路由 1 对话，则选择 **简体中文（实际口语）**。将 Allow Copilot and Facilitator = During and after the meeting、Facilitator = On、Recording/Live Transcription = on，Edge 播放时 camera off，并使用 `@Facilitator` 播种 4-topic agenda。语言不匹配会阻止 AI notes 生成。可选使用零工具后备方案：朗读路由 1 的全部 4 个脚本块，朗读时长 5.5–6 分钟，并在每段前说明讲者姓名与角色。
+  - 生成 `recap-5m30s.wav/mp3`，使用 [`optional-a-audio/README.md`](../../data-files/optional-a-audio/README.md) 和 [`Start-TeamsAudioWindow.ps1`](../../data-files/optional-a-audio/Start-TeamsAudioWindow.ps1)；在 Live Transcription 中核实 **Meeting opening cue** 后出现 **Meeting closing cue**。课程前预处理一份同租户 Recap，并预生成 Word minutes，因为 AI summary 与 Word output 可能需要几分钟。
+- **问：**“共享 teammate 应在何处为所有人行动，私有 pane 又应保留在哪个位置？”“哪些 speaker 与 timeline markers 是真实的，哪些是 synthetic single-mic attribution？”“哪些结果属于 Recap/model claim，哪些 owner/status/date 是 SharePoint tracker 中的 Ground Truth？”
+- **Watch-for coaching：**
+  - **Facilitator vs Copilot：**Facilitator 在 Chat/Loop Notes 中共享，可发起公开 agenda/Q&A/tasks；Meeting Copilot 为私有、以 catch-up 为导向，并可导出到 Word/Excel。仅 Teams 桌面应用提供弹出窗口；路由 2A 在 Teams 网页版/Edge 中使用右侧内嵌面板，不使用弹出窗口。Meeting 与 Recap Copilot 使用转录/聊天范围，不直接读取共享 DOCX/SharePoint 文件；在会议聊天中分享文件不会把其内容加入这些面板。
+  - **Route markers：**路由 1 的多人账号会创建真实且彼此不同的 Speakers bars 与 personalized `@` markers；路由 2只有一个 synthetic microphone speaker，因此 notes 须以 spoken name/role cues（而非 speaker identity）驱动。个性化 `@` marker 要求转录中的口语姓名与参会者的 Teams display name 匹配，并需要录制或转录。
+  - **Recap limits：**`Meet now` 不支持 Facilitator；`live-90s` 是持续 1 分钟的私有-Copilot 后备方案，低于 5 分钟 AI-summary 下限。Intelligent Recap 的 AI summary（AI notes 与后续任务）要求会议在受支持语言中转录至少 5 分钟。本演示同时启用 Recording + Live Transcription，以便完整 Recap 包含视频播放、Speakers bars、Topics & Chapters，以及录制/转录至少 10 分钟会议可用的 Video recap。不得声称 `Meet now` 永远无法支持基于转录的 Intelligent Recap。
+  - **Outlook Calendar Recap：**授课前启用 Recording（录制），并确认共享文件均可供 Presenter 访问。会议结束且 recap artifacts 已就绪后，在 New Outlook 或 Outlook 网页版中打开 Outlook Calendar 中的**同一场过去事件**，查看 **Meeting Recap in Outlook Calendar**，包括会议摘要、转录、录制及共享文件链接。官方排除范围包括非 Teams 会议、临时通话、Teams 频道会议及 M365 Group 日历。
+  - **GA vs Preview：**明确指出 `[GA]` 包含 recording/transcription、agenda/timers、Live Loop Notes、shared Q&A、absent mentions 与 Word；`[Public Preview]` 包含 Planner task sync 与 PowerPoint；Teams Mobile/Rooms、Verbal Phishing Protection、MCP 与租户开关均保持为 reference items。
+  - **Deprecation：**明确说明通过 `@Facilitator` 生成 Loop **file** 的功能已于 July 31, 2026 停用；实时 Loop **Notes** 保持 GA 且不受影响。
+  - **Evidence boundary：**Facilitator 无法在仅组织者参会或加密 sensitivity label 下自动提取议程。Recap 可能会误分类或遗漏证据；必须依据 tracker 人工核对 ER-01–ER-06、PCJ totals、covenant values 与 facility boundaries。不要称附条件 SGD 18.0M bridge 为 ready/approved，也不要释放 SGD 7.0M；full SGD 25.0M renewal 保持 un-cleared。
 ### 可选 C — Outlook Calendar Meeting Prep（`Prepare for your meeting with Copilot`）
 
 - **前置条件：**使用 Presenter 可访问的已安排且已预检的即将举行的 1:1 或内容丰富的演示会议。预检 Organizer 和 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。切勿向共享演示账号发送邀请；未发送的草稿不会触发 Insights。授课前，请核实 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings。
 - **说：**在 New Outlook 或 Outlook 网页版中打开已安排的会议事件，并检查顶部的 **Prepare for this meeting** Insights 卡片。
 - **留意：**覆盖 Overview、Tasks、Actions、Recap、Topics 及相关邮件/文档。**Show more** 可展开卡片其余内容；**suggested prompt（建议提示）** 可继续在聊天中通过 Copilot 准备会议。
-- **回退方案：**如果主动 Insights 不可用或未建立索引，活动事件中的直接 Copilot Chat prep（提示词 #23）是回退方案。明确说明 Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
+- **回退方案：**如果主动 Insights 不可用或未建立索引，活动事件中的直接 Copilot Chat prep（提示词 #29）是回退方案。明确说明 Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
 
 ## Existing Tenant Note
 

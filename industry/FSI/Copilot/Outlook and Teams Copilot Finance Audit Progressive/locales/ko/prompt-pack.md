@@ -226,41 +226,148 @@ Diego Siciliani가 시작한 이 Collateral-and-IT-Controls FIN_POST_SG02 ERP �
 재작성안을 Concise로 조정한 다음 Professional로 조정하세요. 신용, 재무 및 감사 대상자를 위한 개괄 위원회 요약을 작성하세요. 정확한 ER 담당자, 마감일 및 상태 레이블을 유지하고 SGD 25.0M 갱신과 조건부 SGD 18.0M 60일 브리지 및 보유 SGD 7.0M tranche를 구분하세요.
 ```
 
-## 20. Optional A — Meeting Copilot during the meeting
+## 20. Optional A (Phase 1 — Before Meeting) — Pre-Meeting Context & Briefing
 
-- **위치:** Meeting Copilot이 활성화된 라이브 Teams 미팅
-- **출처 / 미팅:** 캘린더, 트랜스크립트 및 미팅 채팅
-- **상태:** **라이브 요약만 수행 — 초대 또는 미팅 조치 없음.**
-
-```text
-지금까지 논의된 결정, 미해결 증빙 게이트, 담당자 및 마감일을 나열하세요. 확인된 사실과 검증되지 않은 발언을 구분하고 ER-04와 ER-05를 Unassigned로 표시하세요. 미팅 증빙과 SharePoint ER 트래커를 인용하세요.
-```
-
-## 21. Optional A — Meeting follow-up
-
-- **위치:** 라이브 Teams 미팅
-- **출처 / 미팅:** 미팅 채팅 및 지원 SharePoint 출처
-- **상태:** **Live meeting review only — no approval.**
+- **위치:** `Prepare for this meeting`(Outlook/Teams Calendar event form의 Copilot Chat) 또는 M365 Copilot Chat
+- **출처 / 미팅:** 전용 Meridian 미팅, 사전검토 DOCX 파일 2개 및 meeting chat
+- **상태:** **Briefing만 수행 — 미팅, 초대 또는 승인 조치 없음.**
+- **참고:** meeting-chat Copilot은 meeting chat text만 읽습니다. meeting chat에서 DOCX를 공유하거나 첨부해도 Meeting Copilot 또는 Recap Copilot이 DOCX 내용을 읽을 수 없습니다. 두 Meridian DOCX 파일은 `Prepare for this meeting` 또는 M365 Copilot Chat의 source로 유지합니다.
+- **언어:** 한국어 Route 1을 진행할 때는 Facilitator/Live Transcription에서 **한국어 (실제 발화 언어)**를 선택하고, English script 또는 번들 English track을 사용할 때는 **English**를 선택합니다. 선택한 언어와 실제 발화 언어가 일치하지 않으면 AI notes가 생성되지 않습니다.
 
 ```text
-위원회 경계를 요약하세요. SGD 25.0M은 승인되지 않았고 조건부 브리지는 60일간 SGD 18.0M이며 SGD 7.0M은 계속 보유합니다. SGD 17.8M 조정 차입 기반 대비 SGD 0.2M 차이를 확인하고 다음 조치를 나열하세요.
+Prepare a concise 1-minute Meridian pre-close credit briefing for the 18 Dec 2026 committee. Use the Meridian Pre-Close Executive Briefing and Meridian IT/Collateral Notes. State the flash YTD numbers (SGD 144.6M revenue +19.4%; SGD 5.1M PBT -27.8%; SGD 28.9M inventory +41.2%; SGD 13.5M trade receivables +64.3%), adjusted covenants (ICR 3.2x to 2.4x vs 2.75x; current ratio 1.31x to 1.19x vs 1.25x; DSO 58 to 63 days vs 60), and facility boundary (SGD 17.8M base; conditional 60-day SGD 18.0M bridge; SGD 7.0M held; SGD 25.0M renewal not cleared). Ask three pointed questions and list open ER-01–ER-06 gates with owner, status, due date and next evidence. Separate confirmed data from unverified speech.
 ```
 
-## 22. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
+## 21. Optional A (Phase 1 — Before Meeting) — Draft 6-Minute Timed Agenda for Facilitator
 
-- **위치:** Post-meeting Teams Intelligent Recap, 이후 Outlook Calendar의 같은 과거 이벤트
-- **출처 / 미팅:** 참석자, 트랜스크립트, 미팅 채팅 및 연결된 SharePoint 증빙
-- **사전 점검:** Live Transcription을 사용하는 별도의 비공개 예약 Teams 데모 미팅을 사용하고 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검합니다. 공유 데모 계정이 포함된 미팅은 사용하지 않습니다. Teams AI 요약/Recap 임계값을 충족하려면 미팅을 최소 5분 이상 진행합니다.
-- **녹화 사전 점검:** 녹화 링크를 표시할 경우 해당 미팅에서 녹화를 시작하거나 자동 녹화를 활성화하고, 결과 녹화가 Presenter로 열리고 재생되는지 확인합니다. 그렇지 않으면 데모에서 녹화를 생략합니다.
-- **공유 파일 사전 점검:** 공유 파일 링크를 표시할 경우 해당 공유 파일이 Presenter가 별도로 액세스할 수 있는지 확인합니다.
-- **상태:** **Post-meeting recap review only — no meeting or facility approval.**
-- **Outlook check:** New Outlook 또는 Outlook on the web에서 같은 과거 이벤트를 열고 Meeting Recap에서 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 확인합니다. 공식 제외 대상은 non-Teams meetings, ad-hoc calls, Teams channel meetings 및 M365 Group calendars입니다.
+- **위치:** New Outlook 또는 Outlook on the web의 Copilot meeting description
+- **출처 / 미팅:** `/Meridian_PreClose_Executive_Briefing.docx` 및 `/Meridian_IT_Access_and_Collateral_Review_Notes.docx`
+- **상태:** **초안 의제만 작성 — 참석자 및 초대 변경은 수동으로 유지.**
 
 ```text
-다음 항목을 포함한 증빙 중심 요약을 작성하세요. 결정, 담당자, 마감일, 상태, 출처 인용 및 위원회 영향. 조건부 브리지 또는 미해결 ER 게이트를 승인으로 바꾸지 마세요. 전면 갱신과 브리지의 차이를 유지하세요.
+Auto draft a 6-minute timed agenda for Meridian 18 Dec Pre-Close Credit Alignment. Use exactly 1.5 minutes for each of: (1) covenant impact and the ER-01 deadline conflict, (2) Top 5 exceptions and ER-02/ER-03/ER-05 evidence gaps, (3) ER-04 collateral haircuts and ER-06 FIN_POST_SG02 control gate, and (4) conditional 60-day SGD 18.0M bridge versus held SGD 7.0M boundary and next actions. Cite the referenced executive briefing and IT/collateral notes. Preserve all conflicting dates and mark Unassigned/TBD items as unresolved. Do not approve or release a facility.
 ```
 
-## 23. Optional C — Prepare for your meeting Copilot Chat fallback
+## 22. Optional A (Phase 2 — During Meeting) — @Facilitator Agenda, Timer & Live Meeting Q&A
+
+- **위치:** `@Facilitator`가 있는 shared meeting chat, Recording/Live Transcription 활성화
+- **출처 / 미팅:** agenda, live transcript, shared files 및 live Loop Notes
+- **상태:** `[GA]` **shared answer — private advisory 또는 승인 조치 없음.**
+
+**Agenda seed (solo/organizer-only route):**
+
+```text
+@Facilitator, here's the agenda: 1) Covenant impact & ER-01 (1.5 min); 2) Top 5 exceptions & ER-02/03/05 (1.5 min); 3) ER-04 collateral haircuts & ER-06 FIN_POST_SG02 control gate (1.5 min); 4) Conditional SGD 18.0M bridge vs held SGD 7.0M boundary & next actions (1.5 min).
+```
+
+Teams 채팅 mention menu에서 `@Facilitator`를 선택한 뒤 agenda seed를 붙여 넣으세요. live agent mention 없이 plain-text copy를 보내지 마세요.
+
+**Timer and live Q&A:**
+
+```text
+@Facilitator, add a timer for 2 minutes.
+```
+
+```text
+@Facilitator, in the shared meeting chat, synthesize the live discussion and shared Meridian files: list decisions, open evidence gates, exact owners and due dates, and separately mark unverified speech. Include ER-01's 17 Dec 2026, 17:00 SGT versus 18 Dec 2026, 12:00 SGT conflict, ER-04/ER-05 Unassigned and ER-06 FIN_POST_SG02. Cite meeting evidence and any files shared in this meeting; do not fabricate citations from unshared SharePoint lists—verify manually against the SharePoint Evidence Request Tracker. Keep the full SGD 25.0M renewal separate from the conditional SGD 18.0M 60-day bridge.
+```
+
+## 23. Optional A (Phase 2 — During Meeting) — @Facilitator Web-Grounded Benchmark Q&A
+
+- **위치:** shared `@Facilitator` meeting chat
+- **출처 / 미팅:** web benchmark content와 명확히 분리된 Meridian meeting facts
+- **상태:** `[GA]` **benchmark context만 제공 — 신용 자문 또는 승인 액션이 아닙니다.**
+- **사용:** `@Facilitator`를 입력하고 Teams mention menu에서 agent를 선택한 뒤 prompt body를 붙여 넣으세요. plain text는 live mention이 아닙니다.
+
+```text
+@Facilitator, search trusted, public web sources for a high-level credit-committee condition-precedent benchmark: covenant reporting, independent inventory evidence, control remediation and formal collateral/legal documentation. Separate each external benchmark from Meridian's exact facts. Do not apply an external recommendation to Meridian as an approval. Cite the benchmark source, and retain Meridian's source/owner/due-date ground truth: ER-01–ER-06, ER-01's conflicting 17/18 Dec dates, ER-04/ER-05 Unassigned, and FIN_POST_SG02. Finish with a “Held until” checklist for the SGD 7.0M tranche and an explicit no-approval statement.
+```
+
+## 24. Optional A (Phase 2 — During Meeting) — @Facilitator Planner Task Sync [Public Preview] & In-Meeting Word / PowerPoint Draft
+
+### 24a — Planner task capture `[Public Preview]`
+
+- **위치:** shared meeting chat 및 Facilitator Notes
+- **출처 / 미팅:** live decisions, owners 및 due dates
+- **상태:** `[Public Preview]` **task 생성/배정/조회만 수행; Notes의 Accept to sync를 표시합니다.**
+- **사용:** Teams에서 live `@Facilitator` mention을 선택한 다음 아래 prompt body 중 하나를 붙여 넣으세요.
+
+```text
+@Facilitator, from the live Meridian discussion create an owner-mapped follow-up task matrix in the meeting's Planner plan. Include ER-01 (owner Lidia Holloway; Lee Gu arbitrates the conflicting 17 Dec 2026, 17:00 SGT and 18 Dec 2026, 12:00 SGT deadlines), ER-02 (Isaiah Langer, 17 Dec 2026, 15:00 SGT), ER-03 (Lidia Holloway, 17 Dec 2026, 17:00 SGT), ER-04 (Unassigned, 18 Dec 2026, 09:00 SGT), ER-05 (Unassigned, due TBD) and ER-06 (Diego Siciliani, 17 Dec 2026, 12:00 SGT). For each, include status, exact evidence needed, due date and next action. Do not mark any task complete until SharePoint Evidence Request Tracker status is manually verified.
+```
+
+### 24b-1 — In-meeting Word `[GA]` draft
+
+- **위치:** `@Facilitator` shared meeting chat
+- **출처 / 미팅:** transcript, live Loop Notes 및 공유된 사전검토 파일
+- **상태:** **문서 초안만 작성; 생성에 수 분이 걸릴 수 있습니다.**
+- **참고:** `@Facilitator`를 통한 Loop file generation은 2026년 7월 31일에 종료되었으며 live Loop Notes는 `[GA]`로 유지됩니다.
+
+```text
+@Facilitator, create a formal Word document named Meridian 18 Dec Pre-Close Credit Committee Minutes. Use the transcript and live notes, include covenant impact, exact Top 5 exposure, ER-01–ER-06 owner/status/due-date matrix, the SGD 17.8M adjusted base, conditional 60-day SGD 18.0M bridge, SGD 0.2M gap and held SGD 7.0M. If asked, clarify “Use the transcript for discussion and the SharePoint Evidence Request Tracker for ground-truth status; do not approve or release any tranche.” No live `@Facilitator` Loop .loop file is requested.
+```
+
+### 24b-2 — Optional in-meeting PowerPoint `[Public Preview]` draft
+
+- **위치:** `@Facilitator` shared meeting chat
+- **상태:** `[Public Preview]` **테넌트 toggle이 활성화된 경우에만 사용하며 deck은 초안입니다.**
+
+```text
+@Facilitator, create a five-slide executive deck titled Meridian 18 Dec Bridge Boundary. Use Decision Boundary, covenant impacts, exact Top 5 exposure, ER-01–ER-06 owner/status/due-date matrix, FIN_POST_SG02 and the conditional/held capacity boundary. Mark the deck as a draft and require manual SharePoint Evidence Request Tracker verification before sharing.
+```
+
+## 25. Optional A (Phase 2 — During Meeting) — Private Meeting Copilot Gap Check & Boundary Verification
+
+- **위치:** Private Meeting Copilot pane(Teams web/Edge에서는 inline; Teams desktop app에서는 desktop pop-out 사용 가능)
+- **출처 / 미팅:** live meeting transcript 및 meeting chat(전사 후 최대 24h pre-meeting chat 포함)
+- **상태:** `[GA]` **private analysis만 수행 — shared post 또는 승인 없음.**
+
+```text
+As a private gap check for me, build this output from the live meeting transcript and meeting chat only. Do not reconcile against the Meridian executive briefing or IT/collateral notes inside Meeting Copilot, and do not assume direct access to shared DOCX or SharePoint files. Show only: (1) confirmed versus unverified facts, (2) ER-01–ER-06 owner/status/deadline exceptions, (3) the exact Top 5 total and PCJ IDs, (4) ICR/current ratio/DSO breaches, and (5) the SGD 17.8M base, SGD 0.2M gap, conditional SGD 18.0M 60-day bridge and SGD 7.0M held. Explicitly verify that the SGD 25.0M full renewal is neither cleared nor approved and that the bridge is not ready. Cite only transcript and meeting-chat evidence, and keep the ER-01 17 Dec 2026, 17:00 SGT versus 18 Dec 2026, 12:00 SGT conflict visible. The presenter must manually compare this output against the two Meridian DOCX pre-reads and the SharePoint `Evidence Request Tracker`; do not present those pre-reads or tracker items as if Meeting Copilot retrieved them.
+```
+
+## 26. Optional A (Phase 3 — After Meeting) — Custom Summary Template Prompt (Recap → Custom summary)
+
+- **위치:** Recap → Custom summary → Create template
+- **출처 / 미팅:** transcript, attendees, recording 및 최대 24시간 pre-meeting chat
+- **상태:** `[GA]` **saved summary template만 생성 — 적용 전 Preview.**
+
+```text
+Create and preview the “FSI Credit Committee Minutes” template with these sections: Decision Boundary; Covenant Impact; Top 5 Exceptions; ER-01–ER-06 Owner Matrix; Held Tranche Conditions; Open Questions; and Next Actions. Include exact owner, status, due date, source and committee impact for each ER row. Preserve the ER-01 conflicting deadlines, mark ER-04/ER-05 Unassigned and preserve FIN_POST_SG02 attribution/remediation status. State the base, gap, conditional bridge and held SGD 7.0M separately, and never convert the conditional bridge or unresolved gates into approval. Save and Apply to the meeting series only after Preview.
+```
+
+## 27. Optional A (Phase 3 — After Meeting) — Recap Copilot Evidence-Led Committee Matrix
+
+- **위치:** Recap Copilot 또는 Meeting Chat Copilot; 이후 Outlook Calendar의 같은 과거 이벤트
+- **출처 / 미팅:** recorded meeting transcript 및 meeting chat(최대 24시간 pre-meeting chat 포함)
+- **상태:** `[GA]` **matrix 검토만 수행 — SharePoint Evidence Request Tracker 수동 대조 필수.**
+- **사전 점검:** Live Transcription을 사용하는 별도의 비공개 예약 Teams 데모 미팅을 사용하고 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검합니다. 공유 데모 계정이 포함된 미팅은 사용하지 않습니다. Teams AI 요약/Recap 임계값을 충족하려면 미팅을 최소 5분 이상 진행합니다. 수업 전에 Recording(녹화)을 활성화하고 공유 파일을 Presenter가 액세스할 수 있는지 확인합니다.
+- **Outlook 확인:** New Outlook 또는 Outlook on the web에서 같은 과거 이벤트를 열고 Meeting Recap에서 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 확인합니다. 공식 제외 대상은 Teams가 아닌 미팅, 임시 통화, Teams 채널 미팅 및 M365 그룹 캘린더입니다.
+
+```text
+Create an evidence-led 18 Dec Meridian Credit Committee Matrix strictly from the recorded meeting transcript and meeting chat. Include columns: Decision; Confirmed/Unconfirmed; Owner; Due Date; Source Citation; Committee Impact; and Hold/Escalate/Release. Include flash YTD, all three covenant results, exact Top 5/PCJ exposure, ER-01–ER-06 statuses and owners, ER-01's conflicting deadlines, ER-06 FIN_POST_SG02, the SGD 17.8M base, SGD 0.2M gap, conditional 60-day SGD 18.0M bridge and held SGD 7.0M only when those facts are supported by the meeting transcript or meeting chat; do not assume access to shared DOCX or SharePoint files and do not fabricate citations from unshared SharePoint lists. Separate an external benchmark from Meridian evidence. Do not present the bridge as approved or ready, the full SGD 25.0M renewal as cleared, or held-tranche release as a decision. The presenter must manually cross-check every owner/status/date row and the facility boundary against the two Meridian DOCX pre-reads and the SharePoint `Evidence Request Tracker`.
+```
+
+## 28. Optional A (Phase 3 — After Meeting) — @Facilitator Post-Meeting Formal Word Minutes [GA] & Executive Deck [Public Preview]
+
+- **위치:** post-meeting의 meeting chat through `@Facilitator`
+- **출처 / 미팅:** recap, transcript, live notes 및 공유된 사전검토 파일
+- **상태:** **OneDrive의 초안 출력 — 공유 전 검토 및 교차 확인 필요.**
+- **사용:** Teams에서 live `@Facilitator` mention을 선택한 다음 아래 프롬프트 중 하나를 붙여 넣으세요.
+
+**Word Meeting Minutes `[GA]`:**
+
+```text
+@Facilitator, create formal Word Meeting Minutes for the 18 Dec 2026 Meridian Pre-Close Credit Committee. Include attendance and discussion summary, Decision Boundary, exact covenant impacts, Top 5/PCJ exposure, ER-01–ER-06 owner/status/due-date matrix and unresolved evidence items. Encode ER-01 as Open, owner Lidia Holloway, Lee Gu as arbitrator, email 17 Dec 2026, 17:00 SGT versus tracker 18 Dec 2026, 12:00 SGT; ER-02 as Partial, Isaiah Langer, 17 Dec 2026, 15:00 SGT; ER-03 as Open, Lidia Holloway, 17 Dec 2026, 17:00 SGT; ER-04 as Blocked, Unassigned, 18 Dec 2026, 09:00 SGT; ER-05 as Open, Unassigned, due TBD; ER-06 as Partial, Diego Siciliani, 17 Dec 2026, 12:00 SGT. Include conditional 60-day SGD 18.0M bridge, SGD 17.8M base, SGD 0.2M gap and held SGD 7.0M. Use the SharePoint Evidence Request Tracker only for manual ground-truth cross-check; do not state that the bridge or full SGD 25.0M renewal is approved.
+```
+
+**Executive deck `[Public Preview]`:**
+
+```text
+@Facilitator, create an executive PowerPoint deck that presents only the Decision Boundary, covenant impacts, exact Top 5 exposure, ER-01–ER-06 action matrix, FIN_POST_SG02 control gate and held/conditional capacity boundary. Use one slide for open evidence, one slide for bridge/held-tranche conditions and one final slide stating that the full SGD 25.0M renewal is not cleared or approved. Mark the deck as a draft and require manual source verification before sharing.
+```
+
+## 29. Optional C — Prepare for your meeting Copilot Chat fallback
 
 - **Where:** 이미 예약된 미팅 이벤트에서 New Outlook 또는 Outlook on the web의 Copilot Chat을 직접 엽니다.
 - **Prerequisites:** Presenter가 액세스할 수 있는 사전 점검된 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅을 사용합니다. 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 공유 데모 계정에는 초대를 보내지 않으며 미발송 초안은 Insights를 트리거하지 않습니다. 수업 전에 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings를 확인합니다.

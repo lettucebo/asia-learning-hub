@@ -53,15 +53,16 @@ Meridian Retail Group Pte. Ltd. 是虛構的區域企業：在新加坡、馬來
 
 ## 選修延伸
 
-### 選修 A — 即時 Teams Meeting Copilot 與 Intelligent Recap
+### 選修 A — 三階段 Teams Meeting Copilot、Facilitator 與 Intelligent Recap（15–20 分鐘）
 
-使用一場**獨立的私人、已排程 Teams 示範會議**，並啟用 Live Transcription。課前預檢 organizer 與所有 attendees，確認僅使用經授權且非共用的示範身分；絕對不要重複使用包含共用示範帳戶的會議。不得使用階段 3 的未寄會議草稿、Teams 頻道會議或 ad-hoc call。
+使用另一場獨立、專用的排定 Teams meeting；保留階段 3 的 Outlook 草稿為已儲存且未寄出。在 Meeting Options 中允許 Copilot 與 Facilitator 在 **會議期間及會議後**（During and after the meeting），將 Facilitator 設為 **On**，且僅使用核准的內部 demo/test 帳戶。
+交付前，請在 Facilitator 與 Live Transcription 選取與實際口說完全相符的**口說語言**。選取語言與實際口說不符會阻止 AI notes 產生。路線 1 必須選取 Presenter／Partner 實際口說的語言；英文腳本請選取 **English**，朗讀繁體中文路線 1 對話時請選取 **繁體中文（實際口說語言）**。路線 2 只在使用英文腳本或組合的英文 `optional-a-audio` 軌道（`recap-5m30s`／`live-90s`）時選取 **English**；零工具單人朗讀備援若朗讀繁體中文路線 1 對話，則選取 **繁體中文（實際口說語言）**，讓 Facilitator 產生即時 Notes。
 
-會議必須持續**至少 5 分鐘**，才符合 Teams AI summary/Recap 門檻。會議期間，執行 60 秒雙人腳本，使用即時 **Meeting Copilot** 找出決策、未完成閘門、負責人及下一步行動；不得在即時會議中驗證 Recap。只在會議結束後驗證 Recap。
+- **階段 1 — 會議前（3–5 分鐘）：**路線 1 向核准的 Presenter／Partner 帳戶寄送另一場示範邀請並分享兩份會前閱讀；路線 2 儲存僅限 organizer 的會議。請在 New Outlook／Outlook on the web 中使用 Copilot **Auto draft an agenda** 與 Context IQ `/` 參照，草擬一份 4 主題、6 分鐘（每主題 1.5 分鐘）的議程，或直接貼到 Teams Calendar／Loop Meeting Notes。使用 **Prepare for this meeting** 與 **Meet** app。兩份 Meridian DOCX 可作為 Prepare for this meeting／M365 Copilot Chat 的會前閱讀來源；meeting-chat Copilot 僅讀取聊天文字，因此在 meeting chat 中分享或附加 DOCX 不會讓 Meeting Copilot 或 Recap Copilot 讀取其內容；Meeting Copilot 與 Recap Copilot 改用會議逐字稿／聊天範圍。自動議程擷取至少需要一位非 organizer 參與者且不具有加密的 sensitivity label；路線 2 則在聊天中使用 `@Facilitator` 種子議程。對於獨立的 Outlook 行事曆主動式 Insights 教學，請參閱選修 C。
+- **階段 2 — 會議中（8–10 分鐘）：**Facilitator 是會議聊天／Loop Notes 中的共用 AI teammate；私人 Meeting Copilot 保持私人。在 Teams desktop app 中，使用 **Open private Copilot in new window** 彈出私人 Copilot。路線 2A 透過 `Start-TeamsAudioWindow.ps1` 在 Teams web／Edge 開啟會議時，請使用右側的**內嵌 Copilot 窗格**，因為桌面版專用的彈出控制項不可用。Meeting Copilot 使用即時逐字稿與 meeting chat，不會直接存取共用 DOCX／SharePoint 檔案。路線 1 使用核准的 5.5–6 分鐘雙人／多人 Meridian 對話，以產生真實發言者歸屬；路線 2 透過 [`recap-5m30s`](../../data-files/optional-a-audio/README.md) 搭配 [Start-TeamsAudioWindow.ps1](../../data-files/optional-a-audio/Start-TeamsAudioWindow.ps1)、手機／第二裝置或 VB-Cable 撥放，然後驗證開場與結尾提示。`live-90s` 僅作為 1 分鐘私人 Copilot `Meet now` 備援，且短於 AI summary 所需的 5 分鐘下限；`Meet now` 不支援 Facilitator；這不代表 `Meet now` 絕不能支援以逐字稿為基礎的 Intelligent Recap。作為零工具替代方式，請在僅限 organizer 的排定會議中朗讀 Route 1 的全部 4 個區塊，持續 5.5–6 分鐘；朗讀時說出每位 speaker 的姓名與角色前綴，並讓口說語言與選取語言一致（英文腳本或組合的英文 `optional-a-audio` 軌道 `recap-5m30s`／`live-90s` 選 **English**；零工具朗讀繁體中文 Route 1 對話則選 **繁體中文（實際口說語言）**）。Facilitator 與 `@Facilitator` 需要排定的 Teams meeting。個人化的姓名提及（`@`）標記要求逐字稿中的口說姓名與參與者的 Teams display name 相符，且已啟用錄製或轉錄；**Speakers** bar 區分實際不同的 Teams participants。單麥克風路線 2 的音訊只會顯示為一位發言者，而路線 1 的多人帳戶會顯示不同的發言者 bar 與 display-name `@` 標記。
+- **階段 3 — 會議後（4–5 分鐘）：**預先處理並保留一份同租用戶 Recap 與 Word 會議紀錄，因雲端處理可能需要數分鐘。開啟 **Recap**／近 30 天的 **Meeting Recaps** app，比對會後 AI summary 與 Facilitator Loop Notes；套用 **Custom summary**；在 Recap／會議聊天 Copilot 中使用錄製會議的逐字稿及 meeting chat（包含最多 24 小時的會前聊天），並針對 DOCX 會前閱讀與 SharePoint Evidence Request Tracker 手動交叉檢查，不要假設可直接存取檔案。Intelligent Recap AI summary（AI notes 與 follow-up tasks）要求以受支援語言進行且轉錄長度至少 5 分鐘。本示範持續啟用 Recording + Live Transcription，以支援完整 Recap，包括 video playback、Speakers bars、Topics & Chapters，以及至少 10 分鐘錄製／轉錄的 Video recap；匯出至 Word／Excel；接受 Planner sync；並透過 **Share** → **Share to email** 示範。僅展示草稿：**Save draft only — do not send**。 課前啟用 **Recording（錄影）**，並確認共用檔案簡報者可存取。接著在 Outlook 行事曆（New Outlook 或 Outlook on the web）開啟同一場過去會議，檢視 **Meeting Recap in Outlook Calendar**，包含會議摘要、逐字稿、錄影及共用檔案連結。正式排除範圍包括非 Teams 會議、ad-hoc call、Teams 頻道會議及 M365 Group 行事曆。
 
-會議結束且 recap 產物準備就緒後，驗證 **Teams Intelligent Recap**。課前啟用 **Recording（錄影）**，並確認共用檔案簡報者可存取。接著在 Outlook 行事曆（New Outlook 或 Outlook on the web）開啟同一場過去會議，檢視 **Meeting Recap in Outlook Calendar**，包含會議摘要、逐字稿、錄影及共用檔案連結。正式排除範圍包括非 Teams 會議、ad-hoc call、Teams 頻道會議及 M365 Group 行事曆。
-
-授課前確認租用戶允許 Teams meeting transcription 與 Meeting Copilot。
+排練前請規劃 Facilitator 限制與徽章：Recording／Live Transcription、議程／計時器／Loop Notes／Q&A／缺席者提及／Word generation 為 `[GA]`；Planner task sync 與 PowerPoint deck creation 為 `[Public Preview]`；Teams Rooms／Protection 參考項目與 MCP 可能受租用戶或功能可用性限制。透過 `@Facilitator` 產生 Loop **file** 已於 2026 年 7 月 31 日終止；即時 Loop **Notes** 仍為 `[GA]` 且不受影響。Facilitator Notes 使用單一 spoken language，不會自動由 Purview eDiscovery 收集，也不繼承 copy/paste block 或 watermark 設定。Microsoft Graph僅將會議錄影／逐字稿公開為唯讀的 callRecording／callTranscript 資源，不能作為上傳或 CDX-seeding 介面。請使用[實驗手冊中的 Meridian Ground Truth 檢查](./lab.md)，並與 SharePoint `Evidence Request Tracker` 手動調和輸出。
 
 ### 選修 B — 選用的自助租用戶資料建立（`M365DataGenerator`）
 
@@ -97,7 +98,7 @@ Meridian Retail Group Pte. Ltd. 是虛構的區域企業：在新加坡、馬來
 
 在 New Outlook 或 Outlook on the web 中開啟已排程的會議事件。檢視頂端的 **Prepare for this meeting** Insights 卡片，包括 Overview、Tasks、Actions、Recap、Topics 及相關郵件／文件。點擊 **Show more** 展開卡片其餘內容，或選取 **suggested prompt（建議提示語）**，在聊天中繼續準備。
 
-Fallback：如果主動式 Insights 無法使用或未建立索引，直接從會議事件使用 Copilot Chat 準備（提示語 #23）會是**備援方式**。Chat 備援不代表主動式行事曆 Insights 卡片可正常運作。
+Fallback：如果主動式 Insights 無法使用或未建立索引，直接從會議事件使用 Copilot Chat 準備（提示語 #29）會是**備援方式**。Chat 備援不代表主動式行事曆 Insights 卡片可正常運作。
 
 ## 示範成果
 
@@ -125,6 +126,7 @@ Fallback：如果主動式 Insights 無法使用或未建立索引，直接從�
 | [`./lab.md`](./lab.md) | 包含答案檢查的逐步五階段實驗手冊。 |
 | [`./prompt-pack.md`](./prompt-pack.md) | 可直接複製的提示語與明確的草稿／貼文狀態。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | 引導、流程與租用戶資料建立指引。 |
+| [`../../data-files/optional-a-audio/README.md`](../../data-files/optional-a-audio/README.md) | 選修 A 排定會議的音訊路線、預先處理、提示語檢查及 Graph／平台限制。 |
 | [`./data-preview.md`](./data-preview.md) | 所有已建立 Outlook、Teams、SharePoint 清單、工作簿及 DOCX 示範資料的唯讀預覽（不需建立租用戶資料）。 |
 | [`../../data-files/m365-seed/scenario.json`](../../data-files/m365-seed/scenario.json) | **119.5 KB**；權威的 Outlook 討論串、Teams 訊息、SharePoint 清單／資產及例外資料。 |
 | [`../../data-files/m365-seed/personas.json`](../../data-files/m365-seed/personas.json) | **2.5 KB**；Existing persona bindings 與顯示名稱／別名提示。 |

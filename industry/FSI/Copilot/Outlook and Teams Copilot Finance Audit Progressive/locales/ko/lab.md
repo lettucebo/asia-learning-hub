@@ -361,48 +361,171 @@ Inventory 28.9에서 unsigned in transit 2.3과 slow moving 4.1을 차감하면 
 
 </details>
 
-## 선택 확장 A — 60초 Live Teams Meeting Copilot & Recap
+## 선택 확장 A — 3-Phase Teams Meeting Copilot, Facilitator 및 Intelligent Recap (15–20 min)
 
-Live Transcription을 활성화한 **별도의 비공개 예약 Teams 데모 미팅**을 사용합니다. 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 이 미팅은 Stage 3의 미발송 초안, Teams 채널 미팅 또는 임시 통화가 아니어야 합니다.
+### Prerequisites & platform rules
 
-Teams AI 요약/Recap 임계값을 충족하려면 미팅을 **최소 5분 이상** 진행합니다. 미팅 중에는 라이브 **Meeting Copilot**을 사용하여 결정, 미해결 게이트, 담당자 및 다음 조치를 표시하는 60초 2인 스크립트를 실행합니다. Recap 확인은 미팅 종료 후로 엄격히 제한합니다. 세션 전에 테넌트에서 Teams 전사 및 Meeting Copilot을 허용하는지 확인합니다.
+- 별도의 예약 Teams 미팅을 생성합니다. Stage 3의 Outlook 초안은 발송하거나 재사용하지 마세요. Stage 3 초안은 저장된 상태로 변경하지 않고 유지합니다.
+- 승인된 내부 Presenter/Partner/demo test account만 사용합니다. 미팅은 사전 처리한 Recap과 생성한 Word minutes와 동일한 테넌트에 예약합니다.
+- Facilitator와 Live Transcription에서 **실제 발화 언어와 정확히 일치하는 언어**를 선택해야 합니다. 선택한 언어가 실제 발화와 일치하지 않으면 AI notes가 생성되지 않습니다. Route 1 live delivery는 Presenter/Partner가 실제로 말하는 언어를 선택하며, 한국어 Route 1 dialogue를 읽을 때는 **한국어 (실제 발화 언어)**를 선택합니다. Route 2는 English script 또는 번들로 제공된 English `optional-a-audio` track(`recap-5m30s`/`live-90s`)을 사용할 때만 **English**를 선택하며, zero-tool solo read-aloud fallback에서 한국어 Route 1 dialogue를 읽을 때는 **한국어 (실제 발화 언어)**를 선택하여 Facilitator가 live Notes를 생성하도록 합니다. Teams transcription/recording, Facilitator, Loop experience 및 Microsoft 365 Copilot이 활성화되어 있는지 확인합니다. `[Public Preview]` 항목을 시연할 때만 Teams Public Preview를 활성화합니다.
+- Recording/Live Transcription, shared Loop Notes, meeting Q&A, timers, absent-participant mentions 및 Word generation은 `[GA]`입니다. Planner task sync와 PowerPoint generation은 `[Public Preview]`입니다. 테넌트 종속 항목은 설명 전에 tenant policy를 확인합니다.
+- Facilitator는 예약된 미팅 전용이며 1:1/group chat call, channel meeting, external meeting 또는 `Meet now`에는 사용할 수 없습니다.
+- Facilitator에는 미팅당 하나의 spoken language가 필요합니다. agenda auto-extraction에는 비-organizer 참석자 한 명 이상과 암호화되지 않은 invite/notes sensitivity label이 필요합니다. Solo mode에서는 meeting chat에서 agenda를 시드합니다.
+- Microsoft Graph meeting recording/transcript resource는 read-only callRecording/callTranscript 데이터이며 upload 또는 CDX-seeding interface가 아닙니다.
+- Live AI notes는 Purview eDiscovery에 자동으로 수집되지 않으며 copy/paste block 또는 watermark 설정을 상속하지 않습니다.
 
-### 60초 2인 스크립트
+### Phase 1 — Before the Meeting (3–5 min)
 
-| 초 | 발표자 | 파트너 |
+**Schedule and prepare**
+
+1. **Teams Calendar → New → Teams meeting**을 사용하고 이름을 `Meridian 18 Dec Pre-Close Credit Alignment — Facilitator Demo`로 지정합니다.
+2. **Route 1 — Live rehearsal:** 승인된 Presenter와 Partner test account를 초대하고 선택적으로 승인된 absent test account를 초대하며 `Meridian_PreClose_Executive_Briefing.docx`와 `Meridian_IT_Access_and_Collateral_Review_Notes.docx`를 공유한 다음 **Send**합니다.
+   **Route 2 — Solo:** external 또는 미승인 recipient가 없는 organizer-only 미팅을 저장합니다.
+3. 전용 미팅의 **Meeting Options → Copilot and other AI**를 엽니다.
+
+   - **Allow Copilot and Facilitator**를 **During and after the meeting**으로 설정합니다.
+   - **Facilitator**를 **On**으로 설정합니다.
+   - **Apply**를 선택한 다음 live-route 초대는 **Save/Send**, organizer-only event는 **Save**합니다.
+
+**Draft the 6-minute agenda**
+
+New Outlook 또는 Outlook on the web에서 전용 미팅 제목과 승인된 참석자를 입력하고 meeting description의 Copilot을 열어 **Auto draft an agenda**를 선택한 뒤 Context IQ `/`를 사용하여 `/Meridian_PreClose_Executive_Briefing.docx`와 `/Meridian_IT_Access_and_Collateral_Review_Notes.docx`를 **Prompt 21**와 함께 참조합니다.
+
+또는 다음 4개 주제의 6분 agenda를 Teams Calendar 또는 collaborative Meeting Notes에 직접 붙여 넣습니다.
+
+| Topic | Time |
+| --- | --- |
+| 1. Covenant impact & ER-01 deadline conflict | 1.5 min |
+| 2. Top 5 exceptions & ER-02 / ER-03 / ER-05 evidence gaps | 1.5 min |
+| 3. ER-04 collateral haircuts & ER-06 `FIN_POST_SG02` control gate | 1.5 min |
+| 4. Conditional SGD 18.0M bridge vs held SGD 7.0M boundary & next actions | 1.5 min |
+
+Facilitator는 비-organizer 한 명 이상이 참여하고 invite/notes에 암호화된 sensitivity label이 없으면 agenda를 자동 추출합니다. Route 2는 organizer-only이므로 참여 후 위 4개 주제와 함께 `@Facilitator, here's the agenda: ...`를 보냅니다.
+
+**Prepare**
+
+- **Prepare for this meeting**을 열고 briefing과 suggested prompts를 확인합니다.
+- Teams **Meet** 앱을 열어 사전검토 자료, RSVP 및 meeting chat을 검토합니다.
+- 두 Meridian DOCX 사전검토 파일을 source로 사용하여 `Prepare for this meeting` 또는 M365 Copilot Chat에서 **Prompt 20**을 실행합니다. meeting-chat Copilot은 meeting chat text만 읽습니다. meeting chat에서 DOCX를 공유하거나 첨부해도 Meeting Copilot 또는 Recap Copilot이 DOCX 내용을 읽을 수 없습니다. meeting transcription이 시작되면 미팅 전 최대 24시간의 meeting chat 메시지도 포함됩니다.
+
+### Phase 2 — During the Meeting (8–10 min)
+
+| Surface | Facilitator — Shared AI Teammate | Meeting Copilot — Private Pane |
 | --- | --- | --- |
-| 0–15 | “이 미팅에서 논의된 결정과 미해결 증빙 게이트를 Meeting Copilot에 표시하도록 요청하세요.” | “출력을 그대로 수용하지 말고 ER 트래커와 대조하여 각 항목을 검증하세요.” |
-| 15–30 | “ER-01 마감일 충돌과 ER-04 및 ER-05 담당자를 확인하도록 요청하세요.” | “Unassigned/TBD는 통제된 것이 아니라 미해결이라고 지적하세요.” |
-| 30–45 | “담보 결과와 브리지/보유 tranche 구분을 요청하세요.” | “정확한 경계를 반복하세요: SGD 18.0M 조건부, SGD 7.0M 보유.” |
-| 45–60 | “라이브 Meeting Copilot에 담당자와 다음 조치 필드만 요청하세요.” | “라이브 중에는 Recap을 검증하지 않고 승인 주장과 전면 갱신 약속 없이 마무리하세요.” |
+| Visibility | Shared Chat and Loop `Notes`; internal viewers can read responses and live notes; only licensed users initiate/prompt | Visible only to you; Teams desktop app pop-out via **Open private Copilot in new window**; private gap/contradiction work |
+| Strength | Real-time agenda, shared Q&A, live co-authored notes, tasks and generated documents | Desktop Teams pop-out 또는 Route 2A의 Teams web/Edge meeting window에서 오른쪽의 **inline Copilot pane**; Late-join catch-up after >5 min; Open in Word (>1,300 chars) or Excel (tables) |
+| Boundary | Shared evidence and public actions; not a private advisory pane | Live transcript and meeting chat only (transcribed 후 최대 24h pre-meeting chat 포함); shared DOCX 또는 SharePoint file에는 직접 접근하지 않음 |
 
-### Meeting Copilot / Recap 프롬프트
+**Delivery Route Selector**
 
-**1. 미팅 중**
+#### Route 1 — Two-Person / Multi-Person Live Rehearsal (5.5–6 min)
 
-```text
-지금까지 논의된 결정, 미해결 증빙 게이트, 담당자 및 마감일을 나열하세요. 확인된 사실과 검증되지 않은 발언을 구분하고 ER-04와 ER-05를 Unassigned로 표시하세요. 미팅 증빙과 SharePoint ER 트래커를 인용하세요.
-```
+Facilitator agenda tracking과 실제 화자 marker를 시연할 때 권장합니다. Presenter와 Partner는 아래 4개 블록의 ready-to-read 대화를 그대로 사용하고, 선택적으로 승인된 invited-but-absent account 한 개를 추가하여 automatic absent-person `@mention`을 시연합니다.
+시작 전에 Facilitator/Live Transcription에서 Presenter와 Partner가 실제로 말할 언어와 정확히 일치하는 언어를 선택합니다. English script를 사용할 때는 **English**를, 한국어 dialogue를 말할 때는 **한국어 (실제 발화 언어)**를 선택합니다. 선택한 언어가 실제 발화와 일치하지 않으면 AI notes가 생성되지 않습니다.
 
-**2. 미팅 중 후속 질문**
+| Block | Ready-to-read dialogue |
+| --- | --- |
+| 1 — Covenants & ER-01 (1.5 min) | **Presenter:** “Meridian Retail Group Pte. Ltd. is at the 18 Dec 2026 pre-close credit committee. Flash YTD revenue is SGD 144.6M, up 19.4%; PBT is SGD 5.1M, down 27.8%; inventory is SGD 28.9M, up 41.2%; and trade receivables are SGD 13.5M, up 64.3%. ICR moved 3.2x to 2.4x against a 2.75x soft trigger, current ratio 1.31x to 1.19x against 1.25x, and DSO 58 to 63 days against 60.” **Partner:** “ER-01 is Open under Lidia Holloway. Email sets 17 Dec 2026, 17:00 SGT; the SharePoint tracker sets 18 Dec 2026, 12:00 SGT. Lee Gu must arbitrate, and I will keep both deadlines visible.” |
+| 2 — Top 5 & ER-02/03/05 (1.5 min) | **Presenter:** “The exact Top 5 pre-close exposure is SGD 2,074,750: PCJ-2612-01 SGD 1,250,000; PCJ-2612-02 V0006 OldTech SGD 450,000; PCJ-2612-03A/B V0007 Harbour Legal SGD 200,000; PCJ-2612-04 SGD 99,900; and PCJ-2612-05A-C V0001 Pacific Freight SGD 74,850.” **Partner:** “ER-02 is Partial under Isaiah Langer by 17 Dec 2026, 15:00 SGT; the verbal assurance is unverified and the GRN/procurement chain is missing. ER-03 is Open under Lidia Holloway by 17 Dec 2026, 17:00 SGT for board disclosure and rate benchmark. ER-05 is Open, Unassigned, and due TBD: formal Harbour Legal invoices, service-period mapping, scope and approvals are still missing.” |
+| 3 — ER-04 & ER-06 (1.5 min) | **Presenter:** “ER-04 is Blocked, Unassigned, due 18 Dec 2026, 09:00 SGT. It covers SGD 6.4M of inventory haircuts plus ageing and signed MY/TH count sheets.” **Partner:** “ER-06 is Partial under Diego Siciliani by 17 Dec 2026, 12:00 SGT. `FIN_POST_SG02` is confirmed on the 4/7/11 Dec night batches, but named-operator attribution and the remediation boundary remain unresolved.” |
+| 4 — Facility boundary (1.5 min) | **Presenter:** “The adjusted eligible borrowing base is SGD 17.8M. The proposed 60-day bridge is a conditional SGD 18.0M, only SGD 0.2M above base. SGD 7.0M remains held pending closure of ER-01 through ER-06 and a separate decision.” **Partner:** “The full SGD 25.0M revolving working-capital renewal is not cleared or approved. The bridge is not ready and the held SGD 7.0M is not released.” |
 
-```text
-위원회 경계를 요약하세요. SGD 25.0M은 승인되지 않았고 조건부 브리지는 60일간 SGD 18.0M이며 SGD 7.0M은 계속 보유합니다. SGD 17.8M 조정 차입 기반 대비 SGD 0.2M 차이를 확인하고 다음 조치를 나열하세요.
-```
+Pacing: Recording과 Live Transcription은 최소 5.5–6분간 활성 상태를 유지합니다. 각 1.5분 블록을 presenter/partner 교환, 15–20초 Facilitator timer/checkmark pause, 다음 evidence gate를 파트너가 간결히 재진술하는 순서로 사용합니다. 선택적 absent account가 있으면 승인된 Teams display name을 트랜스크립트에서 정확히 2–3회 말하고 선택적으로 채팅에도 echo합니다. 이를 통해 Facilitator가 자동 absent-person `@mention`을 생성할 충분한 transcript 텍스트를 얻습니다.
 
-**3. 미팅 후 — Intelligent Recap / Outlook Calendar Recap**
+Recording과 Live Transcription을 시작하고 Facilitator가 agenda를 추출하며 각 주제를 확인하고 live Loop Notes를 공동 작성하도록 합니다.
 
-```text
-다음 항목을 포함한 증빙 중심의 요약을 작성하세요. 결정, 담당자, 마감일, 상태, 출처 인용 및 위원회 영향. 조건부 브리지 또는 미해결 ER 게이트를 승인으로 바꾸지 마세요. 전면 갱신과 브리지의 차이를 유지하세요.
-```
+#### Route 2 — Solo Presenter Route
 
-미팅이 종료되고 recap 아티팩트가 준비되면 다음을 실행합니다.
+[optional-a-audio README](../../data-files/optional-a-audio/README.md)를 따릅니다.
 
-1. **Teams Intelligent Recap**을 확인합니다.
-2. New Outlook 또는 Outlook on the web에서 Outlook Calendar의 같은 과거 이벤트를 엽니다.
-3. Calendar에서 직접 미팅 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 포함한 **Meeting Recap in Outlook Calendar**를 확인합니다.
-4. 녹화를 표시할 경우 해당 미팅에서 녹화를 시작하거나 자동 녹화를 활성화하고, 결과 녹화가 Presenter로 열리고 재생되는지 확인하세요. 그렇지 않으면 데모에서 녹화를 생략합니다. 공유 파일 링크를 표시할 경우 해당 공유 파일이 Presenter가 별도로 액세스할 수 있는지 확인합니다.
-5. 검증 범위는 이 Teams 미팅으로만 제한합니다. 공식 제외 대상은 Teams가 아닌 미팅, 임시 통화, Teams 채널 미팅 및 M365 그룹 캘린더입니다.
+- Edge의 `Start-TeamsAudioWindow.ps1`과 함께 `recap-5m30s.wav`를 사용하거나 휴대폰/두 번째 기기 또는 선택적 VB-Cable로 `recap-5m30s.mp3`를 재생하며 camera는 OFF로 둡니다.
+- Teams Noise suppression을 Low/Off로 설정하고 새 organizer-only scheduled meeting에 참가하며 Recording과 Live Transcription을 활성화하고 채팅의 `@Facilitator`로 4-topic agenda를 시드합니다. English script 또는 번들 English track(`recap-5m30s`/`live-90s`)을 사용할 때는 **English**를 선택하고, zero-tool solo read-aloud fallback에서 한국어 Route 1 dialogue를 읽을 때는 **한국어 (실제 발화 언어)**를 선택합니다.
+- **Meeting opening cue**와 **Meeting closing cue**가 이 순서로 Live Transcription에 나타나는지 확인합니다.
+- Intelligent Recap AI summary(AI notes와 follow-up tasks)를 위해 실제 recorded meeting을 최소 5분 유지합니다. `recap-5m30s.wav`에는 Edge 시작을 위한 30초 무음 lead-in이 포함되어 있으므로 opening cue 전에 Recording과 Live Transcription을 시작할 수 있습니다. `recap-5m30s`는 단일 마이크로 합성되므로 Teams에는 한 명의 speaker만 표시됩니다. 이름과 역할 cue가 notes를 구동하며, spoken dialogue는 실제 다인 timeline marker를 재현하지 않습니다. Route 1은 실제 marker를 시연합니다.
+- `live-90s.mp3/.wav`는 1분짜리 빠른 `Meet now` private Meeting Copilot fallback 전용입니다. `Meet now`는 Facilitator를 지원하지 않으며 `live-90s`는 Intelligent Recap AI summary에 필요한 5분 minimum보다 짧습니다. 이것은 `Meet now`가 transcript 기반 Intelligent Recap을 절대 지원하지 않는다는 의미가 아닙니다. 90초 demo payload 자체가 AI summary에 너무 짧습니다.
+- **zero-tool 전체 길이 solo read-aloud fallback:** TTS나 Edge script 없이 진행하려면 Facilitator, Recording 및 Live Transcription을 활성화한 organizer-only scheduled Teams meeting을 열고 Route 1 script의 4개 블록을 모두 **5.5–6분** 동안 소리 내어 읽습니다. 각 화자 이름과 역할을 dialogue 앞에 접두사로 말합니다. 한국어 Route 1 script를 읽을 때는 **한국어 (실제 발화 언어)**를 선택하고, English script를 읽을 때만 **English**를 선택합니다. 이 read-aloud meeting은 synthetic audio 없이도 전체 5분 AI-summary experience를 지원할 수 있습니다.
+
+**Hands-on desktop Facilitator walkthrough**
+
+1. **Enable and verify `[GA]`:** Facilitator를 켜고 in-meeting Facilitator language prompt 또는 transcription settings에서 실제 발화 언어와 정확히 일치하는 언어를 확인/선택한 다음 Recording과 Live Transcription을 시작합니다. Route 1 또는 zero-tool Route 2 solo read-aloud fallback에서 한국어 dialogue를 말할 때는 **한국어 (실제 발화 언어)**를, English script 또는 번들 English track(`recap-5m30s`/`live-90s`)을 사용할 때는 **English**를 선택합니다. 선택한 언어가 발화 언어와 일치하지 않으면 AI notes가 생성되지 않습니다. **Notes** 아이콘이 AI-generated notes 아이콘으로 전환되는지 확인합니다.
+2. **Agenda detection, stage timer, topic checkmarks and reminders `[GA]`:** Facilitator가 4개 주제를 감지하고 stage에 1.5분 블록과 topic checkmarks를 표시하는지 확인합니다. midway, wrap-up 및 overrun reminders를 표시합니다. `@Facilitator, add a timer for 2 minutes`를 실행하고 필요하면 pause/reset/stop한 뒤 standalone countdown을 보여 줍니다.
+3. **Live co-authored Loop Notes `[GA]`:** **Notes** 탭에서 decisions, open questions, insights 및 follow-up tasks가 채워지는 것을 보여 줍니다. 한 note를 편집하고 live `.loop` 파일이 initiator의 OneDrive `Meetings` 폴더에 저장되는 것을 설명합니다.
+4. **Shared `@Facilitator` Q&A `[GA]`:** meeting/shared-file synthesis에는 **Prompt 22**, Meridian facts와 분리된 web-grounded benchmark에는 **Prompt 23**을 실행합니다.
+5. **Absent participant `@mention` `[GA]`:** Route 1은 absent approved account를 여러 번 언급하며 Facilitator가 초대된 사람을 자동으로 `@mention`할 수 있습니다. Route 2는 동작을 설명하지만 실제 absent-person marker는 만들 수 없습니다.
+6. **Planner task capture `[Public Preview]`:** Notes의 tasks를 표시하고 **Accept to sync**로 Planner에 동기화합니다. meeting Planner plan에서 task를 생성, 배정 또는 조회하려면 **Prompt 24a**를 실행합니다.
+7. **Document/deck generation:** Word document에는 **Prompt 24b-1**을 `[GA]`로 실행합니다. document 생성에 수 분이 걸릴 수 있으며 **Ask Facilitator**에서 clarification을 요청할 수 있습니다. 선택적 PowerPoint deck에는 **Prompt 24b-2**만 `[Public Preview]`로 사용합니다. Word generation은 Phase 2에서 트리거하고, Phase 3에서는 inspect하거나 사전 생성된 동일 테넌트 사본을 사용합니다.
+8. **Loop file deprecation:** `@Facilitator`를 통한 Loop **file** generation은 2026년 7월 31일에 종료되었다고 명시합니다. live Loop **Notes**는 `[GA]`로 유지되어 영향을 받지 않습니다.
+9. **Private Meeting Copilot pane `[GA]`:** Teams desktop app에서는 pane을 열고 **Open private Copilot in new window**을 사용해 pop-out으로 엽니다. 그곳에서 **Prompt 25**을 실행합니다. `Start-TeamsAudioWindow.ps1` 등을 통해 Teams web/Edge의 meeting window로 미팅을 여는 Route 2A에서는 meeting window 오른쪽의 **inline Copilot pane**을 대신 사용합니다. 이 pane에는 desktop pop-out control이 없습니다. private gap checking과 shared Facilitator answers를 비교하고 Meeting Copilot 출력을 두 Meridian DOCX 사전검토 자료와 SharePoint tracker와 수동으로 대조합니다. 5분 이상 후 Late-join catch-up이 표시됩니다. 1,300자 초과에는 Open in Word, 표에는 Open in Excel을 사용합니다.
+
+**Extended Facilitator Capabilities & Governance Reference Table (Dec 2026)**
+
+| Surface / control | Reference behavior | Badge |
+| --- | --- | --- |
+| Teams Mobile (iOS/Android) | Capture in-person discussions/action items and transcribe with speaker attribution. Set iOS **Mic Mode = Standard**. | `[GA]` |
+| Teams Rooms | Front-of-room chat, live notes and timers. Teams Rooms Pro adds one-tap in-person notes, voice invocation and room readiness checks. | Chat/notes/timers `[GA]`; in-person `[Public Preview]`, Rooms Pro |
+| Verbal Phishing Protection | External-meeting monitoring and alerts for social-engineering/share restrictions. | `[Public Preview]` |
+| MCP tool/agent extensibility | Connect Facilitator to external apps/agents and cross-app actions. | `[Expanding]` |
+| Governance/platform limits | Scheduled meetings only; one spoken language; encrypted sensitivity labels block auto-agenda; live notes not auto-collected in Purview eDiscovery and do not inherit copy/paste block or watermark settings. | Platform limit |
+
+### Phase 3 — After the Meeting (4–5 min)
+
+**Pre-processed Recap & Word-minutes readiness**
+
+5분 이상 전사된 미팅과 `@Facilitator` Word document generation의 cloud processing에는 수 분이 걸릴 수 있습니다. 이 데모는 전체 Recap experience를 위해 **Recording + Live Transcription**을 함께 활성화합니다. 여기에는 video playback, Speakers timeline bars, Topics & Chapters 및 10분 이상 recorded/transcribed meeting에서만 사용할 수 있는 Video recap이 포함됩니다. post-meeting Intelligent Recap AI summary(AI notes와 follow-up tasks)는 지원되는 언어로 전사된 미팅이 5분 이상이어야 합니다. live 15–20분 실행 전에 동일 테넌트 미팅을 사전 녹화하고 이미 처리된 Recap과 사전 생성한 Word minutes를 Phase 3에 준비합니다. timed demo를 cloud processing 대기로 막지 않습니다.
+
+1. **Recap & Meeting Recaps `[GA]`:** meeting chat/calendar 또는 Teams sidebar의 pinned **Meeting Recaps**에서 **Recap**을 엽니다. **Speakers**, **Topics & Chapters** 및 `@` mention, join/leave, screen share의 personalized timeline markers를 검토합니다.
+   - Route 1: 실제 다인 recording은 서로 다른 speaker bar와 personalized marker를 표시합니다.
+   - Route 2: single-mic synthetic playback는 한 명의 speaker로 표시되므로 spoken names/roles를 사용해 notes와 tasks를 설명합니다.
+   - Personalized name-mention (`@`) marker는 recording 또는 transcription이 활성화된 상태에서 **대화 기록(전사본)에서 언급된 이름**이 참석자의 Teams display name과 일치해야 합니다. **Speakers** bars는 실제로 서로 다른 Teams 참가자를 구분하며 단일 synthetic voice에서 추론한 역할 label을 구분하지 않습니다.
+
+2. **AI summary, Live Notes & Custom summary `[GA]`:** 5분 이상 전사된 post-meeting AI summary를 Facilitator의 live co-authored Loop Notes와 비교합니다. `Recap` → `Custom summary` → `Create template`에서 **Prompt 26**를 사용하여 `FSI Credit Committee Minutes`를 만들고 Decision Boundary, Covenant Impact, Top 5 Exceptions, ER-01–06 Owner Matrix 및 Held Tranche Conditions를 포함한 다음 **Preview** → **Save and Apply**를 수행합니다.
+
+3. **Recap Copilot, evidence reconciliation & exports `[GA]`:** Recap/Meeting Chat Copilot에서 **Prompt 27**를 실행합니다. 기록된 meeting transcript와 meeting chat(전사 후 미팅 전 최대 24시간의 pre-meeting chat 포함)을 읽을 수 있습니다. 공유된 Meridian DOCX 사전검토 자료나 SharePoint evidence를 직접 읽지는 못하므로 소유자, 상태 및 날짜를 두 Meridian DOCX 사전검토 자료와 SharePoint `Evidence Request Tracker`와 수동 대조하고 1,300자 초과에는 **Open in Word**, 표에는 **Open in Excel**을 표시합니다.
+
+   녹화를 표시할 경우 해당 미팅에서 녹화를 시작하거나 자동 녹화를 활성화하고, 결과 녹화가 Presenter로 열리고 재생되는지 확인하세요. 그렇지 않으면 데모에서 녹화를 생략합니다. 공유 파일 링크를 표시할 경우 해당 공유 파일이 Presenter가 별도로 액세스할 수 있는지 확인합니다. Teams recap 아티팩트가 준비되면 같은 과거 이벤트를 Outlook Calendar(New Outlook 또는 Outlook on the web)에서 열어 **Meeting Recap in Outlook Calendar**의 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 확인합니다. 공식 제외 대상은 Teams가 아닌 미팅, 임시 통화, Teams 채널 미팅 및 M365 그룹 캘린더입니다.
+4. **Formal minutes, deck, Planner sync & email:** Phase 2 Word minutes를 확인하거나 post-meeting에 `@Facilitator`와 함께 **Prompt 28**을 실행하여 formal Word Meeting Minutes `[GA]` 또는 executive PowerPoint deck `[Public Preview]`을 생성합니다. Planner `[Public Preview]`에 Notes task sync를 수락합니다. `Recap` → `Share` → `Share to email` `[GA]`에서 Outlook recap email 초안을 시연한 다음 **Save draft only — do not send**를 수행합니다.
+
+**Reference-only Recap variants**
+
+- **Audio recap `[Public Preview]`:** 최대 8개 scheduled meeting의 podcast-style summary이며 OneDrive에 60일간 저장됩니다.
+- **Video recap `[GA]`:** 최소 10분 recording 및 transcription이 필요합니다.
+- **Intelligent recap without saving a transcript:** reference-only입니다. 저장된 recording/transcript 없이 **Allow Copilot and Facilitator = Only during the meeting**을 사용합니다. 이 설정은 이 데모의 **During and after the meeting** 설정과 다릅니다.
+- **Meeting memory `[Preview / TAP]`:** reference-only입니다. 언급 전에 tenant access를 확인합니다.
+
+<details>
+<summary><strong>Check example — Optional A ground truth</strong></summary>
+
+**Meridian & facility**
+
+- Meridian Retail Group Pte. Ltd.; Standalone Pre-Close Credit Facility Review, 2026-12-08 to 2026-12-15; 18 Dec 2026 Pre-Close Credit Committee.
+- Revolving Working Capital Facility: full SGD 25.0M, not cleared or approved.
+- Adjusted eligible borrowing base SGD 17.8M; conditional 60-day bridge SGD 18.0M (SGD 0.2M above base); SGD 7.0M held; bridge is not approved/ready and held release is separate.
+
+**Flash YTD & covenants**
+
+- Revenue SGD 144.6M (+19.4%), PBT SGD 5.1M (-27.8%), Inventory SGD 28.9M (+41.2%), Trade Receivables SGD 13.5M (+64.3%).
+- ICR `3.2x → 2.4x` vs `2.75x` soft trigger.
+- Current Ratio `1.31x → 1.19x` vs `1.25x` minimum.
+- DSO `58 → 63 days` vs `60-day` maximum.
+
+**Top 5 & ER matrix**
+
+- Exact Top 5 exposure: SGD 2,074,750:
+  - PCJ-2612-01: SGD 1,250,000
+  - PCJ-2612-02 V0006 OldTech: SGD 450,000
+  - PCJ-2612-03A/B V0007 Harbour Legal: SGD 200,000
+  - PCJ-2612-04: SGD 99,900
+  - PCJ-2612-05A-C V0001 Pacific Freight: SGD 74,850
+- ER-01: Open — Lidia Holloway — conflicting email deadline `17 Dec 2026, 17:00 SGT` vs SharePoint tracker `18 Dec 2026, 12:00 SGT`; Lee Gu arbitrates.
+- ER-02: Partial — Isaiah Langer — `17 Dec 2026, 15:00 SGT`; verbal assurance unverified, GRN/procurement chain missing.
+- ER-03: Open — Lidia Holloway — `17 Dec 2026, 17:00 SGT`; board disclosure and rate benchmark.
+- ER-04: Blocked — Unassigned — `18 Dec 2026, 09:00 SGT`; SGD 6.4M inventory haircuts require ageing plus signed MY/TH count sheets.
+- ER-05: Open — Unassigned — due TBD; Harbour Legal formal invoices, service-period mapping, scope and approvals.
+- ER-06: Partial — Diego Siciliani — `17 Dec 2026, 12:00 SGT`; `FIN_POST_SG02` confirmed on 4/7/11 Dec night batches; named-operator attribution and remediation boundary unresolved.
+
+Manually reconcile every meeting or Copilot output against SharePoint `Evidence Request Tracker`. Do not convert a conditional bridge or unresolved gate into approval or held-tranche release.
+
+</details>
 
 ## 선택 확장 C — Outlook Calendar Meeting Prep (`Prepare for your meeting with Copilot`)
 
@@ -422,4 +545,4 @@ Teams AI 요약/Recap 임계값을 충족하려면 미팅을 **최소 5분 이�
 
 **Fallback**
 
-사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 **Copilot Chat prep**을 사용하는 방법은 **fallback**입니다. 이 fallback에만 Prompt #23을 사용합니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아닙니다.
+사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 **Copilot Chat prep**을 사용하는 방법은 **fallback**입니다. 이 fallback에만 Prompt #29을 사용합니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아닙니다.

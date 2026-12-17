@@ -31,6 +31,7 @@
 | 44～52分 | 8分 | Stage 5 | `General`で雑然としたメモを書き換えて調整し、未送信の基準を維持する。 |
 
 任意 A、B、C は余剰時間または持ち帰り課題として52分コア手順の外で使用します。コア手順を超過させないでください。
+任意 A は独立した15～20分の3フェーズモジュール（セッション前／セッション中／セッション後）です。セッション前に同一テナントのRecapを1件事前処理し、Word議事録を事前生成してください。
 
 ## Meridian の決算前ストーリー — 1分の台本
 
@@ -94,20 +95,29 @@
 - **質問：** 「どの書き換えがすべての金額とステータスラベルを保持しつつ、PartialまたはBlockedの証跡ゲートを準備完了に変換しないでしょうか。」
 - **注意：** 書き換えには正確なER担当者、期限、条件付きSGD 18.0Mブリッジ融資を含めます。準備完了の約束や完全更新の発表にはしません。
 
-### 任意 A — Live Teams Meeting Copilot & Recap
+### 任意 A — 3フェーズ Teams Meeting Copilot、Facilitator & Intelligent Recap（15～20分）
 
-- **説明：** Live Transcriptionを有効にした別のプライベートでスケジュール済みのTeamsデモ会議を使用します。主催者と全参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。これは、Stage 3の未送信下書き、Teamsチャンネル会議、アドホック通話ではありません。会議はTeams AI summary/Recapの閾値を満たすため最低5分以上にします。60秒の2名スクリプトをlive Meeting Copilotで実行し、判断、未完了ゲート、担当者、次のアクションを明らかにします。45～60秒ではowner/next-action項目のみを尋ね、ライブ中にRecapを確認しません。Recapの確認は厳密に会議終了後に行います。
-- **注意：** セッション前に、テナントでTeams会議文字起こしとMeeting Copilotが許可されていることを確認します。ライブ会議アクションとしてRecapの確認を依頼しません。
-- **質問：** 「live Meeting Copilotがlive証跡から確認できる担当者またはnext-action項目は何で、どれが未解決のままですか。」
-- **会議後：** 会議終了後、Recap成果物が利用可能になったらTeams Intelligent Recapを確認します。録画または共有ファイルリンクを表示する場合は、授業前に**Recording（録画）**を有効にし、共有ファイルがPresenterからアクセス可能であることを確認します。続いて、New OutlookまたはOutlook on the webで、同じ過去のイベントをOutlookカレンダーに開き、会議要約、文字起こし、録画、共有ファイルリンクを含むMeeting Recapを表示します。対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
-- **注意：** Recapは融資枠を承認したり、証跡を検証したりしません。推奨案、条件付き承認、保留SGD 7.0Mの解放を区別する必要があります。
-
+- **説明：** 完全なスケジュール会議フローをデモします。フェーズ1で専用会議と6分アジェンダを準備し、フェーズ2で共有FacilitatorとプライベートMeeting Copilotを対比し、フェーズ3で事前処理済みのRecap、Custom Summary、正式なWord議事録、Planner sync、email draftを確認します。Stage 3のOutlook下書きは保存したまま送信しません。スタンドアロンのOutlookカレンダー proactive Insights の操作手順については、任意 C を参照してください。
+- **事前準備とFresh-CDX準備：**
+  - Live Route 1とRoute 2の会議を別に用意するか、専用会議をリセットして新しいリハーサルを行います。Loop、Teams recording/transcription、Facilitator、該当するMicrosoft 365 Copilotライセンスを確認し、Planner/PowerPointデモのみTeams Public Previewを有効にします。
+  - Route 1：承認済みのPresenter/Partnerテストアカウントと、任意で招待済み不在の承認済みアカウントのみを招待します。招待を**Send**し、事前資料DOCXファイル2つを共有し、オーガナイザー以外の参加者が少なくとも1名参加してアジェンダ自動抽出が実行できることを確認します。Presenter/Partnerが実際に話す正確な言語を選択します。日本語で話す場合は **日本語（実際に話す言語）**、English scriptの場合は **English** を選択します。タイムド交互発言ではRecording/Live Transcriptionを少なくとも5.5～6分間有効にし、不在アカウントの正確なTeams表示名を文字起こし／`@` evidenceに一致させるため2～3回読み上げます。
+  - Route 2：オーガナイザーのみのスケジュール会議を保存し、English scriptまたは同梱のEnglish `optional-a-audio`トラック（`recap-5m30s` / `live-90s`）を使用する場合は **English** を選択し、ツール不要のsolo read-aloud fallbackでRoute 1の日本語ダイアログを読み上げる場合は **日本語（実際に話す言語）** を選択します。Allow Copilot and Facilitator = During and after the meeting、Facilitator = On、Recording/Live Transcription = on、Edge再生時はcamera offとし、4トピックのアジェンダを`@Facilitator`でシードします。言語が一致しないとAI notesは生成されません。必要に応じてツール不要のfallbackを使用し、Route 1の4ブロックをすべて話者名とrole prefixを付けて5.5～6分かけて読み上げます。
+  - `recap-5m30s.wav/mp3`を生成し、[`任意A audio README`](../../data-files/optional-a-audio/README.md)と`Start-TeamsAudioWindow.ps1`を使用します。Live Transcriptionで**Meeting opening cue**、続いて**Meeting closing cue**を確認します。授業前に同一テナントのRecapを事前処理し、Word議事録を事前生成します。AI summaryとWord出力には数分かかる場合があります。
+- **質問：** 「共有チームメイトはどこで全員向けに動作し、プライベートpaneはどこでプライベートのままにするべきですか。」「どの話者／タイムラインマーカーが実在し、どれがsynthetic single-mic attributionですか。」「どの結果がRecap/model claimで、どのowner/status/dateがSharePoint trackerのGround Truthですか。」
+- **Watch-for coaching：**
+  - **Facilitator vs Copilot：** FacilitatorはChat/Loop Notesで共有され、public agenda/Q&A/tasksを開始できます。Meeting Copilotはプライベートでcatch-up向けで、Word/Excelへエクスポートできます。Teamsデスクトップアプリではdesktop pop-outを利用できます。Route 2AのTeams web/Edgeではdesktop pop-outではなく右側のインラインpaneを使用します。Meeting CopilotとRecap Copilotは文字起こし／チャット範囲を参照し、共有DOCX／SharePointファイルを直接読み取りません。会議チャットでファイルを共有しても、内容はこれらのpaneに追加されません。
+  - **Route markers：** Route 1の複数人アカウントは、real distinct Speaker barsとpersonalized `@` markersを作成します。Route 2はsingle synthetic microphone speakerのため、speaker identityではなくspoken name/role cuesがsolo notesを支配します。personalized `@` markersは、話された名前が参加者のTeams表示名と一致し、録画または文字起こしが有効な場合にのみ機能します。
+  - **Recap limits：** `Meet now`はFacilitatorをサポートしません。`live-90s`は、5分AI-summary最小要件を下回る1分間のprivate-Copilot fallbackです。Intelligent Recap AI summary（AI notesとfollow-up tasks）には、サポートされる言語で文字起こしを行った、少なくとも5分間の会議が必要です。このデモではRecording + Live Transcriptionを有効にして、ビデオ再生、Speakers bars、Topics & Chapters、および録画・文字起こし済み10分以上の会議で利用できるVideo recapを含む完全なRecapを示します。Meet nowが文字起こしベースのIntelligent Recapを一切サポートしないとは主張しないでください。
+  - **GA vs Preview：** Recording/transcription、agenda/timers、Live Loop Notes、shared Q&A、absent mentions、Wordは`[GA]`、Planner task syncとPowerPointは`[Public Preview]`と明示し、Teams Mobile/Rooms、Verbal Phishing Protection、MCP、tenant togglesはreference itemsとして正確に示します。
+  - **会議後：** 会議終了後、Recap成果物が利用可能になったらTeams Intelligent Recapを確認します。録画または共有ファイルリンクを表示する場合は、授業前に**Recording（録画）**を有効にし、共有ファイルがPresenterからアクセス可能であることを確認します。続いて、New OutlookまたはOutlook on the webで、同じ過去のイベントをOutlookカレンダーに開き、会議要約、文字起こし、録画、共有ファイルリンクを含むMeeting Recapを表示します。対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
+- **Deprecation：** `@Facilitator`によるLoop **file** generationは2026年7月31日に終了したことを明示します。live Loop **Notes**はGAのまま影響を受けません。
+  - **Evidence boundary：** Facilitatorはorganizer-only attendanceまたは暗号化されたsensitivity labelではアジェンダを自動抽出できません。Recapは証跡を誤分類または省略する場合があります。ER-01～ER-06、PCJ totals、covenant values、facility boundariesをtrackerと手動で照合します。conditional SGD 18.0M bridgeをready/approvedと呼ばず、SGD 7.0Mをreleaseせず、完全なSGD 25.0M renewalはun-clearedのままにします。
 ### 任意 C — Outlook カレンダー Meeting Prep（`Prepare for your meeting with Copilot`）
 
 - **前提：** 発表者がアクセスできる、すでに予定済みで事前確認済みの今後の1対1または内容の多いデモ会議を使用します。主催者と参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。共有デモアカウントへの招待送信は行わず、未送信の下書きではInsightsはトリガーされません。授業前に、Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settingsを確認します。
 - **説明：** New OutlookまたはOutlook on the webで予定済みの会議イベントを開き、上部の**Prepare for this meeting** Insightsカードを確認します。
 - **注意：** Overview、Tasks、Actions、Recap、Topics、関連するメール／文書を確認します。カードの残りを展開するには**Show more**を使用し、Copilot Chatで準備を続けるには**suggested prompt（提案プロンプト）**を選択します。
-- **フォールバック：** proactive Insightsが利用できない、またはインデックス未取得の場合、イベントから直接Copilot Chatで準備します（Prompt #23）。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではないことを明確にします。
+- **フォールバック：** proactive Insightsが利用できない、またはインデックス未取得の場合、イベントから直接Copilot Chatで準備します（Prompt #29）。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではないことを明確にします。
 
 ## 既存テナントに関する注記
 

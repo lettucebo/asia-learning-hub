@@ -358,51 +358,171 @@ Inventory 28.9，减去 2.3 未签收在途和 4.1 滞销 = 合格毛额 22.5，
 
 </details>
 
-## 可选扩展 A — 实时 Teams Meeting Copilot 与 Intelligent Recap
+## 可选扩展 A — 3 阶段 Teams Meeting Copilot、Facilitator 与 Intelligent Recap（15–20 分钟）
 
+### 前置条件与平台规则
 
-使用启用了 Live Transcription 的**另一场私人、已安排的 Teams 演示会议**。预检会议 Organizer 和所有 Attendees，确保仅使用经授权的 non-shared demo identities；切勿重新使用包含共享演示账号的会议。不得使用阶段 3 未发送的草稿、Teams 频道会议或临时通话。
+- 建立一个**排定的独立 Teams 会议**；不要发送或改用未发送的 Stage 3 Outlook 草稿。保持 Stage 3 草稿已保存且不变。
+- 仅使用获批准的内部 Presenter/Partner/demo test accounts。在同一租户中安排会议，使其与预处理的 Recap 和生成的 Word minutes 一致。
+- Facilitator 与 Live Transcription 都要求选择与会议实际口语完全匹配的语言；所选语言不匹配会阻止 AI notes 生成。路由 1 现场交付须选择 Presenter/Partner 实际使用的语言；英文脚本选择 **English**，朗读简体中文路由 1 对话时选择 **简体中文（实际口语）**。路由 2 只在使用英文脚本或随附英文 `optional-a-audio` 轨道（`recap-5m30s`/`live-90s`）时选择 **English**；零工具单人朗读后备方案若朗读简体中文路由 1 对话，则选择 **简体中文（实际口语）**，让 Facilitator 生成实时 Notes。确认 Teams transcription/recording、Facilitator、Loop experiences 与 Microsoft 365 Copilot 均已启用；仅在演示 `[Public Preview]` 项目时启用 Teams Public Preview。
+- Recording/Live Transcription、shared Loop Notes、meeting Q&A、timers、absent-participant mentions 与 Word generation 均为 `[GA]`。Planner task sync 与 PowerPoint generation 为 `[Public Preview]`。描述租户相关项目前，请先核实租户政策。
+- Facilitator 仅适用于排定的会议，不适用于 1:1/group chat calls、channel meetings、external meetings 或 `Meet now`。
+- Facilitator 每场会议仅支持一种 spoken language。议程自动提取至少需要一位非组织者参会者，且 invite/notes sensitivity label 不得加密。Solo mode 会在会议聊天中播种议程。
+- Microsoft Graph 会议 recording/transcript resources 是只读的 callRecording/callTranscript 数据，不是上传或 CDX-seeding interface。
+- 实时 AI notes不会自动收集到 Purview eDiscovery，也不会继承 copy/paste block 或 watermark settings。
 
-会议时长必须**至少 5 分钟**，才可满足 Teams AI summary/Recap 阈值。会议期间，运行以下 60 秒双人脚本，使用实时 **Meeting Copilot** 展示决策、未关闭闸门、责任人及下一步行动。不要在实时会议中核实 Recap；只在会议结束后核实。
+### 阶段 1 — 会议前（3–5 分钟）
 
-### 60 秒双人脚本
+**安排并准备**
 
-| 秒数 | 主讲人 | 搭档 |
+1. 使用 **Teams Calendar → New → Teams meeting**，将会议命名为 `Meridian 18 Dec Pre-Close Credit Alignment — Facilitator Demo`。
+2. **路由 1 — 实时排练：**邀请获批准的 Presenter 和 Partner test account；可选择邀请获批准的缺席测试账号，分享 `Meridian_PreClose_Executive_Briefing.docx` 与 `Meridian_IT_Access_and_Collateral_Review_Notes.docx`，然后 **Send**。
+   **路由 2 — Solo：**保存仅组织者可见的会议，不包含外部或未获批准收件人。
+3. 打开专用会议的 **Meeting Options → Copilot and other AI**：
+
+   - 将 **Allow Copilot and Facilitator** 设为 **During and after the meeting**。
+   - 将 **Facilitator** 设为 **On**。
+   - 选择 **Apply**；随后对实时路由邀请选择 **Save/Send**，或对仅组织者会议选择 **Save**。
+
+**草拟 6 分钟议程**
+
+在 New Outlook 或 Outlook on the web 中输入专用会议标题和获批准参会者，在会议描述中打开 Copilot，选择 **Auto draft an agenda**，并使用 Context IQ `/` 引用 `/Meridian_PreClose_Executive_Briefing.docx` 与 `/Meridian_IT_Access_and_Collateral_Review_Notes.docx`，以及 **Prompt 21**。
+
+或者将以下 4-topic、6-minute 议程直接粘贴到 Teams Calendar 或协作式 Meeting Notes：
+
+| Topic | Time |
+| --- | --- |
+| 1. Covenant impact & ER-01 deadline conflict | 1.5 min |
+| 2. Top 5 exceptions & ER-02 / ER-03 / ER-05 evidence gaps | 1.5 min |
+| 3. ER-04 collateral haircuts & ER-06 `FIN_POST_SG02` control gate | 1.5 min |
+| 4. Conditional SGD 18.0M bridge vs held SGD 7.0M boundary & next actions | 1.5 min |
+
+至少一位非组织者加入且 invite/notes 不带加密 sensitivity label 时，Facilitator 会自动提取议程一次。路由 2 为仅组织者模式，因此加入会议后，请在聊天中发送 `@Facilitator, here's the agenda: ...`，并包含上述四个主题。
+
+**准备**
+
+- 打开 **Prepare for this meeting**，检查简报和建议提示词。
+- 打开 Teams **Meet** app，复核预读资料、RSVP 和会议聊天。
+- 在 `Prepare for this meeting` 或 M365 Copilot Chat 中运行 **Prompt 20**，并使用两份 Meridian DOCX 预读文件作为来源。会议聊天 Copilot 只读取会议聊天文本：在会议聊天中分享或附加 DOCX，并不会让 Meeting Copilot 或 Recap Copilot 读取 DOCX 内容。会议转录开始后，会纳入会议开始前最多 24 小时的会议聊天消息。有关独立的 Outlook Calendar proactive Insights 演示，请参阅可选 C。
+
+### 阶段 2 — 会议中（8–10 分钟）
+
+| Surface | Facilitator — Shared AI Teammate | Meeting Copilot — Private Pane |
 | --- | --- | --- |
-| 0–15 | “请 Meeting Copilot 展示本次会议中的决策及未关闭的证据闸门。” | “不要直接接受其输出；逐项与 ER tracker 核对。” |
-| 15–30 | “询问 ER-01 截止时间冲突及 ER-04、ER-05 的责任人。” | “指出 Unassigned/TBD 是未解决事项，不是受控事项。” |
-| 30–45 | “询问抵押品结果及过渡桥/保留分期的区别。” | “重复准确边界：SGD 18.0M conditional，SGD 7.0M held。” |
-| 45–60 | “仅询问 live Meeting Copilot 提供 owner 和 next-action 字段。” | “不要在实时会议中核实 Recap；以无批准声明及无全额续贷承诺收尾。” |
+| Visibility | Shared Chat 和 Loop `Notes`；内部查看者可读取回答与实时 notes；只有获得许可的用户可发起/提示 | 仅对您可见；Teams 桌面应用可通过 **Open private Copilot in new window** 弹出；私下检查缺口/矛盾 |
+| Strength | 实时议程、shared Q&A、live co-authored notes、tasks 与生成的文档 | Teams 桌面弹出窗口，或路由 2A 在 Teams 网页版/Edge 会议窗口中使用右侧**内嵌 Copilot 窗格**；加入超过 5 分钟后的晚加入 catch-up；Open in Word（超过 1,300 chars）或 Excel（表格） |
+| Boundary | 共享证据与公开行动；不是私有咨询窗口 | 仅实时转录与会议聊天（转录开始后亦包含最多 24 小时的会议前聊天）；不能直接访问共享 DOCX 或 SharePoint 文件 |
 
-授课前确认租户允许 Teams meeting transcription 和 Meeting Copilot。
+**交付路由选择器**
 
-### Meeting Copilot / Recap 提示词
+#### 路由 1 — 双人/多人实时排练（5.5–6 分钟）
 
-**1. 会议中**
+推荐用于 Facilitator 议程追踪和真实 speaker markers。Presenter 和 Partner 使用下方可直接朗读的 4-block dialogue；可增加一个获批准且受邀但缺席的账号，以演示自动 absent-person `@mention`。
+开始前，请在 Facilitator/Live Transcription 中选择 Presenter 与 Partner 实际使用的口语语言。英文脚本选择 **English**；朗读简体中文对话时选择 **简体中文（实际口语）**。语言不匹配会阻止 AI notes 生成。
 
-```text
-List the decisions, open evidence gates, owners and due dates discussed so far. Separate confirmed facts from unverified speech and mark ER-04 and ER-05 as Unassigned. Cite meeting evidence and the SharePoint ER tracker.
-```
+| Block | 可直接朗读的 dialogue |
+| --- | --- |
+| 1 — Covenants & ER-01 (1.5 min) | **Presenter:** “Meridian Retail Group Pte. Ltd. 正参与 18 Dec 2026 pre-close credit committee。Flash YTD revenue 为 SGD 144.6M，上升 19.4%；PBT 为 SGD 5.1M，下降 27.8%；inventory 为 SGD 28.9M，上升 41.2%；trade receivables 为 SGD 13.5M，上升 64.3%。ICR 由 3.2x 移至 2.4x，对照 2.75x soft trigger，current ratio 由 1.31x 移至 1.19x，对照 1.25x，DSO 由 58 移至 63 days，对照 60。” **Partner:** “ER-01 在 Lidia Holloway 名下为 Open。Email 设定 17 Dec 2026, 17:00 SGT；SharePoint tracker 设定 18 Dec 2026, 12:00 SGT。Lee Gu 须仲裁，并且我会保留两个截止时间的可见性。” |
+| 2 — Top 5 & ER-02/03/05 (1.5 min) | **Presenter:** “确切的 Top 5 pre-close exposure 为 SGD 2,074,750：PCJ-2612-01 SGD 1,250,000；PCJ-2612-02 V0006 OldTech SGD 450,000；PCJ-2612-03A/B V0007 Harbour Legal SGD 200,000；PCJ-2612-04 SGD 99,900；以及 PCJ-2612-05A-C V0001 Pacific Freight SGD 74,850。” **Partner:** “ER-02 在 Isaiah Langer 名下为 Partial，截止 17 Dec 2026, 15:00 SGT；口头保证未经核实，且缺少 GRN/procurement chain。ER-03 在 Lidia Holloway 名下为 Open，截止 17 Dec 2026, 17:00 SGT，需提供 board disclosure 与 rate benchmark。ER-05 为 Open、Unassigned，due TBD：正式 Harbour Legal 发票、service-period mapping、scope 与 approvals 仍然缺失。” |
+| 3 — ER-04 & ER-06 (1.5 min) | **Presenter:** “ER-04 为 Blocked、Unassigned，截止 18 Dec 2026, 09:00 SGT。其涵盖 SGD 6.4M inventory haircuts，以及 ageing 与已签署的 MY/TH count sheets。” **Partner:** “ER-06 在 Diego Siciliani 名下为 Partial，截止 17 Dec 2026, 12:00 SGT。`FIN_POST_SG02` 已确认出现在 4/7/11 Dec night batches，但 named-operator attribution 与 remediation boundary 仍未解决。” |
+| 4 — Facility boundary (1.5 min) | **Presenter:** “调整后合格借款基数为 SGD 17.8M。建议的 60-day bridge 为附条件 SGD 18.0M，仅比 base 高 SGD 0.2M。在 ER-01 至 ER-06 关闭并作出单独决策前，SGD 7.0M 仍保持 held。” **Partner:** “SGD 25.0M revolving working-capital renewal 尚未 cleared 或 approved。Bridge 尚未 ready，held SGD 7.0M 尚未 released。” |
 
-**2. 会议中的后续提示**
+节奏：Recording 与 Live Transcription 至少保持启用 5.5–6 分钟。每个 1.5 分钟 block 用于 Presenter/Partner 交换，再加 15–20 秒 Facilitator timer/checkmark pause，以及由 Partner 简要重述下一个 evidence gate。对于可选的缺席账号，请在转录中大声说出其获批准的确切 Teams display name 2–3 次，并可在聊天中回显；这会给 Facilitator 足够的匹配转录文本，以创建自动 absent-person `@mention`。
 
-```text
-Summarise the committee boundary: SGD 25.0M is not cleared, the conditional bridge is SGD 18.0M for 60 days, and SGD 7.0M remains held. Confirm the SGD 0.2M gap to the SGD 17.8M adjusted borrowing base and list next actions.
-```
+开始 Recording 与 Live Transcription；让 Facilitator 提取议程、检查每个主题并共同撰写实时 Loop Notes。
 
-**3. 会议后 — Intelligent Recap / Outlook Calendar Recap**
+#### 路由 2 — Solo Presenter 路由
 
-会议结束且 recap artifacts 已就绪后：
+请遵循 [optional-a-audio README](../../data-files/optional-a-audio/README.md)：
 
-1. 核实 **Teams Intelligent Recap**。
-2. 在 New Outlook 或 Outlook 网页版中打开 Outlook Calendar 中的**同一场过去事件**。
-3. 查看 **Meeting Recap in Outlook Calendar**，确认会议摘要、转录、录制及共享文件链接。
-4. 若要展示录制，请在该会议中手动开启 Recording（录制）或启用 automatic recording，并核实录制作为 Presenter 可正常打开且播放；否则在演示中省略录制，并确认共享文件均可供 Presenter 访问。
-5. 仅将此核实用于 Teams meeting。官方排除范围包括 non-Teams meetings、ad-hoc calls、Teams channel meetings 和 M365 Group calendars。
+- 在 Edge 中使用 `recap-5m30s.wav` 与 `Start-TeamsAudioWindow.ps1`，关闭 camera；或通过 phone/second device 或可选 VB-Cable 播放 `recap-5m30s.mp3`。
+- 将 Teams Noise suppression 设为 Low/Off，加入新建的仅组织者排定会议，启用 Recording 与 Live Transcription，并在聊天中使用 `@Facilitator` 播种 4-topic agenda。使用英文脚本或随附英文轨道（`recap-5m30s`/`live-90s`）时选择 **English**；零工具单人朗读后备方案若朗读简体中文路由 1 对话，则选择 **简体中文（实际口语）**。
+- 核实 **Meeting opening cue** 与 **Meeting closing cue** 按此顺序出现在 Live Transcription 中。
+- Intelligent Recap AI summary（AI notes 与后续任务）的实际录制/转录会议至少保持五分钟；`recap-5m30s.wav` 包含 30 秒 silent lead-in，供 Edge 启动使用，因此您可在 opening cue 前开始 Recording 与 Live Transcription。`recap-5m30s` 通过单麦克风合成，因此 Teams 会显示一个 speaker；name 与 role cues 驱动 notes，spoken dialogue 无法复现真实多人 timeline markers。路由 1 展示真实 markers。
+- `live-90s.mp3/.wav` 仅是持续 1 分钟的快速 `Meet now` 私有 Meeting Copilot 后备方案。`Meet now` 不支持 Facilitator，且 `live-90s` 不足以达到 Intelligent Recap AI summary 所需的 5 分钟下限。这并不表示 `Meet now` 永远无法拥有基于转录的 Intelligent Recap；此 90 秒演示内容本身太短，无法产生 AI summary。
+- **零工具完整朗读后备方案：**若不使用 TTS 或 Edge 脚本，请在仅组织者的排定 Teams 会议中启用 Facilitator、Recording 与 Live Transcription，然后朗读路由 1 的全部 4 个脚本块，朗读时长保持 **5.5–6 分钟**。朗读每段 dialogue 前先说出讲者姓名与角色；若朗读简体中文路由 1 脚本，则选择 **简体中文（实际口语）**，只有朗读英文脚本时才选择 **English**。此朗读会议无需合成音频，仍可支持完整的 5 分钟 AI summary 体验。
 
-```text
-Create an evidence-led recap with: decision, owner, due date, status, source citation and committee impact. Do not convert a conditional bridge or unresolved ER gate into an approval. Preserve the full renewal versus bridge distinction.
-```
+**桌面 Facilitator 实操演示**
+
+1. **启用并核实 `[GA]`：**开启 Facilitator，在会议内 Facilitator language prompt 或 transcription settings 中确认/选择与实际口语完全匹配的语言（实际以简体中文口语交付或朗读时选择 **简体中文**，使用英文脚本或随附英文音轨 `recap-5m30s`/`live-90s` 时选择 **English**），然后开始 Recording 与 Live Transcription。确认 **Notes** 图标切换为 AI-generated notes icon。语言选择不匹配会阻止 AI notes 生成。
+2. **议程检测、stage timer、topic checkmarks 与 reminders `[GA]`：**核实 Facilitator 检测到 4 个主题，并在 stage 上显示每项 1.5 分钟的区块及 topic checkmarks。指出 midway、wrap-up 与 overrun reminders。运行 `@Facilitator, add a timer for 2 minutes`；按需 pause/reset/stop，并展示 standalone countdown。
+3. **实时共同撰写 Loop Notes `[GA]`：**使用 **Notes** 标签页展示 decisions、open questions、insights 与 follow-up tasks 的填充过程。编辑一条 note；说明实时 `.loop` file 存储于发起人的 OneDrive `Meetings` 文件夹。
+4. **共享 `@Facilitator` Q&A `[GA]`：**运行 **Prompt 22** 进行会议/共享文件综合，并运行 **Prompt 23**，将 web-grounded benchmark 与 Meridian facts 分开。
+5. **缺席 participant `@mention` `[GA]`：**路由 1 多次提及获批准的缺席账号；Facilitator 可自动 `@mention` 被邀请人员。路由 2 可解释此行为，但无法创建真实 absent-person marker。
+6. **Planner task capture `[Public Preview]`：**在 Notes 中显示 tasks，并使用 **Accept to sync** 同步到 Planner。运行 **Prompt 24a**，在会议的 Planner plan 中创建、指派或查询 tasks。
+7. **Document/deck generation：**运行 **Prompt 24b-1** 创建 Word document `[GA]`；文档创建可能需要几分钟，并可能在 **Ask Facilitator** 中要求澄清。仅在可选 PowerPoint deck `[Public Preview]` 时使用 **Prompt 24b-2**。在阶段 2 触发 Word generation，并在阶段 3 检查或使用预生成的同租户副本。
+8. **Loop file deprecation：**明确说明通过 `@Facilitator` 生成 Loop **file** 的功能已于 July 31, 2026 停用。实时 Loop **Notes** 保持 `[GA]` 且不受影响。
+9. **Private Meeting Copilot pane `[GA]`：**在 Teams 桌面应用中打开面板，并使用 **Open private Copilot in new window** 弹出。随后运行 **Prompt 25**。路由 2A 若通过 `Start-TeamsAudioWindow.ps1` 等方式在 Teams 网页版/Edge 中打开会议，请改用会议窗口右侧的**内嵌 Copilot 窗格**；该窗格没有桌面弹出控制项。将私下 gap checking 与共享 Facilitator answers 对比，并人工将 Meeting Copilot 输出与两份 DOCX 预读文件及 SharePoint tracker 核对。超过 5 分钟后会显示 late-join catch-up。超过 1,300 chars 使用 Open in Word，表格使用 Open in Excel。
+
+**扩展 Facilitator 功能与治理参考表（2026 年 12 月）**
+
+| Surface / control | Reference behavior | Badge |
+| --- | --- | --- |
+| Teams Mobile (iOS/Android) | Capture in-person discussions/action items，并通过 speaker attribution 转录。将 iOS **Mic Mode** 设为 **Standard**。 | `[GA]` |
+| Teams Rooms | 前置屏幕 chat、live notes 与 timers。Teams Rooms Pro 增加一键 in-person notes、voice invocation 与 room readiness checks。 | Chat/notes/timers `[GA]`；in-person `[Public Preview]`，Rooms Pro |
+| Verbal Phishing Protection | 对 external-meeting 进行监控并针对 social-engineering/share restrictions 发出提醒。 | `[Public Preview]` |
+| MCP tool/agent extensibility | 将 Facilitator 连接到 external apps/agents 与 cross-app actions。 | `[Expanding]` |
+| Governance/platform limits | 仅排定会议；一种 spoken language；加密 sensitivity labels 会阻止 auto-agenda；live notes 不会自动收集到 Purview eDiscovery，也不会继承 copy/paste block 或 watermark settings。 | Platform limit |
+
+### 阶段 3 — 会议后（4–5 分钟）
+
+**预处理 Recap 与 Word-minutes 就绪**
+
+至少 5 分钟的已转录会议及 `@Facilitator` Word document generation 的云端处理可能需要几分钟。本演示同时启用 **Recording + Live Transcription**，以支持完整 Recap：视频播放、Speakers timeline bars、Topics & Chapters，以及至少 10 分钟录制/转录会议可用的 Video recap。会议后的 Intelligent Recap AI summary（AI notes 与后续任务）要求转录会议时长至少 5 分钟且使用受支持语言。在现场 15–20 分钟演示前，请预先录制同租户会议，并保留一份已处理的 Recap 和预生成的 Word minutes，以备阶段 3 使用。不要因等待云端处理而阻断计时演示。
+
+1. **Recap & Meeting Recaps `[GA]`：**从会议聊天/日历打开 **Recap**，或固定 Teams sidebar 中的 **Meeting Recaps**（最近 30 天）。复核 **Speakers**、**Topics & Chapters**，以及针对 `@` mentions、join/leave 与 screen share 的 personalized timeline markers。
+   - 路由 1：真实多人录制会展示不同的 speaker bars 与 personalized markers。
+   - 路由 2：单麦克风合成播放会显示为一位 speaker；使用 spoken names/roles 解释 notes 与 tasks。
+   - 个性化姓名提及（`@`）标记要求转录中的口语姓名与参会者的 Teams display name 匹配，并需要录制或转录。**Speakers** bars 区分实际不同的 Teams 参会者，而不是由合成单一声音推断出的角色标签。
+
+2. **AI summary、Live Notes 与 Custom summary `[GA]`：**将会议后的 AI summary（至少 5 分钟转录）与 Facilitator 实时共同撰写的 Loop Notes 进行比较。在 `Recap` → `Custom summary` → `Create template` 中，使用 **Prompt 26** 创建 `FSI Credit Committee Minutes`，并包含 Decision Boundary、Covenant Impact、Top 5 Exceptions、ER-01–06 Owner Matrix 与 Held Tranche Conditions，然后选择 **Preview** → **Save and Apply**。
+
+3. **Recap Copilot、证据核对与导出 `[GA]`：**在 Recap/Meeting Chat Copilot 中运行 **Prompt 27**。它可读取录制会议的转录及会议聊天，包括转录开始后最多 24 小时的会议前聊天，但不会直接读取 Meridian DOCX 预读文件或 SharePoint evidence。人工将 owners、statuses 与 dates 与两份 DOCX 预读文件及 SharePoint `Evidence Request Tracker`交叉核对；超过 1,300 chars 使用 **Open in Word**，表格使用 **Open in Excel**。
+若要展示录制，请在该会议中手动开启 Recording（录制）或启用 automatic recording，并核实录制作为 Presenter 可正常打开且播放；否则在演示中省略录制，并确认共享文件均可供 Presenter 访问。会议结束且 recap artifacts 已就绪后，在 New Outlook 或 Outlook 网页版中打开 Outlook Calendar 中的**同一场过去事件**，查看 **Meeting Recap in Outlook Calendar**，确认会议摘要、转录、录制及共享文件链接。官方排除范围包括 non-Teams meetings、ad-hoc calls、Teams channel meetings 和 M365 Group calendars。
+
+4. **Formal minutes、deck、Planner sync 与 email：**检查阶段 2 的 Word minutes，或在会议后使用 `@Facilitator` 运行 **Prompt 28**，生成 formal Word Meeting Minutes `[GA]` 或 executive PowerPoint deck `[Public Preview]`。接受 Notes task sync 到 Planner `[Public Preview]`。在 `Recap` → `Share` → `Share to email` `[GA]` 中演示 Outlook recap email draft，然后 **Save draft only — do not send**。
+
+**仅供参考的 Recap variants**
+
+- **Audio recap `[Public Preview]`：**面向最多 8 场排定会议的播客式摘要，存储于 OneDrive 60 天。
+- **Video recap `[GA]`：**需要至少 10 分钟且已录制并已转录的会议。
+- **不保存转录的 Intelligent recap：**仅供参考；使用 **Allow Copilot and Facilitator = Only during the meeting**，且不保存 recording/transcript。此设置不同于本演示的 **During and after the meeting** 设置。
+- **Meeting memory `[Preview / TAP]`：**仅供参考；提及前请先核实租户访问权限。
+
+<details>
+<summary><strong>核对示例 — 可选 A Ground Truth</strong></summary>
+
+**Meridian 与贷款**
+
+- Meridian Retail Group Pte. Ltd.；独立收盘前信贷贷款审阅，2026-12-08 至 2026-12-15；18 Dec 2026 Pre-Close Credit Committee。
+- Revolving Working Capital Facility：全额 SGD 25.0M，尚未 cleared 或 approved。
+- Adjusted eligible borrowing base 为 SGD 17.8M；附条件的 60 天 bridge 为 SGD 18.0M（比 base 高 SGD 0.2M）；SGD 7.0M held；bridge 未 approved/ready，held release 属于另行决策。
+
+**Flash YTD 与 covenants**
+
+- Revenue SGD 144.6M（+19.4%）、PBT SGD 5.1M（-27.8%）、Inventory SGD 28.9M（+41.2%）、Trade Receivables SGD 13.5M（+64.3%）。
+- ICR `3.2x → 2.4x` 对照 `2.75x` soft trigger。
+- Current Ratio `1.31x → 1.19x` 对照 `1.25x` minimum。
+- DSO `58 → 63 days` 对照 `60-day` maximum。
+
+**Top 5 与 ER matrix**
+
+- Exact Top 5 exposure：SGD 2,074,750：
+  - PCJ-2612-01：SGD 1,250,000
+  - PCJ-2612-02 V0006 OldTech：SGD 450,000
+  - PCJ-2612-03A/B V0007 Harbour Legal：SGD 200,000
+  - PCJ-2612-04：SGD 99,900
+  - PCJ-2612-05A-C V0001 Pacific Freight：SGD 74,850
+- ER-01：Open — Lidia Holloway — email deadline `17 Dec 2026, 17:00 SGT` 与 SharePoint tracker `18 Dec 2026, 12:00 SGT` 冲突；由 Lee Gu 仲裁。
+- ER-02：Partial — Isaiah Langer — `17 Dec 2026, 15:00 SGT`；口头保证未经核实，缺少 GRN/procurement chain。
+- ER-03：Open — Lidia Holloway — `17 Dec 2026, 17:00 SGT`；需提供 board disclosure 与 rate benchmark。
+- ER-04：Blocked — Unassigned — `18 Dec 2026, 09:00 SGT`；SGD 6.4M inventory haircuts 需要 ageing 与已签署的 MY/TH count sheets。
+- ER-05：Open — Unassigned — due TBD；Harbour Legal 正式发票、service-period mapping、scope 与 approvals。
+- ER-06：Partial — Diego Siciliani — `17 Dec 2026, 12:00 SGT`；`FIN_POST_SG02` 已确认出现在 4/7/11 Dec night batches；named-operator attribution 与 remediation boundary 尚未解决。
+
+请将每项会议或 Copilot 输出与 SharePoint `Evidence Request Tracker` 人工逐项核对。不得将 conditional bridge 或 unresolved gate 转换为 approval 或 held-tranche release。
+
+</details>
 
 ## 可选扩展 C — Outlook Calendar Meeting Prep（`Prepare for your meeting with Copilot`）
 
@@ -422,4 +542,4 @@ Create an evidence-led recap with: decision, owner, due date, status, source cit
 
 **回退方案**
 
-当主动 Insights 不可用或未建立索引时，直接在事件上使用 **Copilot Chat prep** 作为**回退方案**。仅对该回退方案使用提示词 #23。Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。
+当主动 Insights 不可用或未建立索引时，直接在事件上使用 **Copilot Chat prep** 作为**回退方案**。仅对该回退方案使用提示词 #29。Chat 回退不能证明主动 Calendar Insights 卡片可以正常工作。

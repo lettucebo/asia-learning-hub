@@ -53,16 +53,16 @@ Meridian Retail Group Pte. Ltd. は架空の地域展開企業で、シンガポ
 
 ## 任意拡張
 
-### 任意 A — Teams Live Meeting Copilot & Intelligent Recap
+### 任意 A — 3フェーズ Teams Meeting Copilot、Facilitator & Intelligent Recap（15～20分）
 
-Live Transcriptionを有効にした、**別のプライベートでスケジュール済みのTeamsデモ会議**を使用します。主催者と全参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。これは、Stage 3の未送信下書き、Teamsチャンネル会議、またはアドホック通話ではありません。
+専用のスケジュール済み Teams 会議を別に使用します。Stage 3 の Outlook 下書きは保存したまま送信しません。Meeting Optionsで、Copilot and Facilitator を **During and after the meeting** に設定し、Facilitator を **On** にします。承認済みの社内デモ／テストアカウントのみを使用してください。
+配信前に、FacilitatorとLive Transcriptionで、会議で実際に話される**spoken languageと完全に一致する言語**を選択してください。選択した言語と実際の speech が一致しないと、AI notesは生成されません。Route 1またはツール不要のRoute 2 solo read-aloud fallbackで日本語ダイアログを話す場合は **日本語（実際に話す言語）** を選択し、English scriptまたは同梱のEnglish `optional-a-audio`トラック（`recap-5m30s` / `live-90s`）を使用する場合は **English** を選択してください。
 
-この会議は、Teams AI summary/Recapの閾値を満たすため、**最低5分以上**にします。会議中は、live **Meeting Copilot**を使用した60秒の2名スクリプトを実行し、判断、未完了ゲート、担当者、次のアクションを明らかにします。45～60秒ではlive Meeting Copilotにowner/next-action項目のみを尋ね、ライブ中にRecapの確認は行いません。Recapの確認は厳密に会議終了後に行います。
+- **フェーズ1 — Before（3～5分）：** Route 1 は承認済みの Presenter/Partner アカウントへ別のデモ招待を送信し、2つの事前資料を共有します。Route 2 はオーガナイザーのみの会議を保存します。New Outlook または Outlook on the web の Copilot で **Auto draft an agenda** と Context IQ `/`参照を使用して、各1.5分の計4トピック、6分のアジェンダを作成するか、Teams Calendar/Loop Meeting Notes に貼り付けます。**Prepare for this meeting** と **Meet** アプリを使用します。2つの Meridian DOCXファイルは、**Prepare for this meeting**／M365 Copilot Chatの事前参照ソースとして使用できますが、会議チャットでDOCXを共有または添付しても、Meeting CopilotやRecap Copilotがその内容を読み取れるようにはなりません。Meeting CopilotとRecap Copilotは、会議の文字起こし／チャット範囲を参照します。アジェンダの自動抽出には、オーガナイザー以外の参加者が少なくとも1名必要で、暗号化された sensitivity label があってはなりません。Route 2 では、会議チャットで `@Facilitator` を使用してアジェンダをシードします。スタンドアロンのOutlookカレンダー proactive Insights の操作手順については、任意 C を参照してください。
+- **フェーズ2 — During（8～10分）：** Facilitator は会議チャット/Loop Notes の共有 AI チームメイトです。プライベート Meeting Copilot は発表者だけが利用できます。Teams デスクトップアプリでは、ポップアウトに **Open private Copilot in new window** を使用します。Route 2Aで、`Start-TeamsAudioWindow.ps1`によって会議がTeams web/Edgeで開かれる場合は、デスクトップ専用のポップアウト操作は利用できないため、右側の**インラインCopilot pane**を使用します。Meeting Copilotはライブ文字起こしと会議チャットを参照し、共有DOCXやSharePointファイルへ直接アクセスしません。Route 1 は承認済みの5.5～6分の2名／複数名による Meridian 対話を使用し、実際の話者帰属を得ます。Route 2 は [`recap-5m30s`](../../data-files/optional-a-audio/README.md) を [Start-TeamsAudioWindow.ps1](../../data-files/optional-a-audio/Start-TeamsAudioWindow.ps1) または電話／第2端末／VB-Cableで再生し、**Meeting opening cue** と **Meeting closing cue**を確認します。`live-90s` は、1分間のプライベートCopilot `Meet now`フォールバックにのみ使用し、AI summaryの5分最小要件を下回ります。`Meet now`はFacilitatorをサポートしません。ただし、`Meet now`が文字起こしベースのIntelligent Recapを一切サポートしないという意味ではありません。ツール不要の代替として、オーガナイザーのみのスケジュール済み会議で、Route 1の4ブロックをすべて読み上げ、各話者名とrole prefixを付けて5.5～6分かけて朗読します。日本語ダイアログを読み上げる場合は **日本語（実際に話す言語）**、English scriptを読み上げる場合は **English** を選択します。Facilitatorと `@Facilitator` はスケジュールされた Teams 会議が必要です。personalized name-mention（`@`）markerは、話された名前が参加者のTeams表示名と一致し、録画または文字起こしが有効な場合にのみ機能します。一方、**Speakers** barsは実際に別々のTeams参加者を識別します。Route 2のsingle-mic音声は1人の話者として表示され、Route 1の複数アカウントは個別のspeaker barsと表示名ベースの`@` markerを示します。
+- **フェーズ3 — After（4～5分）：** 同一テナントの Recap と Word 議事録を1組、事前処理して保持します。クラウド処理には数分かかる場合があります。**Recap**／30日間の **Meeting Recaps** アプリを開き、会議後のAI summaryとFacilitator Loop Notesを比較し、**Custom summary**を適用し、Recap/Meeting chat Copilotで録画済みの会議文字起こしと会議チャット（会議前最大24時間のチャットを含む）を使用し、2つのDOCX事前資料とSharePoint `Evidence Request Tracker`を直接アクセスで参照できると想定せず、手動で照合します。授業前に**Recording（録画）**を有効にし、共有ファイルがPresenterからアクセス可能であることを確認します。続いて、New OutlookまたはOutlook on the webで、同じ**過去のイベントをOutlookカレンダーで開き**、会議要約、文字起こし、録画、共有ファイルリンクを含む**Outlook Calendar Meeting Recap**を表示します。公式な対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。Intelligent Recap AI summary（AI notesとfollow-up tasks）には、サポートされる言語で文字起こしを行った、5分以上の会議が必要です。このデモでは、RecordingとLive Transcriptionを同時に有効にして、ビデオ再生、Speakers bars、Topics & Chapters、および（録画・文字起こし済み10分以上で利用可能な）Video recapを含む完全なRecapを維持します。Word/Excelへエクスポートし、Planner syncを承認し、Share → **Share to email**で**Save draft only — do not send**を示します。
 
-会議終了後、Recap成果物が利用可能になったら、**Teams Intelligent Recap**を確認します。授業前に**Recording（録画）**を有効にし、共有ファイルがPresenterからアクセス可能であることを確認します。続いて、New OutlookまたはOutlook on the webで、同じ**過去のイベントをOutlookカレンダーで開き**、会議要約、文字起こし、録画、共有ファイルリンクを含む**Outlook Calendar Meeting Recap**を表示します。公式な対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
-
-講義前に、テナントでTeams会議の文字起こしとMeeting Copilotが許可されていることを確認します。
-
+リハーサル前に、Facilitator の制限と badge を確認してください。Recording/Live Transcription、agenda/timers/Loop Notes/Q&A/absent mentions/Word generation は `[GA]`、Planner task sync と PowerPoint deck creation は `[Public Preview]`、Teams Rooms/Protection reference items と MCP はテナント／機能によって条件付きとなる場合があります。`@Facilitator`によるLoop-file generationは2026年7月31日に終了し、live Loop Notesは `[GA]` のままです。Facilitator notesは1つのspoken languageを使用し、Purview eDiscoveryでは自動取得されず、copy/paste blockまたはwatermark設定を継承しません。Microsoft Graph は会議の録画／文字起こしを読み取り専用のcallRecording/callTranscriptリソースとしてのみ公開し、アップロードまたはCDX-seeding interfaceではありません。[ラボのMeridian ground-truth確認](./lab.md)を使用し、出力をSharePoint `Evidence Request Tracker`と手動で照合してください。
 ### 任意 B — 任意のセルフサービス テナントシード（`M365DataGenerator`）
 
 これは任意です。既定のラボは既存のデモテナントを前提とします。講師が所有する M365 デモテナントをシードする場合に限り、[`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator) を使用してください。デモテナントにデータをシードしない場合は、[データプレビュー](./data-preview.md)をご利用ください。
@@ -97,7 +97,7 @@ Live Transcriptionを有効にした、**別のプライベートでスケジュ
 
 New OutlookまたはOutlook on the webで予定済みの会議イベントを開きます。上部の **Prepare for this meeting** Insightsカードで、Overview、Tasks、Actions、Recap、Topics、関連するメール／文書を確認します。カードの残りを展開するには **Show more** をクリックし、Copilot Chatで準備を続けるには **suggested prompt（提案プロンプト）** を選択します。
 
-フォールバック：proactive Insightsが利用できない、またはインデックス未取得の場合は、イベントから直接Copilot Chatで準備します（Prompt #23）。これは明確にフォールバックであり、Chatフォールバックはproactive Calendar Insightsカードが動作する証拠ではありません。
+フォールバック：proactive Insightsが利用できない、またはインデックス未取得の場合は、イベントから直接Copilot Chatで準備します（Prompt #29）。これは明確にフォールバックであり、Chatフォールバックはproactive Calendar Insightsカードが動作する証拠ではありません。
 
 ## デモの成果
 
@@ -125,6 +125,7 @@ New OutlookまたはOutlook on the webで予定済みの会議イベントを開
 | [`./lab.md`](./lab.md) | 回答確認を含む、ステップバイステップの5段階ラボ。 |
 | [`./prompt-pack.md`](./prompt-pack.md) | コピー可能なプロンプトと、明示的な下書き／投稿状態。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | ファシリテーション、進行表、テナントシードガイド。 |
+| [`../../data-files/optional-a-audio/README.md`](../../data-files/optional-a-audio/README.md) | 任意 A のスケジュール会議向け音声ルート、事前処理、cue確認、Graph／プラットフォーム制限。 |
 | [`./data-preview.md`](./data-preview.md) | テナントをシードせずにデモデータと Stage 1–5 のソース資料を確認する読み取り専用プレビュー。 |
 | [`../../data-files/m365-seed/scenario.json`](../../data-files/m365-seed/scenario.json) | **119.5 KB**。Outlookスレッド、Teamsメッセージ、SharePointリスト／資産、例外データの権威ソース。 |
 | [`../../data-files/m365-seed/personas.json`](../../data-files/m365-seed/personas.json) | **2.5 KB**。既存Personaバインディングと表示名／エイリアスのヒント。 |

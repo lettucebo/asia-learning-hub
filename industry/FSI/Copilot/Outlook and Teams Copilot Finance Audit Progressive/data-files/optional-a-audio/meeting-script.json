@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "default_provider": "edge-tts",
+  "tracks": {
+    "live_90s": {
+      "output_stem": "live-90s",
+      "target_duration_seconds": 90,
+      "min_spoken_seconds": 60,
+      "turns": [
+        {
+          "speaker": "Patti Fernandez",
+          "role": "Credit Chair",
+          "voice": "en-US-AriaNeural",
+          "text": "Opening cue. Patti Fernandez, Credit Chair. Meridian Retail Group Pte. Ltd., 18 Dec 2026. The SGD 25.0M Revolving Working Capital Facility is not cleared or approved. A conditional 60-day SGD 18.0M bridge is SGD 0.2M above the adjusted eligible borrowing base SGD 17.8M; hold SGD 7.0M.",
+          "pause_after_ms": 120
+        },
+        {
+          "speaker": "Lidia Holloway",
+          "role": "Financial Controller",
+          "voice": "en-US-JennyNeural",
+          "text": "Lidia Holloway, Financial Controller. I own ER-01 and will provide reversal and cut-off evidence. ER-03, PCJ-2612-04 SGD 99,900, is Open; I own it, due 17 Dec 2026 17:00 SGT, and my next action is the board disclosure and rate benchmark.",
+          "pause_after_ms": 120
+        },
+        {
+          "speaker": "Lee Gu",
+          "role": "Credit Lead",
+          "voice": "en-SG-WayneNeural",
+          "text": "Lee Gu, Credit Lead. ER-01, PCJ-2612-01 SGD 1,250,000, is Open; Lidia Holloway owns reversal and cut-off evidence. Email 17 Dec 2026 17:00 SGT conflicts with SharePoint tracker 18 Dec 2026 12:00 SGT. I, Lee Gu, arbitrate and record the reconciled ER-01 deadline.",
+          "pause_after_ms": 120
+        },
+        {
+          "speaker": "Isaiah Langer",
+          "role": "Procurement Review",
+          "voice": "en-US-GuyNeural",
+          "text": "Isaiah Langer, Procurement Review. ER-02 PCJ-2612-02 SGD 450,000 V0006 OldTech is Partial; I own it, due 17 Dec 2026 15:00 SGT, and will obtain the GRN and reactivation chain; verbal assurance is unverified. ER-04 Blocked, Unassigned, due 18 Dec 2026 09:00 SGT, SGD 6.4M haircuts: assign an owner for ageing and signed MY & TH count sheets. ER-05 PCJ-2612-03A/B SGD 200,000 V0007 Harbour Legal, Open, Unassigned, due TBD: assign an owner for invoices, scope and approvals.",
+          "pause_after_ms": 120
+        },
+        {
+          "speaker": "Diego Siciliani",
+          "role": "IT Controls Lead",
+          "voice": "en-US-BrianNeural",
+          "text": "Diego Siciliani, IT Controls Lead. ER-06 is Partial; I own it, due 17 Dec 2026 12:00 SGT. Next I provide delayed-revocation and FIN_POST_SG02 posting logs, named-operator evidence and the remediation boundary.",
+          "pause_after_ms": 120
+        },
+        {
+          "speaker": "Patti Fernandez",
+          "role": "Credit Chair",
+          "voice": "en-US-AriaNeural",
+          "text": "Closing cue. Patti Fernandez. Keep ER-01 through ER-06 unresolved until evidence closes. No full-renewal approval or bridge readiness claim.",
+          "pause_after_ms": 250
+        }
+      ]
+    },
+    "recap_full": {
+      "output_stem": "recap-5m30s",
+      "target_duration_seconds": 330,
+      "min_spoken_seconds": 300,
+      "turns": [
+        {
+          "speaker": "Patti Fernandez",
+          "role": "Credit Chair",
+          "voice": "en-US-AriaNeural",
+          "text": "Meeting opening cue. Patti Fernandez, Credit Chair. This is the Meridian Retail Group Pte. Ltd. 18 Dec 2026 Pre-Close Credit Committee for a SGD 25.0M Revolving Working Capital Facility. The full facility is not cleared or approved. Today's discussion records evidence, gates, owners and a conditional recommendation, not a facility approval.",
+          "pause_after_ms": 600
+        },
+        {
+          "speaker": "Lidia Holloway",
+          "role": "Financial Controller",
+          "voice": "en-US-JennyNeural",
+          "text": "Lidia Holloway, Financial Controller. Flash YTD: Revenue SGD 144.6M (+19.4%), PBT SGD 5.1M (-27.8%), Inventory SGD 28.9M (+41.2%), and Trade Receivables SGD 13.5M (+64.3%). Covenants: ICR 3.2 times to 2.4 times versus a 2.75 times soft trigger; Current Ratio 1.31 times to 1.19 times versus a 1.25 times minimum; DSO 58 to 63 days versus a 60-day maximum. I own the financial recalculation.",
+          "pause_after_ms": 650
+        },
+        {
+          "speaker": "Lee Gu",
+          "role": "Credit Lead",
+          "voice": "en-SG-WayneNeural",
+          "text": "Lee Gu, Credit Lead. The Top 5 total is exactly SGD 2,074,750. PCJ-2612-01 is SGD 1,250,000; ER-01 is Open, owner Lidia Holloway. The email due time is 17 Dec 2026 17:00 SGT, but the SharePoint tracker says 18 Dec 2026 12:00 SGT. Preserve that conflict. Lidia owns the reversal and cut-off evidence and will provide it; I, Lee Gu, arbitrate and record the reconciled ER-01 deadline. Do not overwrite either source.",
+          "pause_after_ms": 700
+        },
+        {
+          "speaker": "Isaiah Langer",
+          "role": "Procurement Review",
+          "voice": "en-US-GuyNeural",
+          "text": "Isaiah Langer, Procurement Review. PCJ-2612-02 is SGD 450,000 for V0006 OldTech. ER-02 is Partial, I am the owner, and the due time is 17 Dec 2026 15:00 SGT. The verbal assurance is unverified and the GRN is missing. My next action is the complete reactivation, GRN and procurement chain; the amount cannot be reduced on verbal assurance alone.",
+          "pause_after_ms": 650
+        },
+        {
+          "speaker": "Lidia Holloway",
+          "role": "Financial Controller",
+          "voice": "en-US-JennyNeural",
+          "text": "Lidia Holloway, Financial Controller. PCJ-2612-03A/B is SGD 200,000 for V0007 Harbour Legal. ER-05 is Open, Unassigned, due TBD; assign an owner and obtain invoices, service-period mapping, scope and approvals. PCJ-2612-04 is SGD 99,900. ER-03 is Open, I own it, and it is due 17 Dec 2026 17:00 SGT; I will obtain the board disclosure and rate benchmark.",
+          "pause_after_ms": 700
+        },
+        {
+          "speaker": "Lee Gu",
+          "role": "Credit Lead",
+          "voice": "en-SG-WayneNeural",
+          "text": "Lee Gu, Credit Lead. PCJ-2612-05A-C is SGD 74,850 for V0001 Pacific Freight. Verify purchase-order and receiving support and test the three near-threshold payments against the SGD 25,000 dual-approval route, without inferring motive from the data alone. The arithmetic remains 1,250,000 plus 450,000 plus 200,000 plus 99,900 plus 74,850, exactly SGD 2,074,750; preserve all IDs and amounts.",
+          "pause_after_ms": 650
+        },
+        {
+          "speaker": "Patti Fernandez",
+          "role": "Credit Chair",
+          "voice": "en-US-AriaNeural",
+          "text": "Patti Fernandez, Credit Chair. ER-04 is Blocked, Unassigned, due 18 Dec 2026 09:00 SGT. It covers SGD 6.4M of inventory haircuts. Assign an owner and obtain ageing plus signed MY & TH count sheets. Unassigned is unresolved, not controlled. Separately, PCJ exposures, the ERP control gate and collateral capacity are not interchangeable; each must retain its own status and action.",
+          "pause_after_ms": 700
+        },
+        {
+          "speaker": "Diego Siciliani",
+          "role": "IT Controls Lead",
+          "voice": "en-US-BrianNeural",
+          "text": "Diego Siciliani, IT Controls Lead. ER-06 is Partial, I am the owner, and the due time is 17 Dec 2026 12:00 SGT. This gate covers delayed revocation and shared posting profile FIN_POST_SG02. Shared use is confirmed in the 4, 7 and 11 December night batches; named-operator attribution and the remediation boundary remain unresolved. I will provide the six-week revocation trail, authentication, posting logs and operator mapping.",
+          "pause_after_ms": 700
+        },
+        {
+          "speaker": "Patti Fernandez",
+          "role": "Credit Chair",
+          "voice": "en-US-AriaNeural",
+          "text": "Patti Fernandez, Credit Chair. The adjusted eligible borrowing base is SGD 17.8M. Consider a conditional 60-day SGD 18.0M bridge, which is SGD 0.2M above that adjusted base, with a separate SGD 7.0M tranche held pending ER-01 to ER-06 closure. Do not call the bridge ready and do not release the held tranche. Lidia owns ER-01 and ER-03; Isaiah owns ER-02; Diego owns ER-06; ER-04 and ER-05 remain Unassigned.",
+          "pause_after_ms": 750
+        },
+        {
+          "speaker": "Patti Fernandez",
+          "role": "Credit Chair",
+          "voice": "en-US-AriaNeural",
+          "text": "Meeting closing cue. Patti Fernandez, Credit Chair. The full SGD 25.0M Revolving Working Capital Facility renewal remains not cleared or approved. The recorded posture is a conditional 60-day SGD 18.0M bridge for consideration, SGD 0.2M above the SGD 17.8M adjusted base, with SGD 7.0M held. There is no bridge readiness or full-renewal approval claim. Meeting closed; verify every owner, date, conflict and ER status against the cited source and SharePoint tracker.",
+          "pause_after_ms": 1000
+        }
+      ]
+    }
+  }
+}

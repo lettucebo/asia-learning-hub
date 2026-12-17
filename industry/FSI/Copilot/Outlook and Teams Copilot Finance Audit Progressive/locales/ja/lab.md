@@ -356,40 +356,128 @@ Teams作成ボックス内だけで書き直してください。すべての正
 
 </details>
 
-## 任意拡張 A — 60秒 Live Teams Meeting Copilot & Recap
+## 任意拡張 A — 3フェーズ Teams Meeting Copilot、Facilitator & Intelligent Recap（15～20分）
 
-Live Transcriptionを有効にした**別のプライベートでスケジュール済みのTeamsデモ会議**を使用します。主催者と全参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。これは、Stage 3の未送信下書き、Teamsチャンネル会議、またはアドホック通話ではありません。
+### 前提条件とプラットフォームルール
 
-この会議は、Teams AI summary/Recapの閾値を満たすため、**最低5分以上**にします。会議中は、live **Meeting Copilot**を使用した60秒の2名スクリプトを実行し、判断、未完了ゲート、担当者、次のアクションを明らかにします。Recapの確認は厳密に会議終了後に行います。セッション前に、テナントでTeams文字起こしとMeeting Copilotが許可されていることを確認します。
+- **別のスケジュール済み Teams 会議**を作成します。送信していない Stage 3 の Outlook 下書きを送信または転用しないでください。Stage 3 の下書きは保存したまま変更しません。
+- 承認済みの社内 Presenter/Partner/demo test accounts のみを使用します。事前処理済みの Recap と生成済みの Word 議事録と同じテナントで会議をスケジュールします。
+- FacilitatorとLive Transcriptionでは、会議で実際に話される**spoken languageと完全に一致する言語**を選択する必要があります。選択が一致しないと、AI notesは生成されません。Route 1またはツール不要のRoute 2 solo read-aloud fallbackで日本語ダイアログを話す場合は **日本語（実際に話す言語）** を選択し、English scriptまたは同梱のEnglish `optional-a-audio`トラック（`recap-5m30s` / `live-90s`）を使用する場合は **English** を選択します。Teams transcription/recording、Facilitator、Loop experiences、Microsoft 365 Copilot が有効であることを確認します。`[Public Preview]`項目をデモする場合のみ Teams Public Preview を有効にします。
+- Recording/Live Transcription、共有 Loop Notes、meeting Q&A、timers、absent-participant mentions、Word generation は `[GA]`です。Planner task sync と PowerPoint generation は `[Public Preview]`です。テナント依存項目を説明する前に、テナントポリシーを確認します。
+- Facilitator はスケジュール済み会議専用で、1:1/group chat calls、channel meetings、external meetings、`Meet now`では使用できません。
+- Facilitator では会議ごとに1つの spoken language が必要です。アジェンダの自動抽出には、オーガナイザー以外の参加者が少なくとも1名必要で、invite/notes の sensitivity label が暗号化されていてはなりません。Solo modeでは、アジェンダを会議チャットにシードします。
+- Graph meeting recording/transcript resources は読み取り専用のcallRecording/callTranscriptデータであり、アップロードまたはCDX-seeding interfaceではありません。
+- Live AI notes は Purview eDiscovery に自動取得されず、copy/paste block または watermark 設定も継承しません。
 
-### 60秒の2名スクリプト
+### Phase 1 — 会議前（3～5分）
 
-| 秒 | 発表者 | パートナー |
+**スケジュールと準備**
+
+1. **Teams Calendar → New → Teams meeting** を使用し、会議名を `Meridian 18 Dec Pre-Close Credit Alignment — Facilitator Demo` にします。
+2. **Route 1 — Live rehearsal：** 承認済みの Presenter と Partner のテストアカウントを招待します。承認済みの absent test account を任意で招待し、`Meridian_PreClose_Executive_Briefing.docx` と `Meridian_IT_Access_and_Collateral_Review_Notes.docx` を共有してから **Send** します。
+   **Route 2 — Solo：** オーガナイザーのみの会議を保存し、external または未承認の recipient を含めません。
+3. 専用会議の **Meeting Options → Copilot and other AI** を開きます。
+
+   - **Allow Copilot and Facilitator** を **During and after the meeting** に設定します。
+   - **Facilitator** を **On** に設定します。
+   - **Apply** を選択し、Live Route の招待は **Save/Send**、オーガナイザーのみのイベントは **Save** します。
+
+**6分アジェンダの下書き**
+
+New Outlook または Outlook on the webで、専用会議の title と承認済み参加者を入力し、meeting description の Copilot を開いて **Auto draft an agenda** を選択し、Context IQ `/` を使用して `/Meridian_PreClose_Executive_Briefing.docx` と `/Meridian_IT_Access_and_Collateral_Review_Notes.docx` を **Prompt 21** とともに参照します。
+
+または、次の4トピック、6分のアジェンダを Teams Calendar または共同編集の Meeting Notes に直接貼り付けます。
+
+| Topic | Time |
+| --- | --- |
+| 1. Covenant impact & ER-01 deadline conflict | 1.5 min |
+| 2. Top 5 exceptions & ER-02 / ER-03 / ER-05 evidence gaps | 1.5 min |
+| 3. ER-04 collateral haircuts & ER-06 `FIN_POST_SG02` control gate | 1.5 min |
+| 4. Conditional SGD 18.0M bridge vs held SGD 7.0M boundary & next actions | 1.5 min |
+
+Facilitator は、オーガナイザー以外の参加者が少なくとも1名参加し、招待／Notes に暗号化された sensitivity label がない場合に、アジェンダを自動抽出します。Route 2はオーガナイザーのみのため、参加後に上記4トピックを含む `@Facilitator, here's the agenda: ...` を送信します。
+
+**準備**
+
+- **Prepare for this meeting** を開き、brief と suggested prompts を確認します。
+- Teams **Meet** アプリを開き、事前資料、RSVP、会議チャットを確認します。
+- `Prepare for this meeting`またはM365 Copilot Chatで**Prompt 20**を実行し、2つのMeridian DOCX事前資料ファイルをソースとして使用します。meeting-chat Copilotは会議チャットのテキストのみを参照します。会議チャットでDOCXを共有または添付しても、DOCXの内容はMeeting CopilotやRecap Copilotから読み取れません。会議の文字起こし開始後、会議前24時間までのmeeting chat messageが含まれます。スタンドアロンのOutlookカレンダー proactive Insights の操作手順については、任意 C を参照してください。
+
+### Phase 2 — 会議中（8～10分）
+
+| Surface | Facilitator — Shared AI Teammate | Meeting Copilot — Private Pane |
 | --- | --- | --- |
-| 0～15 | 「Meeting Copilotに、この会議での判断と未完了証跡ゲートを表示して」と依頼する。 | 「出力をそのまま受け入れず、各項目をERトラッカーと照合する。」 |
-| 15～30 | 「ER-01の期限不一致と、ER-04およびER-05の担当者を尋ねる。」 | 「Unassigned／TBDは統制済みではなく未解決であると指摘する。」 |
-| 30～45 | 「担保結果とブリッジ／保留トランシェの区別を尋ねる。」 | 「正確な境界を繰り返す：SGD 18.0Mは条件付き、SGD 7.0Mは保留。」 |
-| 45～60 | 「live Meeting Copilotに担当者とnext-action項目のみを尋ねる。」 | 「ライブでRecapを確認せず、承認主張と完全更新の約束なしで締める。」 |
+| Visibility | 共有 Chat と Loop `Notes`。社内ビューアは回答と live notes を読めます。ライセンスを持つユーザーだけが initiate/prompt できます。 | あなたにだけ表示されます。Teamsデスクトップアプリでは**Open private Copilot in new window**を使ってポップアウトします。プライベートなgap/contradiction work 用です。 |
+| Strength | Real-time agenda、共有Q&A、live co-authored notes、tasks、生成ドキュメント | デスクトップTeamsのポップアウト、またはRoute 2AでTeams web/Edgeの会議ウィンドウにある場合は会議ウィンドウ右側の**インラインCopilot pane**。5分超のLate-join catch-up、Open in Word（1,300文字超）または Open in Excel（tables） |
+| Boundary | 共有証跡と public actions。プライベートな advisory paneではありません。 | ライブ文字起こしと会議チャットのみ（文字起こし開始後は会議前24時間のチャットを含む）。共有DOCXやSharePointファイルへ直接アクセスできません |
 
-### Meeting Copilot／Recapプロンプト
+**配信ルート選択**
 
-**1. 会議中**
+#### Route 1 — 2名／複数名 Live Rehearsal（5.5～6分）
 
-```text
-これまでに議論された判断、未完了証跡ゲート、担当者、期限を一覧にしてください。確認済み事実と未検証の発言を分離し、ER-04とER-05はUnassignedとマークしてください。会議証跡とSharePoint ERトラッカーを引用してください。
-```
+Facilitator のアジェンダ追跡と実際の話者マーカーを確認する推奨ルートです。Presenter と Partner は以下の読み上げ可能な4ブロックの対話を使用します。自動 absent-person `@mention` をデモするため、承認済みの招待済み不在アカウントを任意で1つ追加できます。
+開始前に、Facilitator／Live TranscriptionでPresenterとPartnerが実際に話す言語と完全に一致する言語を選択してください。日本語で話す場合は **日本語（実際に話す言語）**、English scriptの場合は **English** を選択します。選択が一致しないと、AI notesは生成されません。
 
-**2. 会議中のフォローアップ**
+| Block | Ready-to-read dialogue |
+| --- | --- |
+| 1 — Covenants & ER-01（1.5分） | **Presenter:** 「Meridian Retail Group Pte. Ltd.は18 Dec 2026 pre-close credit committeeに参加しています。Flash YTD revenueはSGD 144.6M、+19.4%；PBTはSGD 5.1M、-27.8%；inventoryはSGD 28.9M、+41.2%；trade receivablesはSGD 13.5M、+64.3%です。ICRはsoft triggerの2.75xに対して3.2xから2.4xへ、current ratioは1.25xに対して1.31xから1.19xへ、DSOは60日に対して58から63日へ変化しました。」 **Partner:** 「ER-01はLidia Holloway配下でOpenです。Emailでは17 Dec 2026, 17:00 SGT、SharePoint trackerでは18 Dec 2026, 12:00 SGTです。Lee Guが調停し、両方の期限を表示したままにします。」 |
+| 2 — Top 5 & ER-02/03/05（1.5分） | **Presenter:** 「正確なTop 5 pre-close exposureはSGD 2,074,750です：PCJ-2612-01 SGD 1,250,000；PCJ-2612-02 V0006 OldTech SGD 450,000；PCJ-2612-03A/B V0007 Harbour Legal SGD 200,000；PCJ-2612-04 SGD 99,900；PCJ-2612-05A-C V0001 Pacific Freight SGD 74,850。」 **Partner:** 「ER-02はIsaiah Langer配下でPartialで、期限は17 Dec 2026, 15:00 SGTです。口頭保証は未検証で、GRN/procurement chainは不足しています。ER-03はLidia Holloway配下でOpenで、期限は17 Dec 2026, 17:00 SGTです。board disclosureとrate benchmarkが必要です。ER-05はOpen、Unassigned、期限TBDです。正式なHarbour Legal invoices、service-period mapping、scope、approvalsが不足しています。」 |
+| 3 — ER-04 & ER-06（1.5分） | **Presenter:** 「ER-04はBlocked、Unassigned、期限は18 Dec 2026, 09:00 SGTです。SGD 6.4Mのinventory haircutsと、ageing、署名済みMY/TH count sheetsを対象にします。」 **Partner:** 「ER-06はDiego Siciliani配下でPartialで、期限は17 Dec 2026, 12:00 SGTです。`FIN_POST_SG02`は4/7/11 Decのnight batchesで確認済みですが、named-operator attributionとremediation boundaryは未解決です。」 |
+| 4 — Facility boundary（1.5分） | **Presenter:** 「調整後eligible borrowing baseはSGD 17.8Mです。提案する60-day bridgeはconditional SGD 18.0Mで、baseをわずかSGD 0.2M上回ります。ER-01からER-06までの完了と別の判断まで、SGD 7.0Mは引き続きheldです。」 **Partner:** 「完全なSGD 25.0M revolving working-capital renewalはclearedまたはapprovedではありません。bridgeはreadyではなく、held SGD 7.0Mはreleasedではありません。」 |
 
-```text
-委員会の境界を要約してください。SGD 25.0Mは承認済みではなく、条件付きブリッジ融資は60日間のSGD 18.0Mであり、SGD 7.0Mは引き続き保留されています。調整後借入ベースSGD 17.8Mとの差額であるSGD 0.2Mを確認し、次のアクションを一覧にしてください。
-```
+ペーシング：Recording と Live Transcription を少なくとも5.5～6分間継続します。各1.5分のブロックでPresenter/Partnerの交互発言に加え、15～20秒のFacilitator timer/checkmark pauseと、次のevidence gateを簡潔に再述するPartnerの発言を使用します。不在アカウントを任意で使用する場合は、承認済みTeams表示名を文字起こしで2～3回正確に読み上げ、任意でチャットにも再掲します。これによりFacilitatorは一致する文字起こしテキストから、自動 absent-person `@mention` を作成できます。
 
-**3. 会議後 — Intelligent Recap / Outlook Calendar Recap**
+Recording と Live Transcription を開始し、Facilitatorにアジェンダの抽出、各トピックのチェック、live Loop Notesの共同作成を行わせます。
 
-```text
-判断、担当者、期限、ステータス、ソース引用、委員会への影響を含む、証跡に基づく要約を作成してください。条件付きブリッジ融資または未解決のERゲートを承認に変換しないでください。完全更新とブリッジ融資の区別を保持してください。
-```
+#### Route 2 — Solo Presenter Route
+
+[任意A audio README](../../data-files/optional-a-audio/README.md)に従います。
+
+- Edgeで `Start-TeamsAudioWindow.ps1` とともに `recap-5m30s.wav`を使用し、camera OFFにするか、電話／第2端末／任意のVB-Cableで `recap-5m30s.mp3`を再生します。
+- Teams Noise suppressionをLow/Offに設定し、新しいオーガナイザーのみのスケジュール済み会議に参加し、RecordingとLive Transcriptionを有効にし、会議チャットで`@Facilitator`を使って4トピックのアジェンダをシードします。English scriptまたは同梱のEnglishトラック（`recap-5m30s` / `live-90s`）を使用する場合は **English**、ツール不要のsolo read-aloud fallbackでRoute 1の日本語ダイアログを読み上げる場合は **日本語（実際に話す言語）** を選択します。
+- Live Transcriptionで**Meeting opening cue**、続いて**Meeting closing cue**がこの順序で表示されることを確認します。
+- Intelligent Recap AI summary（AI notesとfollow-up tasks）には、実際の録画会議を少なくとも5分間文字起こしを継続します。`recap-5m30s.wav`にはEdge起動用の30秒の無音lead-inがあり、**Meeting opening cue**の前にRecordingとLive Transcriptionを開始できます。`recap-5m30s`は1本のマイクで合成されるため、Teamsには単一話者として表示されます。名前とrole cueがNotesを支配し、スピーキング対話は複数名のreal timeline markersを再現できません。Route 1はtrue markersを示します。
+- `live-90s.mp3/.wav`は、quick 1分間の`Meet now` private Meeting Copilot fallbackにのみ使用します。`Meet now`はFacilitatorをサポートせず、`live-90s`はIntelligent Recap AI summaryに必要な5分最小要件を下回ります。これは、`Meet now`が文字起こしベースのIntelligent Recapを一切サポートしないという意味ではありません。90秒のデモpayload自体がAI summaryには短すぎます。
+- **ツール不要のフル長solo read-aloud fallback：** TTSまたはEdge scriptを使用せず、Facilitator、Recording、Live Transcriptionを有効にしたオーガナイザーのみのスケジュール済みTeams会議を開き、Route 1 scriptの4ブロックをすべて**5.5～6分**かけて読み上げます。ダイアログの前に各話者名とroleを述べ、日本語ダイアログを読み上げる場合は **日本語（実際に話す言語）**、English scriptを読み上げる場合は **English** を選択します。このread-aloud会議は、フル5分AI-summary体験をサポートできます。
+
+**Hands-on desktop Facilitator walkthrough**
+
+1. **Enable and verify `[GA]`:** Facilitatorを有効にし、in-meeting Facilitator language promptまたはtranscription settingsで、実際のspoken languageと完全に一致する言語を確認／選択し（Route 1またはツール不要のRoute 2 solo read-aloud fallbackで日本語ダイアログを話す場合は **日本語（実際に話す言語）**、English scriptまたは同梱のEnglishトラック（`recap-5m30s` / `live-90s`）では **English**）、RecordingとLive Transcriptionを開始します。**Notes**アイコンがAI生成Notesアイコンに切り替わることを確認します。spoken languageの選択が一致しないと、AI notesは生成されません。
+2. **Agenda detection、stage timer、topic checkmarks、reminders `[GA]`:** Facilitatorが4トピックを検出し、stageに1.5分のブロックとtopic checkmarksを表示することを確認します。midway、wrap-up、overrun remindersを示します。`@Facilitator, add a timer for 2 minutes`を実行し、必要に応じてpause/reset/stopし、standalone countdownを表示します。
+3. **Live co-authored Loop Notes `[GA]`:** **Notes**タブで、decisions、open questions、insights、follow-up tasksが追加されることを示します。1つのnoteを編集し、live `.loop`ファイルがinitiatorのOneDrive `Meetings`フォルダーに保存されることを説明します。
+4. **Shared `@Facilitator` Q&A `[GA]`:** meeting/shared-file synthesisには**Prompt 22**、Meridian factsと分離したweb-grounded benchmarkには**Prompt 23**を実行します。
+5. **Absent participant `@mention` `[GA]`:** Route 1では、不在の承認済みアカウントを複数回メンションします。Facilitatorは招待済みユーザーを自動的に`@mention`できます。Route 2ではこの動作を説明しますが、実際のabsent-person markerは作成できません。
+6. **Planner task capture `[Public Preview]`:** Notesのtasksを表示し、**Accept to sync**でPlannerに同期します。meeting Planner planでtasksをcreate、assign、queryするには**Prompt 24a**を使用します。
+7. **Document/deck generation:** Word documentには**Prompt 24b-1** `[GA]`を実行します。document作成には数分かかり、**Ask Facilitator**でclarificationを求められる場合があります。任意のPowerPoint deckには**Prompt 24b-2**のみを使用します `[Public Preview]`。Phase 2でWord生成を開始し、Phase 3で事前生成済みの同一テナントcopyを確認または使用します。
+8. **Loop file deprecation:** `@Facilitator`によるLoop **file** generationは2026年7月31日に終了したことを明示します。Live Loop **Notes**は `[GA]`のまま変更ありません。
+9. **Private Meeting Copilot pane `[GA]`:** Teamsデスクトップアプリではpaneを開き、**Open private Copilot in new window**を使用してポップアウトし、そこで**Prompt 25**を実行します。Route 2Aでは、会議がTeams web/Edgeで開いている場合（たとえば`Start-TeamsAudioWindow.ps1`経由）は、代わりに会議ウィンドウ右側の**インラインCopilot pane**を使用します。そのpaneにはデスクトップポップアウト操作はありません。private gap checkingとshared Facilitator answersを対比し、Meeting Copilotの出力を2つのDOCX事前資料とSharePoint trackerと手動で照合します。Late-join catch-upは5分超で表示されます。1,300文字超にはOpen in Word、tablesにはOpen in Excelを使用します。
+
+**Extended Facilitator Capabilities & Governance Reference Table（2026年12月）**
+
+| Surface / control | Reference behavior | Badge |
+| --- | --- | --- |
+| Teams Mobile（iOS/Android） | 対面ディスカッション／action itemsを取得し、speaker attribution付きで文字起こしします。iOSの**Mic Mode = Standard**を設定します。 | `[GA]` |
+| Teams Rooms | Front-of-room chat、live notes、timers。Teams Rooms Proはone-tap in-person notes、voice invocation、room readiness checksを追加します。 | Chat/notes/timers `[GA]`；in-person `[Public Preview]`、Rooms Pro |
+| Verbal Phishing Protection | external-meeting monitoringと、social-engineering/share restrictionsのalerts。 | `[Public Preview]` |
+| MCP tool/agent extensibility | Facilitatorをexternal apps/agentsおよびcross-app actionsに接続します。 | `[Expanding]` |
+| Governance/platform limits | スケジュール済み会議のみ、1つのspoken language、暗号化されたsensitivity labelsはauto-agendaをブロック、live notesはPurview eDiscoveryに自動取得されず、copy/paste blockまたはwatermark設定を継承しません。 | Platform limit |
+
+### Phase 3 — 会議後（4～5分）
+
+**事前処理済み Recap と Word議事録の準備**
+
+5分以上の文字起こし済み会議と `@Facilitator` Word document generationのクラウド処理には数分かかる場合があります。このデモではビデオ再生、Speakers timeline bars、Topics & Chapters、Video recap（録画・文字起こし済み10分以上が必要）を含む完全なRecap体験のため、**Recording + Live Transcription**を同時に有効にします。会議後のIntelligent Recap AI summary（AI notesとfollow-up tasks）には、サポートされる言語で文字起こしを行った、5分以上の会議が必要です。15～20分のライブ実行前に、同一テナントの会議を事前録画し、処理済み Recap と事前生成済み Word議事録をPhase 3に備えておきます。クラウド処理を待って、タイムドデモをブロックしないでください。
+
+1. **Recap & Meeting Recaps `[GA]`:** meeting chat/calendarまたはTeamsサイドバーに固定された **Meeting Recaps**（過去30日）から**Recap**を開きます。**Speakers**、**Topics & Chapters**、`@` mentions、join/leave、screen shareのpersonalized timeline markersを確認します。
+   - Route 1：real multi-person recordingsでは、distinct speaker barsとpersonalized markersを示します。
+   - Route 2：single-mic synthetic playbackは1人の話者として表示されるため、spoken names/rolesを使用してnotesとtasksを説明します。
+   - personalized name-mention（`@`）markerは、文字起こしで話された名前が参加者のTeams表示名と一致し、録画または文字起こしが有効な場合にのみ機能します。**Speakers** barsは、1つの合成されたvoiceから推測するrole labelではなく、実際に別々のTeams参加者を識別します。
+
+2. **AI summary、Live Notes & Custom summary `[GA]`:** 会議後のAI summary（文字起こし5分以上）と、Facilitatorのlive co-authored Loop Notesを比較します。`Recap` → `Custom summary` → `Create template`で、**Prompt 26**を使用し、Decision Boundary、Covenant Impact、Top 5 Exceptions、ER-01–06 Owner Matrix、Held Tranche Conditionsを含む `FSI Credit Committee Minutes`を作成してから、**Preview** → **Save and Apply**します。
+
+3. **Recap Copilot、証跡照合とエクスポート `[GA]`:** **Prompt 27**をRecap/Meeting Chat Copilotで実行します。録画済み会議の文字起こしと会議チャット（文字起こし後は会議前24時間までのチャットを含む）を参照できます。共有されたMeridian DOCX事前資料やSharePoint evidenceへ直接アクセスできないため、担当者、ステータス、日付を2つのDOCX事前資料とSharePoint `Evidence Request Tracker`と手動で照合し、1,300文字超には**Open in Word**、tablesには**Open in Excel**を示します。
+
+4. **Formal minutes、deck、Planner sync & email:** Phase 2のWord議事録を確認するか、会議後の`@Facilitator`で**Prompt 28**を実行し、formal Word Meeting Minutes `[GA]`またはexecutive PowerPoint deck `[Public Preview]`を作成します。Notes task syncをPlanner `[Public Preview]`へ承認します。`Recap` → `Share` → `Share to email` `[GA]`で、Outlook recap email draftをデモし、**Save draft only — do not send**を選択します。
 
 会議終了後、Recap成果物が利用可能になったら、
 
@@ -397,6 +485,48 @@ Live Transcriptionを有効にした**別のプライベートでスケジュー
 2. New OutlookまたはOutlook on the webで、**Outlookカレンダーの同じ過去のイベント**を開きます。
 3. カレンダーから会議要約、文字起こし、録画、共有ファイルリンクを含む**Outlook Calendar Meeting Recap**を表示します。
 4. 録画を表示する場合は、この会議の録画を開始するか自動録画を有効にし、結果の録画がPresenterとして開いて再生できることを確認します。録画を表示しない場合はデモから録画を省略し、共有ファイルがPresenterからアクセス可能であることを確認します。この確認は、このTeams会議にのみ使用します。公式な対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
+
+**Reference-only Recap variants**
+
+- **Audio recap `[Public Preview]`:** 最大8つのスケジュール済み会議を対象にしたpodcast-style summary。OneDriveに60日間保存します。
+- **Video recap `[GA]`:** 10分以上の録画と文字起こし済み会議が必要です。
+- **文字起こしを保存しないIntelligent recap：** reference-onlyです。保存録画／文字起こしなしで**Allow Copilot and Facilitator = Only during the meeting**を使用します。これはデモの**During and after the meeting**設定とは異なります。
+- **Meeting memory `[Preview / TAP]`:** reference-onlyです。言及前にテナントアクセスを確認します。
+
+<details>
+<summary><strong>確認例 — 任意 A の正解データ</strong></summary>
+
+**Meridian & facility**
+
+- Meridian Retail Group Pte. Ltd.；Standalone Pre-Close Credit Facility Review、2026-12-08 ～ 2026-12-15；18 Dec 2026 Pre-Close Credit Committee。
+- Revolving Working Capital Facility：完全なSGD 25.0M。clearedまたはapprovedではありません。
+- 調整後eligible borrowing base SGD 17.8M；conditional 60-day bridge SGD 18.0M（baseをSGD 0.2M上回る）；SGD 7.0M held；bridgeはapproved/readyではなく、held releaseは別判断です。
+
+**Flash YTD & covenants**
+
+- Revenue SGD 144.6M（+19.4%）、PBT SGD 5.1M（-27.8%）、Inventory SGD 28.9M（+41.2%）、Trade Receivables SGD 13.5M（+64.3%）。
+- ICR `3.2x → 2.4x` vs `2.75x` soft trigger。
+- Current Ratio `1.31x → 1.19x` vs `1.25x` minimum。
+- DSO `58 → 63 days` vs `60-day` maximum。
+
+**Top 5 & ER matrix**
+
+- Exact Top 5 exposure：SGD 2,074,750：
+  - PCJ-2612-01：SGD 1,250,000
+  - PCJ-2612-02 V0006 OldTech：SGD 450,000
+  - PCJ-2612-03A/B V0007 Harbour Legal：SGD 200,000
+  - PCJ-2612-04：SGD 99,900
+  - PCJ-2612-05A-C V0001 Pacific Freight：SGD 74,850
+- ER-01：Open — Lidia Holloway — email deadline `17 Dec 2026, 17:00 SGT`とSharePoint tracker `18 Dec 2026, 12:00 SGT`がconflicting；Lee Guがarbitrates。
+- ER-02：Partial — Isaiah Langer — `17 Dec 2026, 15:00 SGT`；verbal assuranceはunverified、GRN/procurement chainはmissing。
+- ER-03：Open — Lidia Holloway — `17 Dec 2026, 17:00 SGT`；board disclosureとrate benchmark。
+- ER-04：Blocked — Unassigned — `18 Dec 2026, 09:00 SGT`；SGD 6.4M inventory haircutsにはageingと署名済みMY/TH count sheetsが必要。
+- ER-05：Open — Unassigned — due TBD；Harbour Legalのformal invoices、service-period mapping、scope、approvals。
+- ER-06：Partial — Diego Siciliani — `17 Dec 2026, 12:00 SGT`；`FIN_POST_SG02`は4/7/11 Decのnight batchesで確認済み；named-operator attributionとremediation boundaryは未解決。
+
+すべての会議またはCopilot出力をSharePoint `Evidence Request Tracker`と手動で照合してください。conditional bridgeまたはunresolved gateをapprovalまたはheld-tranche releaseに変換しないでください。
+
+</details>
 
 ## 任意拡張 C — Outlook カレンダー Meeting Prep（`Prepare for your meeting with Copilot`）
 
@@ -416,4 +546,4 @@ Live Transcriptionを有効にした**別のプライベートでスケジュー
 
 **フォールバック**
 
-proactive Insightsが利用できない、またはインデックス未取得の場合、イベントで直接**Copilot Chat prep**を使用します。フォールバックにはPrompt #23のみを使用します。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではありません。
+proactive Insightsが利用できない、またはインデックス未取得の場合、イベントで直接**Copilot Chat prep**を使用します。フォールバックにはPrompt #29のみを使用します。Chatフォールバックは、proactive Calendar Insightsカードが動作する証拠ではありません。

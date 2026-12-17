@@ -229,40 +229,147 @@ Teams作成ボックス内だけで書き直してください。すべての正
 書き換えをConciseに調整し、続いてProfessionalに調整してください。与信、財務、監査の対象読者向けのハイレベル委員会要約を作成してください。正確なER担当者、期限、ステータスラベルを保持し、SGD 25.0Mの更新を条件付きSGD 18.0Mの60日ブリッジ融資および保留するSGD 7.0Mトランシェとは分けてください。
 ```
 
-## 20. Optional A — Meeting Copilot during the meeting
+## 20. 任意 A（フェーズ1 — 会議前）— 会議前コンテキストとブリーフィング
 
-- **場所：** Meeting Copilotが有効なLive Teams会議
-- **ソース／会議：** カレンダー、文字起こし、会議チャット
-- **事前確認：** Live Transcriptionを有効にした別のプライベートでスケジュール済みTeamsデモ会議を使用し、主催者と全参加者が承認済みの非共有デモIDであることを確認します。共有デモアカウントを含む会議は再利用しません。Teams AI summary/Recapの閾値を満たすため、会議は最低5分以上にします。
-- **状態：** **ライブ要約のみ — 招待または会議アクションを実行しないでください。**
-
-```text
-これまでに議論された判断、未完了証跡ゲート、担当者、期限を一覧にしてください。確認済み事実と未検証の発言を分離し、ER-04とER-05はUnassignedとマークしてください。会議証跡とSharePoint ERトラッカーを引用してください。
-```
-
-## 21. Optional A — Meeting follow-up
-
-- **場所：** Live Teams会議
-- **ソース／会議：** 会議チャットと関連SharePointソース
-- **状態：** **ライブ会議のレビューのみ — 承認しないでください。**
+- **場所：** `Prepare for this meeting`（Outlook/Teams CalendarイベントフォームからのCopilot Chat）またはM365 Copilot Chat
+- **ソース／会議：** 専用の Meridian 会議、事前資料ファイル2つ、meeting chat
+- **状態：** **ブリーフィングのみ — 会議、招待、承認アクションを実行しないでください。**
+- **注記：** meeting-chat Copilotはmeeting chatのテキストのみを参照します。会議チャットでDOCXを共有または添付しても、そのDOCXの内容はMeeting CopilotやRecap Copilotから読み取れません。2つのMeridian DOCXファイルは、`Prepare for this meeting`またはM365 Copilot Chatのソースとして使用してください。
 
 ```text
-委員会の境界を要約してください。SGD 25.0Mは承認済みではなく、条件付きブリッジ融資は60日間のSGD 18.0Mであり、SGD 7.0Mは引き続き保留されています。調整後借入ベースSGD 17.8Mとの差額であるSGD 0.2Mを確認し、次のアクションを一覧にしてください。
+18 Dec 2026委員会向けに、Meridianの決算前与信について簡潔な1分ブリーフィングを作成してください。Meridian Pre-Close Executive BriefingとMeridian IT/Collateral Notesを使用してください。フラッシュYTD数値（Revenue SGD 144.6M +19.4%；PBT SGD 5.1M -27.8%；Inventory SGD 28.9M +41.2%；Trade Receivables SGD 13.5M +64.3%）、調整後コベナンツ（ICR 3.2x to 2.4x vs 2.75x；current ratio 1.31x to 1.19x vs 1.25x；DSO 58 to 63 days vs 60）、融資枠の境界（SGD 17.8M base；conditional 60-day SGD 18.0M bridge；SGD 7.0M held；SGD 25.0M renewal not cleared）を示してください。鋭い質問を3つし、担当者、ステータス、期限、次の証跡を含むopen ER-01–ER-06 gatesを列挙してください。確認済みデータと未検証の発言を分離してください。
 ```
 
-## 22. Optional A — Post-meeting Intelligent Recap / Outlook Calendar Recap
+## 21. 任意 A（フェーズ1 — 会議前）— Facilitator向けの6分タイムドアジェンダ案
 
-- **場所：** 会議後のTeams Intelligent Recap、その後、同じ過去のイベントをOutlookカレンダーで開く
-- **ソース／会議：** 出席者、文字起こし、会議チャット、リンクされたSharePoint証跡
+- **場所：** New Outlook または Outlook on the web、meeting descriptionのCopilot
+- **ソース／会議：** `/Meridian_PreClose_Executive_Briefing.docx` と `/Meridian_IT_Access_and_Collateral_Review_Notes.docx`
+- **状態：** **アジェンダ案のみ — 参加者と招待の変更は手動で行います。**
+
+```text
+Meridian 18 Dec Pre-Close Credit Alignmentの6分タイムドアジェンダをAuto draftしてください。次の各項目を正確に1.5分ずつ割り当ててください：(1) covenant impactとER-01 deadline conflict、(2) Top 5 exceptionsとER-02/ER-03/ER-05 evidence gaps、(3) ER-04 collateral haircutsとER-06 FIN_POST_SG02 control gate、(4) conditional 60-day SGD 18.0M bridgeとheld SGD 7.0M boundaryおよびnext actions。参照するexecutive briefingとIT/collateral notesを引用してください。競合するすべての日付を保持し、Unassigned/TBD項目をunresolvedとしてマークしてください。facilityを承認またはreleaseしないでください。
+```
+
+## 22. 任意 A（フェーズ2 — 会議中）— @Facilitator Agenda、Timer & Live Meeting Q&A
+
+- **場所：** `@Facilitator`を含む共有meeting chat、Recording/Live Transcription有効
+- **ソース／会議：** agenda、live transcript、共有ファイル、live Loop Notes
+- **状態：** `[GA]` **共有回答 — プライベートアドバイスまたは承認アクションを実行しないでください。**
+
+**Agenda seed（solo/organizer-only route）：**
+
+```text
+@Facilitator、アジェンダは次のとおりです。1) Covenant impact & ER-01（1.5分）；2) Top 5 exceptions & ER-02/03/05（1.5分）；3) ER-04 collateral haircuts & ER-06 FIN_POST_SG02 control gate（1.5分）；4) Conditional SGD 18.0M bridge vs held SGD 7.0M boundary & next actions（1.5分）。
+```
+
+agenda seedを貼り付ける前に、Teams chat mention menuで`@Facilitator`を選択してください。live agent mentionなしでプレーンテキストを送信しないでください。
+
+**Timer and live Q&A：**
+
+```text
+@Facilitator、2分のタイマーを追加してください。
+```
+
+```text
+@Facilitator、共有meeting chatでlive discussionと共有されたMeridian filesを統合してください。決定事項、open evidence gates、正確なownersとdue datesを一覧にし、未検証の発言を別にマークしてください。ER-01の17 Dec 2026, 17:00 SGT対18 Dec 2026, 12:00 SGTの不一致、ER-04/ER-05 Unassigned、ER-06 FIN_POST_SG02を含めてください。会議証跡とこの会議で共有されたファイルを引用し、共有されていないSharePoint listsから引用を捏造しないでください。SharePoint Evidence Request Trackerと手動で照合してください。完全なSGD 25.0M renewalとconditional SGD 18.0M 60-day bridgeを分けてください。
+```
+
+## 23. 任意 A（フェーズ2 — 会議中）— @Facilitator Web-Grounded Benchmark Q&A
+
+- **場所：** 共有 `@Facilitator` meeting chat
+- **ソース／会議：** web benchmark content + 明確に分離された Meridian meeting facts
+- **状態：** `[GA]` **benchmark contextのみ — 与信助言または承認ではありません。**
+- **使用方法：** プロンプト本文を貼り付ける前に、Teams mention menuで`@Facilitator`を入力し、agentを選択してください。プレーンテキストはlive mentionではありません。
+
+```text
+@Facilitator、信頼できる公開web sourcesを検索し、high-level credit-committee condition-precedent benchmarkとして、covenant reporting、independent inventory evidence、control remediation、formal collateral/legal documentationを確認してください。各external benchmarkをMeridianの正確な事実と明確に分けてください。external recommendationをMeridianの承認として適用しないでください。benchmark sourceを引用し、Meridianのsource/owner/due-date ground truth（ER-01～ER-06、ER-01の競合する17/18 Decの日付、ER-04/ER-05 Unassigned、FIN_POST_SG02）を保持してください。最後に、SGD 7.0M trancheの“Held until”チェックリストと明示的なno-approval statementを示してください。
+```
+
+## 24. 任意 A（フェーズ2 — 会議中）— @Facilitator Planner Task Sync [Public Preview] & In-Meeting Word / PowerPoint Draft
+
+### 24a — Planner task capture `[Public Preview]`
+
+- **場所：** 共有meeting chatとFacilitator Notes
+- **ソース／会議：** live decisions、owners、due dates
+- **状態：** `[Public Preview]` **tasksのcreate/assign/queryのみ。NotesでAccept to syncを表示します。**
+- **使用方法：** Teamsでlive `@Facilitator` mentionを選択し、以下のprompt bodyを貼り付けます。
+
+```text
+@Facilitator、live Meridian discussionから、会議のPlanner planにowner-mapped follow-up task matrixを作成してください。ER-01（owner Lidia Holloway、Lee Guが競合する17 Dec 2026, 17:00 SGTと18 Dec 2026, 12:00 SGTの期限をarbitrates）、ER-02（Isaiah Langer、17 Dec 2026, 15:00 SGT）、ER-03（Lidia Holloway、17 Dec 2026, 17:00 SGT）、ER-04（Unassigned、18 Dec 2026, 09:00 SGT）、ER-05（Unassigned、due TBD）、ER-06（Diego Siciliani、17 Dec 2026, 12:00 SGT）を含めてください。各タスクについてstatus、必要な正確なevidence、due date、next actionを示してください。SharePoint Evidence Request Trackerのstatusが手動で確認されるまで、taskをcompleteにしないでください。
+```
+
+### 24b-1 — In-meeting Word `[GA]` draft
+
+- **場所：** `@Facilitator` 共有meeting chat
+- **ソース／会議：** transcript、live Loop Notes、共有事前資料
+- **状態：** **document draftのみ。generationには数分かかる場合があります。**
+- **注記：** `@Facilitator`によるLoop file generationは2026年7月31日に終了しました。live Loop Notesは `[GA]`のままです。
+
+```text
+@Facilitator、Meridian 18 Dec Pre-Close Credit Committee Minutesという名称の正式なWord documentを作成してください。transcriptとlive notesを使用し、covenant impact、正確なTop 5 exposure、ER-01～ER-06 owner/status/due-date matrix、SGD 17.8M adjusted base、conditional 60-day SGD 18.0M bridge、SGD 0.2M gap、held SGD 7.0Mを含めてください。確認された場合は「Use the transcript for discussion and the SharePoint Evidence Request Tracker for ground-truth status; do not approve or release any tranche.」と明確にしてください。live `@Facilitator` Loop .loop fileは要求しません。
+```
+
+### 24b-2 — 任意のIn-meeting PowerPoint `[Public Preview]` draft
+
+- **場所：** `@Facilitator` 共有meeting chat
+- **状態：** `[Public Preview]` **テナントtoggleが有効な場合のみ使用します。deckはdraftです。**
+
+```text
+@Facilitator、Meridian 18 Dec Bridge Boundaryというタイトルの5スライドexecutive deckを作成してください。Decision Boundary、covenant impacts、正確なTop 5 exposure、ER-01～ER-06 owner/status/due-date matrix、FIN_POST_SG02、conditional/held capacity boundaryを使用してください。deckをdraftとしてマークし、共有前にSharePoint Evidence Request Trackerを手動で確認することを要求してください。
+```
+
+## 25. 任意 A（フェーズ2 — 会議中）— Private Meeting Copilot Gap Check & Boundary Verification
+
+- **場所：** プライベートMeeting Copilot pane（Teams web/Edgeではインライン、Teamsデスクトップアプリではポップアウト）
+- **ソース／会議：** ライブ会議文字起こしと会議チャット（文字起こし開始後は会議前最大24時間のchatを含む）
+- **状態：** `[GA]` **プライベート分析のみ — 共有投稿または承認アクションを実行しないでください。**
+
+```text
+プライベートなgap checkとして、この出力をライブ会議文字起こしと会議チャットだけから作成してください。Meeting Copilot内でMeridian executive briefingまたはIT/collateral notesと照合せず、共有DOCXまたはSharePointファイルへ直接アクセスできると想定しないでください。次だけを表示してください。(1) confirmedとunverified facts、(2) ER-01～ER-06 owner/status/deadline exceptions、(3) exact Top 5 totalとPCJ IDs、(4) ICR/current ratio/DSO breaches、(5) SGD 17.8M base、SGD 0.2M gap、conditional SGD 18.0M 60-day bridge、held SGD 7.0M。SGD 25.0M full renewalがclearedでもapprovedでもないこと、およびbridgeがreadyでないことを明示的に確認してください。文字起こしと会議チャットの証跡のみを引用し、ER-01の17 Dec 2026, 17:00 SGT対18 Dec 2026, 12:00 SGTの不一致を表示したままにしてください。発表者はこの出力を、2つのMeridian DOCX事前資料とSharePoint `Evidence Request Tracker`と手動で照合しなければなりません。それらの事前資料やtracker項目を、Meeting Copilotが取得したかのように提示しないでください。
+```
+
+## 26. 任意 A（フェーズ3 — 会議後）— Custom Summary Template Prompt（Recap → Custom summary）
+
+- **場所：** Recap → Custom summary → Create template
+- **ソース／会議：** transcript、attendees、recording、会議前最大24時間のchat
+- **状態：** `[GA]` **保存したsummary templateのみ。適用前にPreviewします。**
+
+```text
+“FSI Credit Committee Minutes” templateを作成し、Previewしてください。sectionsはDecision Boundary、Covenant Impact、Top 5 Exceptions、ER-01～ER-06 Owner Matrix、Held Tranche Conditions、Open Questions、Next Actionsとします。各ER rowについて、正確なowner、status、due date、source、committee impactを含めてください。ER-01のconflicting deadlinesを保持し、ER-04/ER-05をUnassignedとしてマークし、FIN_POST_SG02 attribution/remediation statusを保持してください。base、gap、conditional bridge、held SGD 7.0Mを分けて示し、conditional bridgeまたはunresolved gatesをapprovalに変換しないでください。Preview後にのみ、meeting seriesへSave and Applyしてください。
+```
+
+## 27. 任意 A（フェーズ3 — 会議後）— Recap Copilot Evidence-Led Committee Matrix
+
+- **場所：** Recap Copilot または Meeting Chat Copilot、その後、同じ過去のイベントをOutlookカレンダーで開く
+- **ソース／会議：** 録画済み会議の文字起こしと会議チャット（会議前最大24時間のchatを含む）
+- **状態：** `[GA]` **matrixの確認のみ — 手動でEvidence Request Trackerを照合する必要があります。**
 - **事前確認：** Live Transcriptionを有効にしたプライベートなスケジュール済みTeamsデモ会議を使用し、主催者と全参加者が承認済みの非共有デモIDであることを確認します。共有デモアカウントを含む会議は再利用しません。Teams AI summary/Recapの閾値を満たすため、会議は最低5分以上にします。授業前に **Recording（録画）** を有効にし、共有ファイルがPresenterからアクセス可能であることを確認します。
-- **状態：** **会議後のRecap確認のみ — 会議または融資枠を承認しないでください。**
 - **Outlook確認：** New OutlookまたはOutlook on the webで、同じ過去のイベントを開き、会議要約、文字起こし、録画、共有ファイルリンクを含むMeeting Recapを表示します。公式な対象外は、Teams以外の会議、アドホック通話、Teamsチャンネル会議、M365グループカレンダーです。
 
 ```text
-判断、担当者、期限、ステータス、ソース引用、委員会への影響を含む、証跡に基づく要約を作成してください。条件付きブリッジ融資または未解決のERゲートを承認に変換しないでください。完全更新とブリッジ融資の区別を保持してください。
+18 Dec Meridian Credit Committee Matrixを、録画済み会議の文字起こしと会議チャットだけからevidence-ledで作成してください。columnsはDecision、Confirmed/Unconfirmed、Owner、Due Date、Source Citation、Committee Impact、Hold/Escalate/Releaseとします。会議の文字起こしまたは会議チャットで裏付けられる場合にのみ、flash YTD、3つのcovenant results、正確なTop 5/PCJ exposure、ER-01～ER-06 statuses and owners、ER-01のconflicting deadlines、ER-06 FIN_POST_SG02、SGD 17.8M base、SGD 0.2M gap、conditional 60-day SGD 18.0M bridge、held SGD 7.0Mを含めてください。共有DOCXまたはSharePointファイルへのアクセスを想定せず、共有されていないSharePoint listsから引用を捏造しないでください。external benchmarkをMeridian evidenceと分けてください。bridgeをapprovedまたはready、完全なSGD 25.0M renewalをcleared、held-tranche releaseをdecisionとして提示しないでください。発表者は各owner/status/date rowとfacility boundaryを、2つのMeridian DOCX事前資料とSharePoint `Evidence Request Tracker`と手動で照合しなければなりません。
 ```
 
-## 23. Optional C — Prepare for your meeting Copilot Chat fallback
+## 28. 任意 A（フェーズ3 — 会議後）— @Facilitator Post-Meeting Formal Word Minutes [GA] & Executive Deck [Public Preview]
+
+- **場所：** 会議後の`@Facilitator` meeting chat
+- **ソース／会議：** recap、transcript、live notes、共有事前資料
+- **状態：** **OneDriveにdraft output。共有前に確認と照合を行います。**
+- **使用方法：** 以下のいずれかのprompt bodyを貼り付ける前に、Teamsでlive `@Facilitator` mentionを選択します。
+
+**Word Meeting Minutes `[GA]`:**
+
+```text
+@Facilitator、18 Dec 2026 Meridian Pre-Close Credit Committeeの正式なWord Meeting Minutesを作成してください。attendance and discussion summary、Decision Boundary、正確なcovenant impacts、Top 5/PCJ exposure、ER-01～ER-06 owner/status/due-date matrix、unresolved evidence itemsを含めてください。ER-01はOpen、owner Lidia Holloway、Lee Guがarbitrator、email 17 Dec 2026, 17:00 SGT対tracker 18 Dec 2026, 12:00 SGT；ER-02はPartial、Isaiah Langer、17 Dec 2026, 15:00 SGT；ER-03はOpen、Lidia Holloway、17 Dec 2026, 17:00 SGT；ER-04はBlocked、Unassigned、18 Dec 2026, 09:00 SGT；ER-05はOpen、Unassigned、due TBD；ER-06はPartial、Diego Siciliani、17 Dec 2026, 12:00 SGTとして記録してください。conditional 60-day SGD 18.0M bridge、SGD 17.8M base、SGD 0.2M gap、held SGD 7.0Mを含めてください。SharePoint Evidence Request Trackerはmanual ground-truth cross-check専用として使用し、bridgeまたは完全なSGD 25.0M renewalがapprovedであるとは記載しないでください。
+```
+
+**Executive deck `[Public Preview]`:**
+
+```text
+@Facilitator、Decision Boundary、covenant impacts、正確なTop 5 exposure、ER-01～ER-06 action matrix、FIN_POST_SG02 control gate、held/conditional capacity boundaryのみを示すexecutive PowerPoint deckを作成してください。open evidence用のスライド1枚、bridge/held-tranche conditions用のスライド1枚、完全なSGD 25.0M renewalがclearedまたはapprovedでないことを示すfinal slideを使用してください。deckをdraftとしてマークし、共有前にmanual source verificationを要求してください。
+```
+
+## 29. Optional C — Prepare for your meeting Copilot Chat fallback
 
 - **場所：** New OutlookまたはOutlook on the webで、すでに予定済みの会議イベントから直接開くCopilot Chat
 - **前提：** 発表者がアクセスできる、事前確認済みの今後の1対1または内容の多いデモ会議を使用します。主催者と参加者を事前確認し、承認済みの非共有デモIDのみを使用します。共有デモアカウントを含む会議は再利用しません。共有デモアカウントに招待を送信しないでください。未送信の下書きではInsightsはトリガーされません。授業前にMicrosoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settingsを確認します。

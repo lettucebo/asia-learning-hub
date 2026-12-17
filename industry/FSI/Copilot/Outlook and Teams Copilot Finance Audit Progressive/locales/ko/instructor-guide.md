@@ -30,6 +30,7 @@
 | 44–52분 | 8분 | Stage 5 | `General`에서 지저분한 메모 재작성 및 조정; 미발송 기준 상태 유지. |
 
 Optional A, B 및 C는 52분 핵심 경로 밖의 여유 시간/과제형 확장입니다. 핵심 경로를 초과하게 하지 마세요.
+Optional A는 별도의 15–20분 3단계 모듈(미팅 전/미팅 중/미팅 후)입니다. 세션 전에 동일 테넌트의 Recap 1건을 사전 처리하고 Word minutes를 미리 생성해 두세요.
 
 ## Meridian 마감 전 스토리 — 1분 스크립트
 
@@ -92,20 +93,30 @@ Optional A, B 및 C는 52분 핵심 경로 밖의 여유 시간/과제형 확장
 - **질문:** “어떤 재작성안은 모든 금액과 상태 레이블을 유지하면서 Partial 또는 Blocked 증빙 게이트를 준비 완료로 바꾸지 않습니까?”
 - **유의 사항:** 재작성안에는 정확한 ER 담당자/마감일과 조건부 SGD 18.0M 브리지가 포함되어야 합니다. 준비 완료 약속이나 전면 갱신 발표를 사용하지 않아야 합니다.
 
-### Optional A — Live Teams Meeting Copilot 및 Recap
+### Optional A — 3-Phase Teams Meeting Copilot, Facilitator 및 Intelligent Recap (15–20 min)
 
-- **말하기:** Live Transcription을 활성화한 별도의 비공개 예약 Teams 데모 미팅을 사용합니다. 주최자와 모든 참석자를 권한이 부여된 비공유 데모 신원으로 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 미팅은 Teams AI 요약/Recap 임계값을 충족하도록 **최소 5분 이상** 진행합니다. 이 미팅은 미발송 Stage 3 초안, Teams 채널 미팅 또는 임시 통화가 아니어야 합니다. 라이브 Meeting Copilot으로 결정, 미해결 게이트, 담당자 및 다음 조치를 표시하는 60초 2인 스크립트를 실행하고 Recap 확인은 엄격히 미팅 종료 후로 제한합니다.
-- **유의 사항:** 세션 전에 테넌트에서 Teams 미팅 전사와 Meeting Copilot을 허용하는지 확인합니다. 라이브 미팅 작업으로 Recap 검증을 요청하지 않습니다.
-- **질문:** “라이브 증빙으로 Meeting Copilot이 어떤 담당자 또는 다음 조치 필드를 확인할 수 있으며 무엇이 미해결로 남습니까?”
-- **미팅 후:** 미팅이 종료되고 recap 아티팩트가 준비되면 Teams Intelligent Recap을 확인합니다. 녹화 또는 공유 파일 링크를 표시할 경우 수업 전에 **Recording(녹화)**이 활성화되어 있고 공유 파일을 Presenter가 액세스할 수 있는지 사전 점검합니다. 그런 다음 Outlook Calendar(New Outlook 또는 Outlook on the web)에서 같은 과거 이벤트를 열고 Meeting Recap의 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 확인합니다. 제외 대상은 Teams가 아닌 미팅, 임시 통화, Teams 채널 미팅 및 M365 그룹 캘린더입니다.
-- **유의 사항:** Recap은 시설을 승인하거나 증빙을 검증하지 않습니다. 권고, 조건부 승인 및 보유 SGD 7.0M 해제를 구분해야 합니다.
+- **말하기:** 완전한 예약 미팅 흐름을 시연합니다. Phase 1에서는 전용 미팅과 6분 agenda를 준비하고, Phase 2에서는 shared Facilitator와 private Meeting Copilot을 비교하며, Phase 3에서는 사전 처리된 Recap, Custom Summary, formal Word minutes, Planner sync 및 email draft를 검토합니다. Stage 3의 Outlook 초안은 저장된 상태로 발송하지 않은 채 유지합니다.
+- **Pre-session & Fresh-CDX prep:**
+  - Live Route 1과 Route 2 미팅을 별도로 유지하거나 전용 미팅을 초기화하여 새 리허설을 진행합니다. Loop, Teams recording/transcription, Facilitator 및 해당 Microsoft 365 Copilot 라이선스를 확인하고, Planner/PowerPoint 시연에만 Teams Public Preview를 활성화합니다.
+  - Route 1: 승인된 Presenter/Partner test account만 초대하고 선택적으로 invited-but-absent 승인 account를 초대합니다. 초대를 **Send**하고 두 개의 사전검토 DOCX 파일을 공유하며 agenda auto-extraction이 실행되도록 최소 한 명의 비-organizer가 참여하는지 확인합니다. Presenter/Partner가 실제로 말할 언어와 정확히 일치하는 언어를 선택합니다. English script를 사용할 때는 **English**를, 한국어 dialogue를 말할 때는 **한국어 (실제 발화 언어)**를 선택합니다. 5.5–6분의 timed exchange 동안 Recording/Live Transcription을 활성 상태로 유지하고, matching transcript/`@` 증빙을 위해 absent account의 정확한 Teams display name을 2–3회 말합니다.
+  - Route 2: organizer-only scheduled meeting을 저장하고 English script 또는 번들 English `optional-a-audio` track(`recap-5m30s`/`live-90s`)을 사용할 때만 **English**를 선택하며, zero-tool solo read-aloud fallback에서 한국어 Route 1 dialogue를 읽을 때는 **한국어 (실제 발화 언어)**를 선택합니다. Allow Copilot and Facilitator = During and after the meeting, Facilitator = On, Recording/Live Transcription = on, Edge playback에서는 camera off로 설정한 다음 4-topic agenda를 `@Facilitator`로 시드합니다. 언어가 실제 발화와 일치하지 않으면 AI notes가 생성되지 않습니다. 선택적으로 zero-tool fallback을 사용할 수 있습니다. Route 1 script의 4개 블록을 모두 5.5–6분 동안 소리 내어 읽고 각 화자 이름과 역할을 접두사로 말합니다.
+  - `recap-5m30s.wav/mp3`를 생성하고 [`optional-a-audio/README.md`](../../data-files/optional-a-audio/README.md)와 `Start-TeamsAudioWindow.ps1`을 사용합니다. Live Transcription에서 **Meeting opening cue**가 먼저, **Meeting closing cue**가 다음으로 나타나는지 확인합니다. AI summary와 Word output에 수 분이 걸릴 수 있으므로 수업 전에 동일 테넌트 Recap을 사전 처리하고 Word minutes를 사전 생성합니다.
+- **질문:** “shared teammate는 어떤 작업을 모두를 위해 수행해야 하고 private pane은 어디에서 비공개로 유지해야 합니까?” “어떤 speaker 및 timeline marker가 실제이고 어떤 것이 synthetic single-mic attribution입니까?” “어떤 결과가 Recap/model claim이고 어떤 owner/status/date가 SharePoint tracker의 Ground Truth입니까?”
+- **Watch-for coaching:**
+  - **Facilitator vs Copilot:** Facilitator는 Chat/Loop Notes에 shared이며 public agenda/Q&A/tasks를 시작할 수 있고, Meeting Copilot은 private이며 catch-up 중심이며 Word/Excel로 내보낼 수 있습니다. Teams desktop app에서만 **Open private Copilot in new window**으로 desktop pop-out을 사용할 수 있습니다. Route 2A의 Teams web/Edge에서는 pop-out 대신 meeting window 오른쪽의 inline pane을 사용합니다. Prompt 20는 두 Meridian DOCX 사전검토 자료에 대해 `Prepare for this meeting` 또는 M365 Copilot Chat을 사용하고, meeting-chat Copilot은 chat text만 읽습니다. Prompt 25의 Meeting Copilot과 Prompt 27의 Recap/Meeting Chat Copilot은 transcript/chat 범위를 사용하며 공유된 DOCX/SharePoint 파일을 직접 읽지 않습니다. 사전검토 DOCX와 Evidence Request Tracker는 반드시 수동으로 대조합니다. meeting chat에서 파일을 공유해도 그 내용을 두 pane에 추가하지 않습니다.
+  - **Route markers:** Route 1의 다인 account는 실제로 서로 다른 Speaker bar와 personalized `@` marker를 생성합니다. Route 2는 single synthetic microphone speaker이므로 speaker identity가 아니라 spoken name/role cue가 solo notes를 구동해야 합니다. Personalized `@` marker는 recording 또는 transcription이 활성화된 상태에서 **대화 기록(전사본)에서 언급된 이름**이 참석자의 Teams display name과 일치해야 합니다. **Speakers** bars는 서로 다른 실제 Teams 참가자를 구분합니다.
+  - **Recap limits:** `Meet now`는 Facilitator를 지원하지 않습니다. `live-90s`는 1분짜리 private-Copilot fallback이며 5분 AI-summary minimum보다 짧습니다. Intelligent Recap AI summary(AI notes와 follow-up tasks)는 지원되는 언어로 전사된 미팅이 최소 5분 이상이어야 합니다. 이 데모는 Recording + Live Transcription을 함께 활성화하여 전체 Recap에서 video playback, Speakers bars, Topics & Chapters 및 10분 이상 recorded/transcribed meeting에서만 제공되는 Video recap을 포함할 수 있습니다. Meet now가 transcript 기반 Intelligent Recap을 절대 지원하지 않는다고 주장하지 마세요.
+  - **Outlook Calendar Recap:** 수업 전에 **Recording(녹화)**을 활성화하고 공유 파일을 Presenter가 액세스할 수 있는지 확인합니다. 미팅이 종료되고 recap 아티팩트가 준비되면 같은 과거 이벤트를 Outlook Calendar(New Outlook 또는 Outlook on the web)에서 열어 **Meeting Recap in Outlook Calendar**의 요약, 트랜스크립트, 녹화 및 공유 파일 링크를 확인합니다. 공식 제외 대상은 Teams가 아닌 미팅, 임시 통화, Teams 채널 미팅 및 M365 그룹 캘린더입니다.
+  - **GA vs Preview:** recording/transcription, agenda/timers, Live Loop Notes, shared Q&A, absent mentions 및 Word에는 `[GA]`를 명시합니다. Planner task sync와 PowerPoint에는 `[Public Preview]`를 명시합니다. Teams Mobile/Rooms, Verbal Phishing Protection, MCP 및 tenant toggle은 참조 항목으로 정확히 제시합니다.
+  - **Deprecation:** `@Facilitator` Loop **file** generation은 2026년 7월 31일에 종료되었다고 명시합니다. live Loop **Notes**는 GA로 유지되어 영향을 받지 않습니다.
+  - **Evidence boundary:** 비-organizer attendance가 없거나 encrypted sensitivity label이 있으면 Facilitator가 agenda를 자동 추출할 수 없습니다. Recap은 증빙을 오분류하거나 누락할 수 있으므로 ER-01–ER-06, PCJ totals, covenant values 및 facility boundaries를 tracker와 수동 대조합니다. 조건부 SGD 18.0M bridge를 ready/approved로 호출하거나 SGD 7.0M을 release하지 말고, 전체 SGD 25.0M renewal은 미승인 상태로 유지합니다.
 
 ### Optional C — Outlook Calendar Meeting Prep (`Prepare for your meeting with Copilot`)
 
 - **사전 요구 사항:** Presenter가 액세스할 수 있는 이미 예약되어 사전 점검된 예정 1:1 또는 콘텐츠가 풍부한 데모 미팅을 사용합니다. 주최자와 참석자를 권한이 부여된 비공유 데모 신원으로만 사전 점검하고, 공유 데모 계정이 포함된 미팅은 재사용하지 않습니다. 공유 데모 계정에는 초대를 보내지 않습니다. 미발송 초안은 Insights를 트리거하지 않습니다. 수업 전에 Microsoft 365 admin center → Search & Intelligence → Configurations → Manage Meeting Insights settings를 확인합니다.
 - **말하기:** New Outlook 또는 Outlook on the web에서 예약된 미팅 이벤트를 열고 상단의 **Prepare for this meeting** Insights 카드를 확인합니다.
 - **유의 사항:** Overview, Tasks, Actions, Recap, Topics 및 관련 이메일/문서를 확인합니다. 카드 나머지 내용을 펼치려면 **Show more**를 사용하고, Copilot과 채팅에서 계속 준비하려면 **suggested prompt(추천 프롬프트)**를 선택합니다.
-- **Fallback:** 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 Copilot Chat으로 준비하는 방법(Prompt #23)은 fallback입니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아니라고 명확히 설명합니다.
+- **Fallback:** 사전 준비형 Insights를 사용할 수 없거나 인덱싱되지 않은 경우 이벤트에서 직접 Copilot Chat으로 준비하는 방법(Prompt #29)은 fallback입니다. 채팅 fallback은 사전 준비형 Calendar Insights 카드가 작동한다는 증거가 아니라고 명확히 설명합니다.
 
 ## 기존 테넌트 참고 사항
 
