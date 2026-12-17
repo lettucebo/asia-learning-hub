@@ -1,6 +1,6 @@
 **言語：** [English (Primary)](../../prompt-pack.md) · [简体中文](../zh-CN/prompt-pack.md) · [繁體中文](../zh-TW/prompt-pack.md) · **日本語** · [한국어](../ko/prompt-pack.md)
 
-[概要](./README.md) · [ラボガイド](./lab.md) · **プロンプトパック** · [講師ガイド](./instructor-guide.md)
+[概要](./README.md) · [ラボガイド](./lab.md) · **プロンプトパック** · [講師ガイド](./instructor-guide.md) · [データプレビュー](./data-preview.md)
 
 # Outlook & Teams Copilot 段階的与信・財務・監査プロンプトパック
 

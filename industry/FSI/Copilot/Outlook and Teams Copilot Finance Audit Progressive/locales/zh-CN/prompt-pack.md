@@ -1,6 +1,6 @@
 **语言：** [English (Primary)](../../prompt-pack.md) · **简体中文** · [繁體中文](../zh-TW/prompt-pack.md) · [日本語](../ja/prompt-pack.md) · [한국어](../ko/prompt-pack.md)
 
-[概览](./README.md) · [实验指南](./lab.md) · **提示词包** · [讲师指南](./instructor-guide.md)
+[概览](./README.md) · [实验指南](./lab.md) · **提示词包** · [讲师指南](./instructor-guide.md) · [数据预览](./data-preview.md)
 
 # Outlook 与 Teams Copilot 渐进式信贷—财务—审计提示词包
 

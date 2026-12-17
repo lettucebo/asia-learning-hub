@@ -1,6 +1,6 @@
 **Language:** **English (Primary)** · [简体中文](./locales/zh-CN/prompt-pack.md) · [繁體中文](./locales/zh-TW/prompt-pack.md) · [日本語](./locales/ja/prompt-pack.md) · [한국어](./locales/ko/prompt-pack.md)
 
-[Overview](./README.md) · [Lab guide](./lab.md) · **Prompt pack** · [Instructor guide](./instructor-guide.md)
+[Overview](./README.md) · [Lab guide](./lab.md) · **Prompt pack** · [Instructor guide](./instructor-guide.md) · [Data preview](./data-preview.md)
 
 # Outlook & Teams Copilot progressive credit-finance-audit prompt pack
 

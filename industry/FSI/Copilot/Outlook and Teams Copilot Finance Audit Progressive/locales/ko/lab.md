@@ -1,6 +1,6 @@
 **언어:** [English (Primary)](../../lab.md) · [简体中文](../zh-CN/lab.md) · [繁體中文](../zh-TW/lab.md) · [日本語](../ja/lab.md) · **한국어**
 
-[개요](./README.md) · **실습 가이드** · [프롬프트 팩](./prompt-pack.md) · [강사 가이드](./instructor-guide.md)
+[개요](./README.md) · **실습 가이드** · [프롬프트 팩](./prompt-pack.md) · [강사 가이드](./instructor-guide.md) · [데이터 미리보기](./data-preview.md)
 
 # 단계별 Outlook & Teams Copilot 재무·신용·감사 실습
 

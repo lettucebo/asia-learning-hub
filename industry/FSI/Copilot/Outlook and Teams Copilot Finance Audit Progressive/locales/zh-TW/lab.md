@@ -1,6 +1,6 @@
 **語言：** [English (Primary)](../../lab.md) · [简体中文](../zh-CN/lab.md) · **繁體中文** · [日本語](../ja/lab.md) · [한국어](../ko/lab.md)
 
-[概覽](./README.md) · **實驗手冊** · [提示語包](./prompt-pack.md) · [講師指南](./instructor-guide.md)
+[概覽](./README.md) · **實驗手冊** · [提示語包](./prompt-pack.md) · [講師指南](./instructor-guide.md) · [資料預覽](./data-preview.md)
 
 # Outlook 與 Teams Copilot 漸進式財務、授信與稽核實驗
 

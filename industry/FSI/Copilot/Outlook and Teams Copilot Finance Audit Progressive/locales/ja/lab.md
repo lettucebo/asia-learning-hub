@@ -1,6 +1,6 @@
 **言語：** [English (Primary)](../../lab.md) · [简体中文](../zh-CN/lab.md) · [繁體中文](../zh-TW/lab.md) · **日本語** · [한국어](../ko/lab.md)
 
-[概要](./README.md) · **ラボガイド** · [プロンプトパック](./prompt-pack.md) · [講師ガイド](./instructor-guide.md)
+[概要](./README.md) · **ラボガイド** · [プロンプトパック](./prompt-pack.md) · [講師ガイド](./instructor-guide.md) · [データプレビュー](./data-preview.md)
 
 # 段階的な Outlook & Teams Copilot 与信・財務・監査ラボ
 

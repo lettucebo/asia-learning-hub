@@ -1,6 +1,6 @@
 **语言：** [English (Primary)](../../instructor-guide.md) · **简体中文** · [繁體中文](../zh-TW/instructor-guide.md) · [日本語](../ja/instructor-guide.md) · [한국어](../ko/instructor-guide.md)
 
-[概览](./README.md) · [实验指南](./lab.md) · [提示词包](./prompt-pack.md) · **讲师指南**
+[概览](./README.md) · [实验指南](./lab.md) · [提示词包](./prompt-pack.md) · **讲师指南** · [数据预览](./data-preview.md)
 
 # 讲师指南
 

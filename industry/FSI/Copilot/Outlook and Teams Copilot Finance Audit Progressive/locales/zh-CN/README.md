@@ -1,6 +1,6 @@
 **语言：** [English (Primary)](../../README.md) · **简体中文** · [繁體中文](../zh-TW/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md)
 
-[概览](./README.md) · [实验指南](./lab.md) · [提示词包](./prompt-pack.md) · [讲师指南](./instructor-guide.md)
+[概览](./README.md) · [实验指南](./lab.md) · [提示词包](./prompt-pack.md) · [讲师指南](./instructor-guide.md) · [数据预览](./data-preview.md)
 
 # Microsoft 365 Copilot 在 Outlook 与 Teams 中的渐进式信贷、财务与审计演示
 
@@ -64,7 +64,7 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 
 ### 可选 B — 可选的自助租户预置（`M365DataGenerator`）
 
-此为可选项。默认实验支持现有演示租户；仅当讲师打算为自有 M365 演示租户预置数据时，才使用 [`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator)。
+此为可选项。默认实验支持现有演示租户；仅当讲师打算为自有 M365 演示租户预置数据时，才使用 [`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator)。如果不预置演示租户，可直接查看[数据预览](./data-preview.md)。
 
 1. Clone 仓库并切换到分支 `fix/clean-visible-seed-markers`。本机已验证提交为 **`9ef4c8d`**（完整 SHA：`9ef4c8d53fb06c10f6dbcccbbf7c2730ba459bb3`）。推送至远端前，以此分支/SHA 为准。
 2. 准备本地虚拟环境：
@@ -117,6 +117,7 @@ Meridian Retail Group Pte. Ltd. 是虚构的区域性企业：在新加坡、马
 | [`./lab.md`](./lab.md) | 分步式六阶段实验指南及答案检查。 |
 | [`./prompt-pack.md`](./prompt-pack.md) | 可直接复制的提示词及明确的草稿/帖子状态。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | 引导、演示流程及租户预置指南。 |
+| [`./data-preview.md`](./data-preview.md) | 不预置演示租户时可直接查看的只读示范数据。 |
 | [`../../data-files/m365-seed/scenario.json`](../../data-files/m365-seed/scenario.json) | **119.5 KB**；权威 Outlook 邮件串、Teams 消息、SharePoint 清单/资产及异常数据。 |
 | [`../../data-files/m365-seed/personas.json`](../../data-files/m365-seed/personas.json) | **2.5 KB**；Existing Persona 绑定及显示名称/别名提示。 |
 | [`../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx`](../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx) | **40.5 KB**；执行简报及 ER 跟踪来源。 |
