@@ -1,6 +1,6 @@
 **언어:** [English (Primary)](../../prompt-pack.md) · [简体中文](../zh-CN/prompt-pack.md) · [繁體中文](../zh-TW/prompt-pack.md) · [日本語](../ja/prompt-pack.md) · **한국어**
 
-[개요](./README.md) · [실습 가이드](./lab.md) · **프롬프트 팩** · [강사 가이드](./instructor-guide.md)
+[개요](./README.md) · [실습 가이드](./lab.md) · **프롬프트 팩** · [강사 가이드](./instructor-guide.md) · [데이터 미리보기](./data-preview.md)
 
 # Outlook & Teams Copilot 단계별 신용·재무·감사 프롬프트 팩
 

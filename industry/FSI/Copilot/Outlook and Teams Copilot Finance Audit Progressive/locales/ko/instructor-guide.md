@@ -1,6 +1,6 @@
 **언어:** [English (Primary)](../../instructor-guide.md) · [简体中文](../zh-CN/instructor-guide.md) · [繁體中文](../zh-TW/instructor-guide.md) · [日本語](../ja/instructor-guide.md) · **한국어**
 
-[개요](./README.md) · [실습 가이드](./lab.md) · [프롬프트 팩](./prompt-pack.md) · **강사 가이드**
+[개요](./README.md) · [실습 가이드](./lab.md) · [프롬프트 팩](./prompt-pack.md) · **강사 가이드** · [데이터 미리보기](./data-preview.md)
 
 # 강사 가이드
 

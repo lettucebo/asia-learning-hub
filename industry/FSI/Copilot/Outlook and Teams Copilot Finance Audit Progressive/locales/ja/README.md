@@ -1,6 +1,6 @@
 **言語：** [English (Primary)](../../README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · **日本語** · [한국어](../ko/README.md)
 
-[概要](./README.md) · [ラボガイド](./lab.md) · [プロンプトパック](./prompt-pack.md) · [講師ガイド](./instructor-guide.md)
+[概要](./README.md) · [ラボガイド](./lab.md) · [プロンプトパック](./prompt-pack.md) · [講師ガイド](./instructor-guide.md) · [データプレビュー](./data-preview.md)
 
 # Microsoft 365 Copilot を活用した Outlook & Teams — 段階的な与信・財務・監査デモ
 
@@ -64,7 +64,7 @@ Stage 3で作成した会議を開き、Live Transcriptionを有効にして、6
 
 ### 任意 B — 任意のセルフサービス テナントシード（`M365DataGenerator`）
 
-これは任意です。既定のラボは既存のデモテナントを前提とします。講師が所有する M365 デモテナントをシードする場合に限り、[`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator) を使用してください。
+これは任意です。既定のラボは既存のデモテナントを前提とします。講師が所有する M365 デモテナントをシードする場合に限り、[`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator) を使用してください。デモテナントにデータをシードしない場合は、[データプレビュー](./data-preview.md)をご利用ください。
 
 1. ジェネレーターをクローンし、ブランチ `fix/clean-visible-seed-markers` に切り替えます。本機で検証済みのコミットは **`9ef4c8d`**（完全 SHA：`9ef4c8d53fb06c10f6dbcccbbf7c2730ba459bb3`）です。リモートへプッシュする前に、このブランチ／SHA を基準にしてください。
 2. ローカルの仮想環境を準備します。
@@ -117,6 +117,7 @@ Stage 3で作成した会議を開き、Live Transcriptionを有効にして、6
 | [`./lab.md`](./lab.md) | 回答確認を含む、ステップバイステップの6段階ラボ。 |
 | [`./prompt-pack.md`](./prompt-pack.md) | コピー可能なプロンプトと、明示的な下書き／投稿状態。 |
 | [`./instructor-guide.md`](./instructor-guide.md) | ファシリテーション、進行表、テナントシードガイド。 |
+| [`./data-preview.md`](./data-preview.md) | テナントをシードせずにデモデータと Stage 1–6 のソース資料を確認する読み取り専用プレビュー。 |
 | [`../../data-files/m365-seed/scenario.json`](../../data-files/m365-seed/scenario.json) | **119.5 KB**。Outlookスレッド、Teamsメッセージ、SharePointリスト／資産、例外データの権威ソース。 |
 | [`../../data-files/m365-seed/personas.json`](../../data-files/m365-seed/personas.json) | **2.5 KB**。既存Personaバインディングと表示名／エイリアスのヒント。 |
 | [`../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx`](../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx) | **40.5 KB**。エグゼクティブブリーフィングとERトラッカーソース。 |

@@ -1,6 +1,6 @@
 **Language:** **English (Primary)** · [简体中文](./locales/zh-CN/README.md) · [繁體中文](./locales/zh-TW/README.md) · [日本語](./locales/ja/README.md) · [한국어](./locales/ko/README.md)
 
-[Overview](./README.md) · [Lab guide](./lab.md) · [Prompt pack](./prompt-pack.md) · [Instructor guide](./instructor-guide.md)
+[Overview](./README.md) · [Lab guide](./lab.md) · [Prompt pack](./prompt-pack.md) · [Instructor guide](./instructor-guide.md) · [Data preview](./data-preview.md)
 
 # Microsoft 365 Copilot in Outlook & Teams — Progressive Credit, Finance & Audit Demo
 
@@ -64,7 +64,7 @@ Open the meeting created in Stage 3, enable Live Transcription, and run the 60-s
 
 ### Optional B — Optional Self-Service Tenant Seeding (`M365DataGenerator`)
 
-This is optional. The default lab supports an existing demo tenant; use [`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator) only when the instructor intends to seed an owned M365 demo tenant.
+This is optional. If you do not plan to seed a demo tenant, use the [Data preview](./data-preview.md) page to inspect all Outlook threads, Teams discussions, SharePoint lists, workbooks and Word briefings directly on GitHub. The default lab supports an existing demo tenant; use [`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator) only when the instructor intends to seed an owned M365 demo tenant.
 
 1. Clone the generator and switch to branch `fix/clean-visible-seed-markers`. The locally verified commit is **`9ef4c8d`** (full SHA: `9ef4c8d53fb06c10f6dbcccbbf7c2730ba459bb3`). Before pushing to the remote, use this branch and SHA as the reference.
 2. Prepare a local virtual environment:
@@ -117,6 +117,7 @@ By the end, the presenter/team produces:
 | [`./lab.md`](./lab.md) | Step-by-step six-stage lab with answer checks. |
 | [`./prompt-pack.md`](./prompt-pack.md) | Ready-to-copy prompts and explicit draft/post states. |
 | [`./instructor-guide.md`](./instructor-guide.md) | Facilitation, run of show and tenant-seeding guidance. |
+| [`./data-preview.md`](./data-preview.md) | Read-only preview of all seeded Outlook, Teams, SharePoint list, workbook and DOCX demo data (no tenant seeding required). |
 | [`./data-files/m365-seed/scenario.json`](./data-files/m365-seed/scenario.json) | **119.5 KB**; authoritative Outlook threads, Teams messages, SharePoint lists/assets and exception data. |
 | [`./data-files/m365-seed/personas.json`](./data-files/m365-seed/personas.json) | **2.5 KB**; Existing persona bindings and display-name/alias hints. |
 | [`./data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx`](./data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx) | **40.5 KB**; executive briefing and ER tracker source. |

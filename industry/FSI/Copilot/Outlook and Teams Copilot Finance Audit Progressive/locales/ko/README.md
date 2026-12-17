@@ -1,6 +1,6 @@
 **언어:** [English (Primary)](../../README.md) · [简体中文](../zh-CN/README.md) · [繁體中文](../zh-TW/README.md) · [日本語](../ja/README.md) · **한국어**
 
-[개요](./README.md) · [실습 가이드](./lab.md) · [프롬프트 팩](./prompt-pack.md) · [강사 가이드](./instructor-guide.md)
+[개요](./README.md) · [실습 가이드](./lab.md) · [프롬프트 팩](./prompt-pack.md) · [강사 가이드](./instructor-guide.md) · [데이터 미리보기](./data-preview.md)
 
 # Outlook 및 Teams용 Microsoft 365 Copilot — 단계별 신용·재무·감사 데모
 
@@ -65,6 +65,7 @@ Stage 3에서 생성한 미팅을 열고 Live Transcription을 활성화한 뒤 
 ### 선택 B — 선택적 셀프서비스 테넌트 시딩 (`M365DataGenerator`)
 
 이 기능은 선택 사항입니다. 기본 실습은 기존 데모 테넌트를 지원하며, 강사가 소유한 M365 데모 테넌트를 시딩할 때만 [`lettucebo/M365DataGenerator`](https://github.com/lettucebo/M365DataGenerator)를 사용합니다.
+데모 테넌트를 시딩하지 않는 경우 [데이터 미리보기](./data-preview.md)를 확인할 수 있습니다.
 
 1. 생성기를 복제하고 브랜치 `fix/clean-visible-seed-markers`로 전환합니다. 로컬에서 검증된 commit은 **`9ef4c8d`**(전체 SHA: `9ef4c8d53fb06c10f6dbcccbbf7c2730ba459bb3`)입니다. 원격에 push하기 전에 이 브랜치/SHA를 기준으로 사용합니다.
 2. 로컬 가상 환경을 준비합니다.
@@ -117,6 +118,7 @@ Stage 3에서 생성한 미팅을 열고 Live Transcription을 활성화한 뒤 
 | [`./lab.md`](./lab.md) | 정답 확인을 포함한 단계별 6단계 실습. |
 | [`./prompt-pack.md`](./prompt-pack.md) | 바로 사용할 수 있는 프롬프트와 명시적인 초안/게시 상태. |
 | [`./instructor-guide.md`](./instructor-guide.md) | 진행 요령, 진행표 및 테넌트 시딩 지침. |
+| [`./data-preview.md`](./data-preview.md) | 테넌트 시딩 없이 확인할 수 있는 데모 데이터 미리보기와 Stage별 출처 내용. |
 | [`../../data-files/m365-seed/scenario.json`](../../data-files/m365-seed/scenario.json) | **119.5 KB**; 권위 있는 Outlook 스레드, Teams 메시지, SharePoint 목록/자산 및 예외 데이터. |
 | [`../../data-files/m365-seed/personas.json`](../../data-files/m365-seed/personas.json) | **2.5 KB**; Existing Persona 바인딩 및 표시 이름/별칭 힌트. |
 | [`../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx`](../../data-files/m365-seed/assets/Meridian_PreClose_Executive_Briefing.docx) | **40.5 KB**; 임원 브리핑 및 ER 트래커 출처. |
